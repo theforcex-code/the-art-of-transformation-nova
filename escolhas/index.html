@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Escolhas — Pharmaesthetics</title>
+<style>
+  :root { --bg:#0b0b0c; --fg:#ececea; --mute:#8b8b88; --line:#222224; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  header { max-width:1600px; margin:0 auto; padding:48px 24px 28px; display:flex; justify-content:space-between; align-items:end; gap:16px; flex-wrap:wrap; }
+  h1 { font-size:clamp(1.6rem,3vw,2.4rem); font-weight:600; letter-spacing:-.02em; line-height:1.1; }
+  .sub { color:var(--mute); }
+  nav button { background:none; border:1px solid var(--line); color:var(--fg); padding:7px 14px; border-radius:999px; font:inherit; cursor:pointer; margin-left:6px; }
+  nav button[aria-pressed="true"] { background:var(--fg); color:var(--bg); border-color:var(--fg); }
+  main { max-width:1600px; margin:0 auto; padding:0 24px 80px; columns:3 420px; column-gap:16px; }
+  figure { break-inside:avoid; margin:0 0 16px; position:relative; cursor:zoom-in; background:#141416; border-radius:6px; overflow:hidden; }
+  figure img, figure video { display:block; width:100%; height:auto; transition:transform .5s ease; }
+  figure:hover img, figure:hover video { transform:scale(1.015); }
+  figcaption { position:absolute; left:10px; bottom:10px; font-size:12px; padding:3px 9px; border-radius:999px; background:rgba(0,0,0,.55); backdrop-filter:blur(8px); }
+  .hide { display:none; }
+  #lb { position:fixed; inset:0; background:rgba(5,5,6,.96); display:none; align-items:center; justify-content:center; z-index:9; }
+  #lb.on { display:flex; }
+  #lb .alvo { max-width:94vw; max-height:88vh; }
+  #lb .alvo img, #lb .alvo video { max-width:94vw; max-height:88vh; display:block; }
+  #lb button { position:absolute; background:none; border:0; color:var(--fg); font-size:34px; padding:18px; cursor:pointer; opacity:.75; }
+  #lb button:hover { opacity:1; }
+  #fecha { top:6px; right:10px; } #ant { left:6px; } #prox { right:6px; }
+  #lb .leg { position:absolute; bottom:18px; left:0; right:0; text-align:center; color:var(--mute); font-size:13px; }
+  @media (prefers-reduced-motion: reduce) { figure img, figure video { transition:none; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Escolhas</h1>
+    <p class="sub" id="conta"></p>
+  </div>
+  <nav aria-label="Filtro">
+    <button data-f="" aria-pressed="true">Todas</button>
+    <button data-f="parede" aria-pressed="false">Parede</button>
+    <button data-f="mesa" aria-pressed="false">Mesa</button>
+  </nav>
+</header>
+<main id="grade"></main>
+<div id="lb" role="dialog" aria-modal="true">
+  <div class="alvo" id="alvo"></div>
+  <button id="ant" aria-label="Anterior">‹</button>
+  <button id="prox" aria-label="Próxima">›</button>
+  <button id="fecha" aria-label="Fechar">×</button>
+  <p class="leg" id="leg"></p>
+</div>
+<script>
+const ITENS = [{"n": "01", "i": "m/01.webp", "t": "m/01-t.webp", "w": 1920, "h": 1150, "s": "parede"}, {"n": "02", "i": "m/02.webp", "t": "m/02-t.webp", "w": 1920, "h": 1150, "s": "parede"}, {"n": "03", "i": "m/03.webp", "t": "m/03-t.webp", "w": 1600, "h": 320, "s": "mesa"}, {"n": "04", "i": "m/04.webp", "t": "m/04-t.webp", "w": 2496, "h": 448, "s": "parede"}, {"n": "05", "i": "m/05.webp", "t": "m/05-t.webp", "w": 2560, "h": 460, "s": "parede"}, {"n": "06", "i": "m/06.webp", "t": "m/06-t.webp", "w": 1344, "h": 576, "s": ""}, {"n": "07", "i": "m/07.webp", "t": "m/07-t.webp", "w": 2016, "h": 864, "s": ""}, {"n": "08", "i": "m/08.webp", "t": "m/08-t.webp", "w": 2560, "h": 1440, "s": ""}, {"n": "09", "i": "m/09.webp", "t": "m/09-t.webp", "w": 2560, "h": 1440, "s": ""}, {"n": "10", "i": "m/10.webp", "t": "m/10-t.webp", "w": 2560, "h": 854, "s": "parede"}, {"n": "11", "i": "m/11.webp", "t": "m/11-t.webp", "w": 2560, "h": 854, "s": "parede"}, {"n": "12", "i": "m/12.webp", "t": "m/12-t.webp", "w": 2560, "h": 854, "s": "parede"}, {"n": "13", "i": "m/13.webp", "t": "m/13-t.webp", "w": 2560, "h": 458, "s": "parede"}, {"n": "14", "i": "m/14.webp", "t": "m/14-t.webp", "w": 2560, "h": 458, "s": "parede"}, {"n": "15", "v": "m/15.mp4", "p": "m/15-poster.jpg", "w": 1280, "h": 230, "s": "mesa"}, {"n": "16", "v": "m/16.mp4", "p": "m/16-poster.jpg", "w": 1280, "h": 230, "s": "mesa"}, {"n": "17", "i": "m/17.webp", "t": "m/17-t.webp", "w": 2560, "h": 1440, "s": "parede"}, {"n": "18", "i": "m/18.webp", "t": "m/18-t.webp", "w": 2560, "h": 468, "s": "parede"}, {"n": "19", "i": "m/19.webp", "t": "m/19-t.webp", "w": 2560, "h": 458, "s": "parede"}, {"n": "20", "i": "m/20.webp", "t": "m/20-t.webp", "w": 2560, "h": 458, "s": "parede"}, {"n": "21", "i": "m/21.webp", "t": "m/21-t.webp", "w": 1920, "h": 492, "s": "parede"}, {"n": "22", "i": "m/22.webp", "t": "m/22-t.webp", "w": 2560, "h": 468, "s": "parede"}, {"n": "23", "i": "m/23.webp", "t": "m/23-t.webp", "w": 1920, "h": 1150, "s": "parede"}, {"n": "24", "i": "m/24.webp", "t": "m/24-t.webp", "w": 2560, "h": 656, "s": "parede"}, {"n": "25", "i": "m/25.webp", "t": "m/25-t.webp", "w": 1920, "h": 1150, "s": "parede"}, {"n": "26", "i": "m/26.webp", "t": "m/26-t.webp", "w": 1920, "h": 1150, "s": "parede"}, {"n": "27", "i": "m/27.webp", "t": "m/27-t.webp", "w": 1920, "h": 1150, "s": "parede"}, {"n": "28", "i": "m/28.webp", "t": "m/28-t.webp", "w": 2560, "h": 468, "s": "parede"}, {"n": "29", "i": "m/29.webp", "t": "m/29-t.webp", "w": 2560, "h": 458, "s": "parede"}, {"n": "30", "i": "m/30.webp", "t": "m/30-t.webp", "w": 1920, "h": 1150, "s": "parede"}, {"n": "31", "i": "m/31.webp", "t": "m/31-t.webp", "w": 1920, "h": 1150, "s": "parede"}, {"n": "32", "i": "m/32.webp", "t": "m/32-t.webp", "w": 2560, "h": 656, "s": "parede"}, {"n": "33", "i": "m/33.webp", "t": "m/33-t.webp", "w": 1920, "h": 492, "s": "parede"}, {"n": "34", "i": "m/34.webp", "t": "m/34-t.webp", "w": 1920, "h": 1150, "s": "parede"}, {"n": "35", "i": "m/35.webp", "t": "m/35-t.webp", "w": 2560, "h": 656, "s": "parede"}, {"n": "36", "i": "m/36.webp", "t": "m/36-t.webp", "w": 1920, "h": 1150, "s": "parede"}, {"n": "37", "i": "m/37.webp", "t": "m/37-t.webp", "w": 2560, "h": 656, "s": "parede"}, {"n": "38", "i": "m/38.webp", "t": "m/38-t.webp", "w": 1920, "h": 1150, "s": "parede"}, {"n": "39", "i": "m/39.webp", "t": "m/39-t.webp", "w": 2560, "h": 656, "s": "parede"}, {"n": "40", "i": "m/40.webp", "t": "m/40-t.webp", "w": 2172, "h": 724, "s": "parede"}, {"n": "41", "i": "m/41.webp", "t": "m/41-t.webp", "w": 2172, "h": 724, "s": "parede"}, {"n": "42", "i": "m/42.webp", "t": "m/42-t.webp", "w": 1920, "h": 386, "s": "mesa"}, {"n": "43", "i": "m/43.webp", "t": "m/43-t.webp", "w": 1920, "h": 492, "s": "parede"}, {"n": "44", "i": "m/44.webp", "t": "m/44-t.webp", "w": 1920, "h": 1150, "s": "parede"}, {"n": "45", "i": "m/45.webp", "t": "m/45-t.webp", "w": 2560, "h": 656, "s": "parede"}, {"n": "46", "i": "m/46.webp", "t": "m/46-t.webp", "w": 2560, "h": 656, "s": "parede"}, {"n": "47", "i": "m/47.webp", "t": "m/47-t.webp", "w": 2560, "h": 516, "s": "mesa"}, {"n": "48", "i": "m/48.webp", "t": "m/48-t.webp", "w": 2144, "h": 734, "s": "parede"}, {"n": "49", "i": "m/49.webp", "t": "m/49-t.webp", "w": 2560, "h": 516, "s": "mesa"}, {"n": "50", "i": "m/50.webp", "t": "m/50-t.webp", "w": 2144, "h": 734, "s": "parede"}, {"n": "51", "i": "m/51.webp", "t": "m/51-t.webp", "w": 2172, "h": 724, "s": "parede"}, {"n": "52", "i": "m/52.webp", "t": "m/52-t.webp", "w": 1914, "h": 822, "s": "mesa"}, {"n": "53", "i": "m/53.webp", "t": "m/53-t.webp", "w": 1920, "h": 386, "s": "mesa"}, {"n": "54", "i": "m/54.webp", "t": "m/54-t.webp", "w": 2560, "h": 516, "s": "mesa"}, {"n": "55", "i": "m/55.webp", "t": "m/55-t.webp", "w": 1920, "h": 386, "s": "mesa"}, {"n": "56", "i": "m/56.webp", "t": "m/56-t.webp", "w": 1920, "h": 386, "s": "mesa"}, {"n": "57", "i": "m/57.webp", "t": "m/57-t.webp", "w": 1915, "h": 822, "s": "mesa"}, {"n": "58", "i": "m/58.webp", "t": "m/58-t.webp", "w": 1914, "h": 822, "s": "mesa"}, {"n": "59", "i": "m/59.webp", "t": "m/59-t.webp", "w": 1920, "h": 492, "s": "parede"}, {"n": "60", "i": "m/60.webp", "t": "m/60-t.webp", "w": 1920, "h": 1150, "s": "parede"}, {"n": "61", "i": "m/61.webp", "t": "m/61-t.webp", "w": 1920, "h": 1150, "s": "parede"}, {"n": "62", "i": "m/62.webp", "t": "m/62-t.webp", "w": 1920, "h": 1150, "s": "parede"}, {"n": "63", "i": "m/63.webp", "t": "m/63-t.webp", "w": 1920, "h": 1150, "s": "parede"}];
+const SUP = { parede: 'Parede', mesa: 'Mesa' };
+let itens = [], vis = [], at = -1;
+const $ = id => document.getElementById(id);
+const leg = it => [it.n, SUP[it.s] || it.s, it.v ? 'vídeo' : ''].filter(Boolean).join(' · ');
+
+Promise.resolve(ITENS).then(d => {
+  itens = d;
+  $('grade').innerHTML = d.map((it, i) => `<figure data-i="${i}" data-s="${it.s}">` +
+    (it.v ? `<video src="${it.v}" poster="${it.p}" muted loop playsinline preload="none" width="${it.w}" height="${it.h}"></video>`
+          : `<img src="${it.t}" alt="Escolha ${it.n}" loading="lazy" width="${it.w}" height="${it.h}">`) +
+    `<figcaption>${leg(it)}</figcaption></figure>`).join('');
+  filtrar('');
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .3 });
+  document.querySelectorAll('#grade video').forEach(v => io.observe(v));
+});
+
+function filtrar(f) {
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+  document.querySelectorAll('figure').forEach(el => el.classList.toggle('hide', !!f && el.dataset.s !== f));
+  vis = [...document.querySelectorAll('figure:not(.hide)')].map(el => +el.dataset.i);
+  $('conta').textContent = `${vis.length} ${vis.length === 1 ? 'item' : 'itens'}`;
+}
+document.querySelector('nav').onclick = e => { if (e.target.dataset.f !== undefined) filtrar(e.target.dataset.f); };
+
+function abrir(i) {
+  at = i; const it = itens[i];
+  $('alvo').innerHTML = it.v ? `<video src="${it.v}" poster="${it.p}" controls autoplay loop playsinline></video>`
+                             : `<img src="${it.i}" alt="Escolha ${it.n}">`;
+  $('leg').textContent = leg(it);
+  $('lb').classList.add('on');
+}
+function passo(d) { const k = vis.indexOf(at); abrir(vis[(k + d + vis.length) % vis.length]); }
+function fechar() { $('lb').classList.remove('on'); $('alvo').innerHTML = ''; }
+$('grade').onclick = e => { const f = e.target.closest('figure'); if (f) abrir(+f.dataset.i); };
+$('ant').onclick = () => passo(-1); $('prox').onclick = () => passo(1); $('fecha').onclick = fechar;
+$('lb').onclick = e => { if (e.target.id === 'lb') fechar(); };
+addEventListener('keydown', e => {
+  if (!$('lb').classList.contains('on')) return;
+  if (e.key === 'Escape') fechar(); else if (e.key === 'ArrowRight') passo(1); else if (e.key === 'ArrowLeft') passo(-1);
+});
+</script>
+</body>
+</html>
