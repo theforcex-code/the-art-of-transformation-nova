@@ -1,0 +1,7004 @@
+{
+ "roteiro": "The-Art-of-Transformation_roteiro-storyboard_5-atos_revisao-texto-4.pdf (07/12/2026)",
+ "bpm": 64.0,
+ "tempo_s": 0.9375,
+ "compasso_s": 3.75,
+ "sr": 48000,
+ "bloco_s": 10.0,
+ "loop_s": 15.0,
+ "duracao_s": 725.0,
+ "superficies": {
+  "p2": "parede B (pequena, onde tudo começa)",
+  "mesa": "mesa vista de cima",
+  "p1": "parede A (grande)",
+  "all": "as três"
+ },
+ "nota_eventos": "t = segundos dentro do bloco; tg = segundos na trilha inteira. Loops: eventos periódicos em 15 s.",
+ "atos": [
+  {
+   "id": "O",
+   "n": 0,
+   "nome": "Origem",
+   "prato": "Amuse-bouche — tartar de robalo, foie líquido e ovas, ou steak tartar",
+   "carater": "cidade à noite e brilho",
+   "cor": "#d9a441",
+   "t0": 0.0,
+   "t1": 270.0,
+   "dur": 270.0,
+   "arquivo": "atos/0-origem.mp3"
+  },
+  {
+   "id": "I",
+   "n": 1,
+   "nome": "Matéria",
+   "prato": "Polvo ou pescada amarela",
+   "carater": "crescimento orgânico",
+   "cor": "#8fbf6a",
+   "t0": 270.0,
+   "t1": 375.0,
+   "dur": 105.0,
+   "arquivo": "atos/1-materia.mp3"
+  },
+  {
+   "id": "II",
+   "n": 2,
+   "nome": "Transformação",
+   "prato": "Agnolotti e ragu de pato",
+   "carater": "água, cristal",
+   "cor": "#6fb7d9",
+   "t0": 375.0,
+   "t1": 495.0,
+   "dur": 120.0,
+   "arquivo": "atos/2-transformacao.mp3"
+  },
+  {
+   "id": "III",
+   "n": 3,
+   "nome": "Composição",
+   "prato": "Brasato, sauce mostarda e velouté de batatas",
+   "carater": "tensão, explosão",
+   "cor": "#d9654a",
+   "t0": 495.0,
+   "t1": 610.0,
+   "dur": 115.0,
+   "arquivo": "atos/3-composicao.mp3"
+  },
+  {
+   "id": "IV",
+   "n": 4,
+   "nome": "Revelação",
+   "prato": "Royal de cacau, sorvete de doce de leite e ganache",
+   "carater": "claro, silencioso, resolução",
+   "cor": "#e8e4da",
+   "t0": 610.0,
+   "t1": 725.0,
+   "dur": 115.0,
+   "arquivo": "atos/4-revelacao.mp3"
+  }
+ ],
+ "extras": [],
+ "blocos": [
+  {
+   "tipo": "acao",
+   "dur": 10.0,
+   "ato": "O",
+   "cena": "logo",
+   "titulo": "O logo",
+   "fonte": "cena-01",
+   "pag": 7,
+   "t0": 0.0,
+   "n": 1,
+   "id": "01-acao-logo",
+   "eventos": [
+    {
+     "t": 0.3,
+     "tipo": "logo_aparece",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.42,
+     "forca": 1.0,
+     "dur": 3.0,
+     "tg": 0.3
+    },
+    {
+     "t": 0.0,
+     "tipo": "brilho",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.42,
+     "forca": 0.6,
+     "tg": 0.0
+    },
+    {
+     "t": 7.5,
+     "tipo": "brilho",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.42,
+     "forca": 0.6,
+     "tg": 7.5
+    }
+   ],
+   "arquivo": "blocos/01-acao-logo.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 15.0,
+   "ato": "O",
+   "cena": "logo",
+   "titulo": "O logo",
+   "fonte": "cena-01",
+   "pag": 7,
+   "t0": 10.0,
+   "n": 2,
+   "id": "02-loop-logo",
+   "eventos": [
+    {
+     "t": 5.0,
+     "tipo": "brilho",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.42,
+     "forca": 0.6,
+     "tg": 15.0
+    },
+    {
+     "t": 12.5,
+     "tipo": "brilho",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.42,
+     "forca": 0.6,
+     "tg": 22.5
+    }
+   ],
+   "arquivo": "blocos/02-loop-logo.wav"
+  },
+  {
+   "tipo": "trans",
+   "dur": 10.0,
+   "ato": "O",
+   "efeito": "gel_toma",
+   "titulo": "O logo solta a gota",
+   "de": "logo",
+   "para": "gota",
+   "fonte_de": "cena-01",
+   "fonte_para": "cena-02",
+   "t0": 25.0,
+   "n": 3,
+   "id": "03-trans-logo-para-gota",
+   "eventos": [
+    {
+     "t": 1.0,
+     "tipo": "gota_forma",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.62,
+     "forca": 1.0,
+     "dur": 3.0,
+     "tg": 26.0
+    },
+    {
+     "t": 4.0625,
+     "tipo": "gota_solta",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.62,
+     "forca": 1.0,
+     "tg": 29.0625
+    },
+    {
+     "t": 7.8125,
+     "tipo": "gota_para",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "nota": "D5",
+     "tg": 32.8125
+    }
+   ],
+   "troca": 5.9375,
+   "arquivo": "blocos/03-trans-logo-para-gota.wav"
+  },
+  {
+   "tipo": "acao",
+   "dur": 10.0,
+   "ato": "O",
+   "cena": "gota",
+   "titulo": "A gota suspensa",
+   "fonte": "cena-02",
+   "pag": 9,
+   "t0": 35.0,
+   "n": 4,
+   "id": "04-acao-gota",
+   "eventos": [
+    {
+     "t": 2.5,
+     "tipo": "gota_pulsa",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.6,
+     "tg": 37.5
+    },
+    {
+     "t": 6.25,
+     "tipo": "gota_pulsa",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.6,
+     "tg": 41.25
+    },
+    {
+     "t": 0.625,
+     "tipo": "revela_fragmento",
+     "sup": "p2",
+     "x": 0.5012,
+     "y": 0.6894,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 35.625
+    },
+    {
+     "t": 4.375,
+     "tipo": "revela_fragmento",
+     "sup": "p2",
+     "x": 0.2416,
+     "y": 0.3653,
+     "forca": 0.6,
+     "nota": "C6",
+     "tg": 39.375
+    },
+    {
+     "t": 8.125,
+     "tipo": "revela_fragmento",
+     "sup": "p2",
+     "x": 0.7703,
+     "y": 0.6921,
+     "forca": 0.6,
+     "nota": "D6",
+     "tg": 43.125
+    }
+   ],
+   "arquivo": "blocos/04-acao-gota.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 15.0,
+   "ato": "O",
+   "cena": "gota",
+   "titulo": "A gota suspensa",
+   "fonte": "cena-02",
+   "pag": 9,
+   "t0": 45.0,
+   "n": 5,
+   "id": "05-loop-gota",
+   "eventos": [
+    {
+     "t": 0.0,
+     "tipo": "gota_pulsa",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.6,
+     "tg": 45.0
+    },
+    {
+     "t": 3.75,
+     "tipo": "gota_pulsa",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.6,
+     "tg": 48.75
+    },
+    {
+     "t": 7.5,
+     "tipo": "gota_pulsa",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.6,
+     "tg": 52.5
+    },
+    {
+     "t": 11.25,
+     "tipo": "gota_pulsa",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.6,
+     "tg": 56.25
+    },
+    {
+     "t": 1.875,
+     "tipo": "revela_fragmento",
+     "sup": "p2",
+     "x": 0.4587,
+     "y": 0.5892,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 46.875
+    },
+    {
+     "t": 5.625,
+     "tipo": "revela_fragmento",
+     "sup": "p2",
+     "x": 0.6661,
+     "y": 0.6654,
+     "forca": 0.6,
+     "nota": "E5",
+     "tg": 50.625
+    },
+    {
+     "t": 9.375,
+     "tipo": "revela_fragmento",
+     "sup": "p2",
+     "x": 0.4937,
+     "y": 0.6179,
+     "forca": 0.6,
+     "nota": "F5",
+     "tg": 54.375
+    },
+    {
+     "t": 13.125,
+     "tipo": "revela_fragmento",
+     "sup": "p2",
+     "x": 0.6207,
+     "y": 0.3301,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 58.125
+    }
+   ],
+   "arquivo": "blocos/05-loop-gota.wav"
+  },
+  {
+   "tipo": "trans",
+   "dur": 10.0,
+   "ato": "O",
+   "efeito": "gel_revela",
+   "titulo": "A gota acende Paris",
+   "de": "gota",
+   "para": "paris_pontos",
+   "fonte_de": "cena-02",
+   "fonte_para": "cena-03",
+   "t0": 60.0,
+   "n": 6,
+   "id": "06-trans-gota-para-paris-pontos",
+   "eventos": [
+    {
+     "t": 0.3,
+     "tipo": "gel_ramos",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 9.0,
+     "tg": 60.3
+    },
+    {
+     "t": 0.0,
+     "tipo": "ramo_toca",
+     "sup": "p2",
+     "x": 0.8468,
+     "y": 0.401,
+     "forca": 0.562,
+     "nota": "D5",
+     "tg": 60.0
+    },
+    {
+     "t": 0.9375,
+     "tipo": "ramo_toca",
+     "sup": "p2",
+     "x": 0.5877,
+     "y": 0.6493,
+     "forca": 0.487,
+     "nota": "E5",
+     "tg": 60.9375
+    },
+    {
+     "t": 1.875,
+     "tipo": "ramo_toca",
+     "sup": "p2",
+     "x": 0.5058,
+     "y": 0.5964,
+     "forca": 0.525,
+     "nota": "F5",
+     "tg": 61.875
+    },
+    {
+     "t": 2.8125,
+     "tipo": "ramo_toca",
+     "sup": "p2",
+     "x": 0.161,
+     "y": 0.6156,
+     "forca": 0.562,
+     "nota": "A5",
+     "tg": 62.8125
+    },
+    {
+     "t": 3.75,
+     "tipo": "ramo_toca",
+     "sup": "mesa",
+     "x": 0.4126,
+     "y": 0.3673,
+     "forca": 0.75,
+     "nota": "C6",
+     "tg": 63.75
+    },
+    {
+     "t": 4.6875,
+     "tipo": "ramo_toca",
+     "sup": "mesa",
+     "x": 0.2287,
+     "y": 0.5487,
+     "forca": 0.637,
+     "nota": "D6",
+     "tg": 64.6875
+    },
+    {
+     "t": 5.625,
+     "tipo": "ramo_toca",
+     "sup": "mesa",
+     "x": 0.4091,
+     "y": 0.6586,
+     "forca": 0.675,
+     "nota": "D5",
+     "tg": 65.625
+    },
+    {
+     "t": 6.5625,
+     "tipo": "ramo_toca",
+     "sup": "mesa",
+     "x": 0.3714,
+     "y": 0.3511,
+     "forca": 0.713,
+     "nota": "E5",
+     "tg": 66.5625
+    },
+    {
+     "t": 7.5,
+     "tipo": "ramo_toca",
+     "sup": "p1",
+     "x": 0.1537,
+     "y": 0.4385,
+     "forca": 0.938,
+     "nota": "F5",
+     "tg": 67.5
+    },
+    {
+     "t": 8.4375,
+     "tipo": "ramo_toca",
+     "sup": "p1",
+     "x": 0.1806,
+     "y": 0.4146,
+     "forca": 0.788,
+     "nota": "A5",
+     "tg": 68.4375
+    },
+    {
+     "t": 9.375,
+     "tipo": "ramo_toca",
+     "sup": "p1",
+     "x": 0.2988,
+     "y": 0.6886,
+     "forca": 0.825,
+     "nota": "C6",
+     "tg": 69.375
+    }
+   ],
+   "troca": 5.625,
+   "arquivo": "blocos/06-trans-gota-para-paris-pontos.wav"
+  },
+  {
+   "tipo": "acao",
+   "dur": 10.0,
+   "ato": "O",
+   "cena": "paris_pontos",
+   "titulo": "Paris em pontos — Arco do Triunfo",
+   "fonte": "cena-03",
+   "pag": 11,
+   "t0": 70.0,
+   "n": 7,
+   "id": "07-acao-paris-pontos",
+   "eventos": [
+    {
+     "t": 0.3125,
+     "tipo": "pontos_acendem",
+     "sup": "p2",
+     "x": 0.4554,
+     "y": 0.607,
+     "forca": 0.5,
+     "tg": 70.3125
+    },
+    {
+     "t": 1.25,
+     "tipo": "pontos_acendem",
+     "sup": "p2",
+     "x": 0.4927,
+     "y": 0.3546,
+     "forca": 1.0,
+     "tg": 71.25
+    },
+    {
+     "t": 2.1875,
+     "tipo": "pontos_acendem",
+     "sup": "p2",
+     "x": 0.5495,
+     "y": 0.6503,
+     "forca": 0.5,
+     "tg": 72.1875
+    },
+    {
+     "t": 3.125,
+     "tipo": "pontos_acendem",
+     "sup": "p2",
+     "x": 0.7522,
+     "y": 0.2599,
+     "forca": 0.5,
+     "tg": 73.125
+    },
+    {
+     "t": 4.0625,
+     "tipo": "pontos_acendem",
+     "sup": "mesa",
+     "x": 0.3433,
+     "y": 0.4592,
+     "forca": 0.5,
+     "tg": 74.0625
+    },
+    {
+     "t": 5.0,
+     "tipo": "pontos_acendem",
+     "sup": "mesa",
+     "x": 0.4493,
+     "y": 0.4753,
+     "forca": 1.0,
+     "tg": 75.0
+    },
+    {
+     "t": 5.9375,
+     "tipo": "pontos_acendem",
+     "sup": "mesa",
+     "x": 0.7062,
+     "y": 0.5505,
+     "forca": 0.5,
+     "tg": 75.9375
+    },
+    {
+     "t": 6.875,
+     "tipo": "pontos_acendem",
+     "sup": "p1",
+     "x": 0.2825,
+     "y": 0.7417,
+     "forca": 0.5,
+     "tg": 76.875
+    },
+    {
+     "t": 7.8125,
+     "tipo": "pontos_acendem",
+     "sup": "p1",
+     "x": 0.198,
+     "y": 0.5647,
+     "forca": 0.5,
+     "tg": 77.8125
+    },
+    {
+     "t": 8.75,
+     "tipo": "pontos_acendem",
+     "sup": "p1",
+     "x": 0.8662,
+     "y": 0.4888,
+     "forca": 1.0,
+     "tg": 78.75
+    },
+    {
+     "t": 9.6875,
+     "tipo": "pontos_acendem",
+     "sup": "p1",
+     "x": 0.2794,
+     "y": 0.4747,
+     "forca": 0.5,
+     "tg": 79.6875
+    },
+    {
+     "t": 1.25,
+     "tipo": "nota",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "E5",
+     "tg": 71.25
+    },
+    {
+     "t": 5.0,
+     "tipo": "nota",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "D5",
+     "tg": 75.0
+    },
+    {
+     "t": 8.75,
+     "tipo": "nota",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "F5",
+     "tg": 78.75
+    }
+   ],
+   "arquivo": "blocos/07-acao-paris-pontos.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 15.0,
+   "ato": "O",
+   "cena": "paris_pontos",
+   "titulo": "Paris em pontos — Arco do Triunfo",
+   "fonte": "cena-03",
+   "pag": 11,
+   "t0": 80.0,
+   "n": 8,
+   "id": "08-loop-paris-pontos",
+   "eventos": [
+    {
+     "t": 0.625,
+     "tipo": "pontos_acendem",
+     "sup": "p1",
+     "x": 0.5264,
+     "y": 0.2978,
+     "forca": 0.5,
+     "tg": 80.625
+    },
+    {
+     "t": 1.5625,
+     "tipo": "pontos_acendem",
+     "sup": "p2",
+     "x": 0.5136,
+     "y": 0.2525,
+     "forca": 0.5,
+     "tg": 81.5625
+    },
+    {
+     "t": 2.5,
+     "tipo": "pontos_acendem",
+     "sup": "mesa",
+     "x": 0.1794,
+     "y": 0.3041,
+     "forca": 1.0,
+     "tg": 82.5
+    },
+    {
+     "t": 3.4375,
+     "tipo": "pontos_acendem",
+     "sup": "p1",
+     "x": 0.409,
+     "y": 0.5865,
+     "forca": 0.5,
+     "tg": 83.4375
+    },
+    {
+     "t": 4.375,
+     "tipo": "pontos_acendem",
+     "sup": "p2",
+     "x": 0.6892,
+     "y": 0.4447,
+     "forca": 0.5,
+     "tg": 84.375
+    },
+    {
+     "t": 5.3125,
+     "tipo": "pontos_acendem",
+     "sup": "mesa",
+     "x": 0.6754,
+     "y": 0.4644,
+     "forca": 0.5,
+     "tg": 85.3125
+    },
+    {
+     "t": 6.25,
+     "tipo": "pontos_acendem",
+     "sup": "p1",
+     "x": 0.756,
+     "y": 0.48,
+     "forca": 1.0,
+     "tg": 86.25
+    },
+    {
+     "t": 7.1875,
+     "tipo": "pontos_acendem",
+     "sup": "p2",
+     "x": 0.5166,
+     "y": 0.427,
+     "forca": 0.5,
+     "tg": 87.1875
+    },
+    {
+     "t": 8.125,
+     "tipo": "pontos_acendem",
+     "sup": "mesa",
+     "x": 0.4504,
+     "y": 0.3219,
+     "forca": 0.5,
+     "tg": 88.125
+    },
+    {
+     "t": 9.0625,
+     "tipo": "pontos_acendem",
+     "sup": "p1",
+     "x": 0.4048,
+     "y": 0.3046,
+     "forca": 0.5,
+     "tg": 89.0625
+    },
+    {
+     "t": 10.0,
+     "tipo": "pontos_acendem",
+     "sup": "p2",
+     "x": 0.4724,
+     "y": 0.6631,
+     "forca": 1.0,
+     "tg": 90.0
+    },
+    {
+     "t": 10.9375,
+     "tipo": "pontos_acendem",
+     "sup": "mesa",
+     "x": 0.4335,
+     "y": 0.6643,
+     "forca": 0.5,
+     "tg": 90.9375
+    },
+    {
+     "t": 11.875,
+     "tipo": "pontos_acendem",
+     "sup": "p1",
+     "x": 0.6443,
+     "y": 0.5819,
+     "forca": 0.5,
+     "tg": 91.875
+    },
+    {
+     "t": 12.8125,
+     "tipo": "pontos_acendem",
+     "sup": "p2",
+     "x": 0.7035,
+     "y": 0.5643,
+     "forca": 0.5,
+     "tg": 92.8125
+    },
+    {
+     "t": 13.75,
+     "tipo": "pontos_acendem",
+     "sup": "mesa",
+     "x": 0.8692,
+     "y": 0.5002,
+     "forca": 1.0,
+     "tg": 93.75
+    },
+    {
+     "t": 14.6875,
+     "tipo": "pontos_acendem",
+     "sup": "p1",
+     "x": 0.4516,
+     "y": 0.4476,
+     "forca": 0.5,
+     "tg": 94.6875
+    },
+    {
+     "t": 2.5,
+     "tipo": "nota",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "A5",
+     "tg": 82.5
+    },
+    {
+     "t": 6.25,
+     "tipo": "nota",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "E5",
+     "tg": 86.25
+    },
+    {
+     "t": 10.0,
+     "tipo": "nota",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "D5",
+     "tg": 90.0
+    },
+    {
+     "t": 13.75,
+     "tipo": "nota",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "F5",
+     "tg": 93.75
+    }
+   ],
+   "arquivo": "blocos/08-loop-paris-pontos.wav"
+  },
+  {
+   "tipo": "trans",
+   "dur": 10.0,
+   "ato": "O",
+   "efeito": "materializa",
+   "titulo": "Os pontos viram a cidade real",
+   "de": "paris_pontos",
+   "para": "paris_foto",
+   "fonte_de": "cena-03",
+   "fonte_para": "cena-04",
+   "t0": 95.0,
+   "n": 9,
+   "id": "09-trans-paris-pontos-para-paris-foto",
+   "eventos": [
+    {
+     "t": 0.0,
+     "tipo": "pontos_adensam",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 6.0,
+     "tg": 95.0
+    },
+    {
+     "t": 6.25,
+     "tipo": "vira_foto",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 2.0,
+     "tg": 101.25
+    },
+    {
+     "t": 6.25,
+     "tipo": "gel_cresce",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 3.75,
+     "tg": 101.25
+    }
+   ],
+   "troca": 5.3125,
+   "arquivo": "blocos/09-trans-paris-pontos-para-paris-foto.wav"
+  },
+  {
+   "tipo": "acao",
+   "dur": 10.0,
+   "ato": "O",
+   "cena": "paris_foto",
+   "titulo": "Paris real e o gel monumental",
+   "fonte": "cena-04",
+   "pag": 12,
+   "t0": 105.0,
+   "n": 10,
+   "id": "10-acao-paris-foto",
+   "eventos": [
+    {
+     "t": 0.2,
+     "tipo": "gel_passa",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 4.0,
+     "tg": 105.2
+    },
+    {
+     "t": 0.0,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 105.0
+    },
+    {
+     "t": 1.875,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 106.875
+    },
+    {
+     "t": 3.75,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 108.75
+    },
+    {
+     "t": 5.625,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 110.625
+    },
+    {
+     "t": 7.5,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 112.5
+    },
+    {
+     "t": 9.375,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 114.375
+    },
+    {
+     "t": 0.0,
+     "tipo": "nota",
+     "sup": "p2",
+     "x": 0.6873,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "D5",
+     "tg": 105.0
+    },
+    {
+     "t": 3.75,
+     "tipo": "nota",
+     "sup": "mesa",
+     "x": 0.4766,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "A5",
+     "tg": 108.75
+    },
+    {
+     "t": 7.5,
+     "tipo": "nota",
+     "sup": "p2",
+     "x": 0.5242,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "F5",
+     "tg": 112.5
+    }
+   ],
+   "arquivo": "blocos/10-acao-paris-foto.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 15.0,
+   "ato": "O",
+   "cena": "paris_foto",
+   "titulo": "Paris real e o gel monumental",
+   "fonte": "cena-04",
+   "pag": 12,
+   "t0": 115.0,
+   "n": 11,
+   "id": "11-loop-paris-foto",
+   "eventos": [
+    {
+     "t": 1.25,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 116.25
+    },
+    {
+     "t": 3.125,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 118.125
+    },
+    {
+     "t": 5.0,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 120.0
+    },
+    {
+     "t": 6.875,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 121.875
+    },
+    {
+     "t": 8.75,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 123.75
+    },
+    {
+     "t": 10.625,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 125.625
+    },
+    {
+     "t": 12.5,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 127.5
+    },
+    {
+     "t": 14.375,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 129.375
+    },
+    {
+     "t": 1.25,
+     "tipo": "nota",
+     "sup": "p1",
+     "x": 0.2314,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "C6",
+     "tg": 116.25
+    },
+    {
+     "t": 5.0,
+     "tipo": "nota",
+     "sup": "p2",
+     "x": 0.205,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "D5",
+     "tg": 120.0
+    },
+    {
+     "t": 8.75,
+     "tipo": "nota",
+     "sup": "mesa",
+     "x": 0.2408,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "A5",
+     "tg": 123.75
+    },
+    {
+     "t": 12.5,
+     "tipo": "nota",
+     "sup": "mesa",
+     "x": 0.6028,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "F5",
+     "tg": 127.5
+    }
+   ],
+   "arquivo": "blocos/11-loop-paris-foto.wav"
+  },
+  {
+   "tipo": "trans",
+   "dur": 10.0,
+   "ato": "O",
+   "efeito": "fusao",
+   "titulo": "Do Arco à Ópera",
+   "de": "paris_foto",
+   "para": "opera",
+   "fonte_de": "cena-04",
+   "fonte_para": "extra-opera",
+   "t0": 130.0,
+   "n": 12,
+   "id": "12-trans-paris-foto-para-opera",
+   "eventos": [
+    {
+     "t": 0.5,
+     "tipo": "vento_solta",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 4.5,
+     "tg": 130.5
+    },
+    {
+     "t": 5.0,
+     "tipo": "remonta",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 4.5,
+     "tg": 135.0
+    },
+    {
+     "t": 1.25,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 131.25
+    },
+    {
+     "t": 3.125,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 133.125
+    },
+    {
+     "t": 5.0,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 135.0
+    },
+    {
+     "t": 6.875,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 136.875
+    },
+    {
+     "t": 8.75,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 138.75
+    }
+   ],
+   "troca": 5.9375,
+   "arquivo": "blocos/12-trans-paris-foto-para-opera.wav"
+  },
+  {
+   "tipo": "acao",
+   "dur": 10.0,
+   "ato": "O",
+   "cena": "opera",
+   "titulo": "A Ópera",
+   "fonte": "extra-opera",
+   "pag": 15,
+   "t0": 140.0,
+   "n": 13,
+   "id": "13-acao-opera",
+   "eventos": [
+    {
+     "t": 0.0,
+     "tipo": "pontos_montam",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.8,
+     "dur": 6.25,
+     "tg": 140.0
+    },
+    {
+     "t": 6.25,
+     "tipo": "vira_foto",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 2.0,
+     "tg": 146.25
+    },
+    {
+     "t": 7.1875,
+     "tipo": "gel_passa",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "dur": 4.0,
+     "tg": 147.1875
+    },
+    {
+     "t": 0.625,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 140.625
+    },
+    {
+     "t": 2.5,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 142.5
+    },
+    {
+     "t": 4.375,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 144.375
+    },
+    {
+     "t": 6.25,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 146.25
+    },
+    {
+     "t": 8.125,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 148.125
+    },
+    {
+     "t": 2.5,
+     "tipo": "nota",
+     "sup": "p1",
+     "x": 0.4503,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "A5",
+     "tg": 142.5
+    },
+    {
+     "t": 6.25,
+     "tipo": "nota",
+     "sup": "p1",
+     "x": 0.3187,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "D6",
+     "tg": 146.25
+    }
+   ],
+   "arquivo": "blocos/13-acao-opera.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 15.0,
+   "ato": "O",
+   "cena": "opera",
+   "titulo": "A Ópera",
+   "fonte": "extra-opera",
+   "pag": 15,
+   "t0": 150.0,
+   "n": 14,
+   "id": "14-loop-opera",
+   "eventos": [
+    {
+     "t": 0.0,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 150.0
+    },
+    {
+     "t": 1.875,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 151.875
+    },
+    {
+     "t": 3.75,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 153.75
+    },
+    {
+     "t": 5.625,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 155.625
+    },
+    {
+     "t": 7.5,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 157.5
+    },
+    {
+     "t": 9.375,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 159.375
+    },
+    {
+     "t": 11.25,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 161.25
+    },
+    {
+     "t": 13.125,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 163.125
+    },
+    {
+     "t": 0.0,
+     "tipo": "nota",
+     "sup": "mesa",
+     "x": 0.4866,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "F5",
+     "tg": 150.0
+    },
+    {
+     "t": 3.75,
+     "tipo": "nota",
+     "sup": "mesa",
+     "x": 0.2943,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "C6",
+     "tg": 153.75
+    },
+    {
+     "t": 7.5,
+     "tipo": "nota",
+     "sup": "p1",
+     "x": 0.4282,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "A5",
+     "tg": 157.5
+    },
+    {
+     "t": 11.25,
+     "tipo": "nota",
+     "sup": "p2",
+     "x": 0.4044,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "D6",
+     "tg": 161.25
+    }
+   ],
+   "arquivo": "blocos/14-loop-opera.wav"
+  },
+  {
+   "tipo": "trans",
+   "dur": 10.0,
+   "ato": "O",
+   "efeito": "fusao",
+   "titulo": "Da Ópera à ponte",
+   "de": "opera",
+   "para": "ponte",
+   "fonte_de": "extra-opera",
+   "fonte_para": "extra-ponte",
+   "t0": 165.0,
+   "n": 15,
+   "id": "15-trans-opera-para-ponte",
+   "eventos": [
+    {
+     "t": 0.5,
+     "tipo": "vento_solta",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 4.5,
+     "tg": 165.5
+    },
+    {
+     "t": 5.0,
+     "tipo": "remonta",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 4.5,
+     "tg": 170.0
+    },
+    {
+     "t": 0.0,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 165.0
+    },
+    {
+     "t": 1.875,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 166.875
+    },
+    {
+     "t": 3.75,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 168.75
+    },
+    {
+     "t": 5.625,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 170.625
+    },
+    {
+     "t": 7.5,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 172.5
+    },
+    {
+     "t": 9.375,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 174.375
+    }
+   ],
+   "troca": 5.625,
+   "arquivo": "blocos/15-trans-opera-para-ponte.wav"
+  },
+  {
+   "tipo": "acao",
+   "dur": 10.0,
+   "ato": "O",
+   "cena": "ponte",
+   "titulo": "Pont Alexandre III",
+   "fonte": "extra-ponte",
+   "pag": 17,
+   "t0": 175.0,
+   "n": 16,
+   "id": "16-acao-ponte",
+   "eventos": [
+    {
+     "t": 0.0,
+     "tipo": "pontos_montam",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.8,
+     "dur": 5.0,
+     "tg": 175.0
+    },
+    {
+     "t": 5.0,
+     "tipo": "vira_foto",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 2.0,
+     "tg": 180.0
+    },
+    {
+     "t": 5.9375,
+     "tipo": "gel_passa",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "dur": 4.0,
+     "tg": 180.9375
+    },
+    {
+     "t": 1.25,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 176.25
+    },
+    {
+     "t": 3.125,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 178.125
+    },
+    {
+     "t": 5.0,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 180.0
+    },
+    {
+     "t": 6.875,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 181.875
+    },
+    {
+     "t": 8.75,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 183.75
+    },
+    {
+     "t": 1.25,
+     "tipo": "nota",
+     "sup": "mesa",
+     "x": 0.5131,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "D5",
+     "tg": 176.25
+    },
+    {
+     "t": 5.0,
+     "tipo": "nota",
+     "sup": "p1",
+     "x": 0.7323,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "E5",
+     "tg": 180.0
+    },
+    {
+     "t": 8.75,
+     "tipo": "nota",
+     "sup": "mesa",
+     "x": 0.5819,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "A5",
+     "tg": 183.75
+    }
+   ],
+   "arquivo": "blocos/16-acao-ponte.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 15.0,
+   "ato": "O",
+   "cena": "ponte",
+   "titulo": "Pont Alexandre III",
+   "fonte": "extra-ponte",
+   "pag": 17,
+   "t0": 185.0,
+   "n": 17,
+   "id": "17-loop-ponte",
+   "eventos": [
+    {
+     "t": 0.625,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 185.625
+    },
+    {
+     "t": 2.5,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 187.5
+    },
+    {
+     "t": 4.375,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 189.375
+    },
+    {
+     "t": 6.25,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 191.25
+    },
+    {
+     "t": 8.125,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 193.125
+    },
+    {
+     "t": 10.0,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 195.0
+    },
+    {
+     "t": 11.875,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 196.875
+    },
+    {
+     "t": 13.75,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 198.75
+    },
+    {
+     "t": 2.5,
+     "tipo": "nota",
+     "sup": "mesa",
+     "x": 0.4057,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "F5",
+     "tg": 187.5
+    },
+    {
+     "t": 6.25,
+     "tipo": "nota",
+     "sup": "p1",
+     "x": 0.4526,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "D5",
+     "tg": 191.25
+    },
+    {
+     "t": 10.0,
+     "tipo": "nota",
+     "sup": "p1",
+     "x": 0.4863,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "E5",
+     "tg": 195.0
+    },
+    {
+     "t": 13.75,
+     "tipo": "nota",
+     "sup": "p2",
+     "x": 0.7862,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "A5",
+     "tg": 198.75
+    }
+   ],
+   "arquivo": "blocos/17-loop-ponte.wav"
+  },
+  {
+   "tipo": "trans",
+   "dur": 10.0,
+   "ato": "O",
+   "efeito": "fusao",
+   "titulo": "Da ponte à Place Vendôme",
+   "de": "ponte",
+   "para": "vendome",
+   "fonte_de": "extra-ponte",
+   "fonte_para": "extra-vendome",
+   "t0": 200.0,
+   "n": 18,
+   "id": "18-trans-ponte-para-vendome",
+   "eventos": [
+    {
+     "t": 0.5,
+     "tipo": "vento_solta",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 4.5,
+     "tg": 200.5
+    },
+    {
+     "t": 5.0,
+     "tipo": "remonta",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 4.5,
+     "tg": 205.0
+    },
+    {
+     "t": 0.625,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 200.625
+    },
+    {
+     "t": 2.5,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 202.5
+    },
+    {
+     "t": 4.375,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 204.375
+    },
+    {
+     "t": 6.25,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 206.25
+    },
+    {
+     "t": 8.125,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 208.125
+    }
+   ],
+   "troca": 6.25,
+   "arquivo": "blocos/18-trans-ponte-para-vendome.wav"
+  },
+  {
+   "tipo": "acao",
+   "dur": 10.0,
+   "ato": "O",
+   "cena": "vendome",
+   "titulo": "Place Vendôme",
+   "fonte": "extra-vendome",
+   "pag": 19,
+   "t0": 210.0,
+   "n": 19,
+   "id": "19-acao-vendome",
+   "eventos": [
+    {
+     "t": 0.0,
+     "tipo": "pontos_montam",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.8,
+     "dur": 3.75,
+     "tg": 210.0
+    },
+    {
+     "t": 3.75,
+     "tipo": "vira_foto",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 2.0,
+     "tg": 213.75
+    },
+    {
+     "t": 4.6875,
+     "tipo": "gel_passa",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "dur": 4.0,
+     "tg": 214.6875
+    },
+    {
+     "t": 0.0,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 210.0
+    },
+    {
+     "t": 1.875,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 211.875
+    },
+    {
+     "t": 3.75,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 213.75
+    },
+    {
+     "t": 5.625,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 215.625
+    },
+    {
+     "t": 7.5,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 217.5
+    },
+    {
+     "t": 9.375,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 219.375
+    },
+    {
+     "t": 0.0,
+     "tipo": "nota",
+     "sup": "p2",
+     "x": 0.2955,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "A5",
+     "tg": 210.0
+    },
+    {
+     "t": 3.75,
+     "tipo": "nota",
+     "sup": "p1",
+     "x": 0.6316,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "D6",
+     "tg": 213.75
+    },
+    {
+     "t": 7.5,
+     "tipo": "nota",
+     "sup": "p1",
+     "x": 0.641,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "C6",
+     "tg": 217.5
+    }
+   ],
+   "arquivo": "blocos/19-acao-vendome.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 15.0,
+   "ato": "O",
+   "cena": "vendome",
+   "titulo": "Place Vendôme",
+   "fonte": "extra-vendome",
+   "pag": 19,
+   "t0": 220.0,
+   "n": 20,
+   "id": "20-loop-vendome",
+   "eventos": [
+    {
+     "t": 1.25,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 221.25
+    },
+    {
+     "t": 3.125,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 223.125
+    },
+    {
+     "t": 5.0,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 225.0
+    },
+    {
+     "t": 6.875,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 226.875
+    },
+    {
+     "t": 8.75,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 228.75
+    },
+    {
+     "t": 10.625,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 230.625
+    },
+    {
+     "t": 12.5,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 232.5
+    },
+    {
+     "t": 14.375,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 234.375
+    },
+    {
+     "t": 1.25,
+     "tipo": "nota",
+     "sup": "p2",
+     "x": 0.6542,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "F5",
+     "tg": 221.25
+    },
+    {
+     "t": 5.0,
+     "tipo": "nota",
+     "sup": "p1",
+     "x": 0.364,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "A5",
+     "tg": 225.0
+    },
+    {
+     "t": 8.75,
+     "tipo": "nota",
+     "sup": "p2",
+     "x": 0.4069,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "D6",
+     "tg": 228.75
+    },
+    {
+     "t": 12.5,
+     "tipo": "nota",
+     "sup": "mesa",
+     "x": 0.428,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "C6",
+     "tg": 232.5
+    }
+   ],
+   "arquivo": "blocos/20-loop-vendome.wav"
+  },
+  {
+   "tipo": "trans",
+   "dur": 10.0,
+   "ato": "O",
+   "efeito": "fusao",
+   "titulo": "Da praça ao interior",
+   "de": "vendome",
+   "para": "galeria",
+   "fonte_de": "extra-vendome",
+   "fonte_para": "cena-05",
+   "t0": 235.0,
+   "n": 21,
+   "id": "21-trans-vendome-para-galeria",
+   "eventos": [
+    {
+     "t": 0.5,
+     "tipo": "vento_solta",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 4.5,
+     "tg": 235.5
+    },
+    {
+     "t": 5.0,
+     "tipo": "remonta",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 4.5,
+     "tg": 240.0
+    },
+    {
+     "t": 1.25,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 236.25
+    },
+    {
+     "t": 3.125,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 238.125
+    },
+    {
+     "t": 5.0,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 240.0
+    },
+    {
+     "t": 6.875,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 241.875
+    },
+    {
+     "t": 8.75,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.35,
+     "tg": 243.75
+    }
+   ],
+   "troca": 5.9375,
+   "arquivo": "blocos/21-trans-vendome-para-galeria.wav"
+  },
+  {
+   "tipo": "acao",
+   "dur": 10.0,
+   "ato": "O",
+   "cena": "galeria",
+   "titulo": "A Galeria dos Espelhos",
+   "fonte": "cena-05",
+   "pag": 21,
+   "t0": 245.0,
+   "n": 22,
+   "id": "22-acao-galeria",
+   "eventos": [
+    {
+     "t": 0.0,
+     "tipo": "pontos_montam",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.8,
+     "dur": 6.25,
+     "tg": 245.0
+    },
+    {
+     "t": 6.25,
+     "tipo": "vira_foto",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 2.0,
+     "tg": 251.25
+    },
+    {
+     "t": 7.1875,
+     "tipo": "gel_passa",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "dur": 4.0,
+     "tg": 252.1875
+    },
+    {
+     "t": 0.625,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 245.625
+    },
+    {
+     "t": 2.5,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 247.5
+    },
+    {
+     "t": 4.375,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 249.375
+    },
+    {
+     "t": 6.25,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 251.25
+    },
+    {
+     "t": 8.125,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 253.125
+    },
+    {
+     "t": 2.5,
+     "tipo": "nota",
+     "sup": "mesa",
+     "x": 0.5902,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "A5",
+     "tg": 247.5
+    },
+    {
+     "t": 6.25,
+     "tipo": "nota",
+     "sup": "p1",
+     "x": 0.4643,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "E5",
+     "tg": 251.25
+    },
+    {
+     "t": 2.0312,
+     "tipo": "espelho_brilha",
+     "sup": "p2",
+     "x": 0.1665,
+     "y": 0.4096,
+     "forca": 0.5,
+     "tg": 247.0312
+    },
+    {
+     "t": 5.7812,
+     "tipo": "espelho_brilha",
+     "sup": "p2",
+     "x": 0.7599,
+     "y": 0.4999,
+     "forca": 0.5,
+     "tg": 250.7812
+    },
+    {
+     "t": 9.5312,
+     "tipo": "espelho_brilha",
+     "sup": "p2",
+     "x": 0.5659,
+     "y": 0.5127,
+     "forca": 0.5,
+     "tg": 254.5312
+    }
+   ],
+   "arquivo": "blocos/22-acao-galeria.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 15.0,
+   "ato": "O",
+   "cena": "galeria",
+   "titulo": "A Galeria dos Espelhos",
+   "fonte": "cena-05",
+   "pag": 21,
+   "t0": 255.0,
+   "n": 23,
+   "id": "23-loop-galeria",
+   "eventos": [
+    {
+     "t": 0.0,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 255.0
+    },
+    {
+     "t": 1.875,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 256.875
+    },
+    {
+     "t": 3.75,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 258.75
+    },
+    {
+     "t": 5.625,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 260.625
+    },
+    {
+     "t": 7.5,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 262.5
+    },
+    {
+     "t": 9.375,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 264.375
+    },
+    {
+     "t": 11.25,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.7,
+     "tg": 266.25
+    },
+    {
+     "t": 13.125,
+     "tipo": "pulso_luz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.4,
+     "tg": 268.125
+    },
+    {
+     "t": 0.0,
+     "tipo": "nota",
+     "sup": "p2",
+     "x": 0.2221,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "D6",
+     "tg": 255.0
+    },
+    {
+     "t": 3.75,
+     "tipo": "nota",
+     "sup": "mesa",
+     "x": 0.4231,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "C6",
+     "tg": 258.75
+    },
+    {
+     "t": 7.5,
+     "tipo": "nota",
+     "sup": "mesa",
+     "x": 0.3321,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "A5",
+     "tg": 262.5
+    },
+    {
+     "t": 11.25,
+     "tipo": "nota",
+     "sup": "p2",
+     "x": 0.5431,
+     "y": 0.4,
+     "forca": 0.7,
+     "nota": "E5",
+     "tg": 266.25
+    },
+    {
+     "t": 3.2812,
+     "tipo": "espelho_brilha",
+     "sup": "p1",
+     "x": 0.6028,
+     "y": 0.3275,
+     "forca": 0.5,
+     "tg": 258.2812
+    },
+    {
+     "t": 7.0312,
+     "tipo": "espelho_brilha",
+     "sup": "p2",
+     "x": 0.8572,
+     "y": 0.5951,
+     "forca": 0.5,
+     "tg": 262.0312
+    },
+    {
+     "t": 10.7812,
+     "tipo": "espelho_brilha",
+     "sup": "p1",
+     "x": 0.8942,
+     "y": 0.595,
+     "forca": 0.5,
+     "tg": 265.7812
+    },
+    {
+     "t": 14.5312,
+     "tipo": "espelho_brilha",
+     "sup": "p2",
+     "x": 0.3116,
+     "y": 0.4308,
+     "forca": 0.5,
+     "tg": 269.5312
+    }
+   ],
+   "arquivo": "blocos/23-loop-galeria.wav"
+  },
+  {
+   "tipo": "trans",
+   "dur": 10.0,
+   "ato": "I",
+   "efeito": "apagar",
+   "titulo": "Da Galeria aos galhos (a Galeria se apaga)",
+   "de": "galeria",
+   "para": "galhos",
+   "fonte_de": "cena-05",
+   "fonte_para": "cena-07_ini → cena-07",
+   "t0": 270.0,
+   "n": 24,
+   "id": "24-trans-galeria-para-galhos",
+   "eventos": [
+    {
+     "t": 0.0,
+     "tipo": "parte_apaga",
+     "sup": "p2",
+     "x": 0.2154,
+     "y": 0.6056,
+     "forca": 1.0,
+     "nota": "F6",
+     "tg": 270.0
+    },
+    {
+     "t": 0.9375,
+     "tipo": "parte_apaga",
+     "sup": "mesa",
+     "x": 0.528,
+     "y": 0.3712,
+     "forca": 1.0,
+     "nota": "D6",
+     "tg": 270.9375
+    },
+    {
+     "t": 1.875,
+     "tipo": "parte_apaga",
+     "sup": "p1",
+     "x": 0.5306,
+     "y": 0.406,
+     "forca": 1.0,
+     "nota": "C6",
+     "tg": 271.875
+    },
+    {
+     "t": 2.8125,
+     "tipo": "parte_apaga",
+     "sup": "p2",
+     "x": 0.4073,
+     "y": 0.6145,
+     "forca": 1.0,
+     "nota": "A5",
+     "tg": 272.8125
+    },
+    {
+     "t": 3.75,
+     "tipo": "parte_apaga",
+     "sup": "mesa",
+     "x": 0.659,
+     "y": 0.453,
+     "forca": 1.0,
+     "nota": "G5",
+     "tg": 273.75
+    },
+    {
+     "t": 4.6875,
+     "tipo": "parte_apaga",
+     "sup": "p1",
+     "x": 0.3007,
+     "y": 0.7503,
+     "forca": 1.0,
+     "nota": "F5",
+     "tg": 274.6875
+    },
+    {
+     "t": 5.625,
+     "tipo": "parte_apaga",
+     "sup": "p2",
+     "x": 0.3437,
+     "y": 0.646,
+     "forca": 1.0,
+     "nota": "F6",
+     "tg": 275.625
+    },
+    {
+     "t": 7.5,
+     "tipo": "renasce",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 2.5,
+     "tg": 277.5
+    },
+    {
+     "t": 7.5,
+     "tipo": "galho_cresce",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.8,
+     "tg": 277.5
+    }
+   ],
+   "troca": 4.6875,
+   "arquivo": "blocos/24-trans-galeria-para-galhos.wav"
+  },
+  {
+   "tipo": "acao",
+   "dur": 10.0,
+   "ato": "I",
+   "cena": "galhos",
+   "titulo": "Galhos de luz",
+   "fonte": "cena-07_ini → cena-07",
+   "pag": 24,
+   "t0": 280.0,
+   "n": 25,
+   "id": "25-acao-galhos",
+   "eventos": [
+    {
+     "t": 0.3447,
+     "tipo": "galho_cresce",
+     "sup": "p2",
+     "x": 0.3622,
+     "y": 0.7487,
+     "forca": 0.743,
+     "tg": 280.3447
+    },
+    {
+     "t": 1.1544,
+     "tipo": "galho_cresce",
+     "sup": "p2",
+     "x": 0.2182,
+     "y": 0.672,
+     "forca": 0.902,
+     "tg": 281.1544
+    },
+    {
+     "t": 2.1806,
+     "tipo": "galho_cresce",
+     "sup": "p2",
+     "x": 0.5843,
+     "y": 0.1684,
+     "forca": 0.53,
+     "tg": 282.1806
+    },
+    {
+     "t": 2.7149,
+     "tipo": "galho_cresce",
+     "sup": "p2",
+     "x": 0.9234,
+     "y": 0.6931,
+     "forca": 0.521,
+     "tg": 282.7149
+    },
+    {
+     "t": 3.0629,
+     "tipo": "galho_cresce",
+     "sup": "p2",
+     "x": 0.156,
+     "y": 0.6411,
+     "forca": 0.962,
+     "tg": 283.0629
+    },
+    {
+     "t": 3.5054,
+     "tipo": "galho_cresce",
+     "sup": "mesa",
+     "x": 0.8725,
+     "y": 0.6699,
+     "forca": 0.958,
+     "tg": 283.5054
+    },
+    {
+     "t": 3.9055,
+     "tipo": "galho_cresce",
+     "sup": "mesa",
+     "x": 0.9288,
+     "y": 0.2575,
+     "forca": 0.823,
+     "tg": 283.9055
+    },
+    {
+     "t": 4.4855,
+     "tipo": "galho_cresce",
+     "sup": "mesa",
+     "x": 0.5003,
+     "y": 0.7214,
+     "forca": 0.777,
+     "tg": 284.4855
+    },
+    {
+     "t": 4.946,
+     "tipo": "galho_cresce",
+     "sup": "mesa",
+     "x": 0.2837,
+     "y": 0.44,
+     "forca": 0.94,
+     "tg": 284.946
+    },
+    {
+     "t": 5.3197,
+     "tipo": "galho_cresce",
+     "sup": "mesa",
+     "x": 0.5117,
+     "y": 0.1674,
+     "forca": 0.681,
+     "tg": 285.3197
+    },
+    {
+     "t": 5.6168,
+     "tipo": "galho_cresce",
+     "sup": "mesa",
+     "x": 0.6355,
+     "y": 0.685,
+     "forca": 0.956,
+     "tg": 285.6168
+    },
+    {
+     "t": 5.8728,
+     "tipo": "galho_cresce",
+     "sup": "mesa",
+     "x": 0.5661,
+     "y": 0.845,
+     "forca": 0.606,
+     "tg": 285.8728
+    },
+    {
+     "t": 6.2323,
+     "tipo": "galho_cresce",
+     "sup": "mesa",
+     "x": 0.6335,
+     "y": 0.602,
+     "forca": 0.583,
+     "tg": 286.2323
+    },
+    {
+     "t": 6.72,
+     "tipo": "galho_cresce",
+     "sup": "p1",
+     "x": 0.6133,
+     "y": 0.5902,
+     "forca": 0.719,
+     "tg": 286.72
+    },
+    {
+     "t": 6.9648,
+     "tipo": "galho_cresce",
+     "sup": "p1",
+     "x": 0.5325,
+     "y": 0.7179,
+     "forca": 0.713,
+     "tg": 286.9648
+    },
+    {
+     "t": 7.3836,
+     "tipo": "galho_cresce",
+     "sup": "p1",
+     "x": 0.4945,
+     "y": 0.2279,
+     "forca": 0.719,
+     "tg": 287.3836
+    },
+    {
+     "t": 7.6116,
+     "tipo": "galho_cresce",
+     "sup": "p1",
+     "x": 0.0836,
+     "y": 0.6771,
+     "forca": 0.613,
+     "tg": 287.6116
+    },
+    {
+     "t": 8.1504,
+     "tipo": "galho_cresce",
+     "sup": "p1",
+     "x": 0.9166,
+     "y": 0.6773,
+     "forca": 0.719,
+     "tg": 288.1504
+    },
+    {
+     "t": 8.4503,
+     "tipo": "galho_cresce",
+     "sup": "p1",
+     "x": 0.6137,
+     "y": 0.5789,
+     "forca": 0.597,
+     "tg": 288.4503
+    },
+    {
+     "t": 8.7394,
+     "tipo": "galho_cresce",
+     "sup": "p1",
+     "x": 0.883,
+     "y": 0.5323,
+     "forca": 0.78,
+     "tg": 288.7394
+    },
+    {
+     "t": 8.9756,
+     "tipo": "galho_cresce",
+     "sup": "p1",
+     "x": 0.517,
+     "y": 0.8238,
+     "forca": 0.685,
+     "tg": 288.9756
+    },
+    {
+     "t": 9.2835,
+     "tipo": "galho_cresce",
+     "sup": "p1",
+     "x": 0.4399,
+     "y": 0.3086,
+     "forca": 0.976,
+     "tg": 289.2835
+    },
+    {
+     "t": 1.25,
+     "tipo": "nota_grave",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.6,
+     "nota": "G5",
+     "tg": 281.25
+    },
+    {
+     "t": 5.0,
+     "tipo": "nota_grave",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.6,
+     "nota": "F5",
+     "tg": 285.0
+    },
+    {
+     "t": 8.75,
+     "tipo": "nota_grave",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.6,
+     "nota": "G5",
+     "tg": 288.75
+    }
+   ],
+   "arquivo": "blocos/25-acao-galhos.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 15.0,
+   "ato": "I",
+   "cena": "galhos",
+   "titulo": "Galhos de luz",
+   "fonte": "cena-07_ini → cena-07",
+   "pag": 24,
+   "t0": 290.0,
+   "n": 26,
+   "id": "26-loop-galhos",
+   "eventos": [
+    {
+     "t": 0.7422,
+     "tipo": "galho_cresce",
+     "sup": "p1",
+     "x": 0.7493,
+     "y": 0.8381,
+     "forca": 0.916,
+     "tg": 290.7422
+    },
+    {
+     "t": 1.7881,
+     "tipo": "galho_cresce",
+     "sup": "p1",
+     "x": 0.571,
+     "y": 0.3524,
+     "forca": 0.617,
+     "tg": 291.7881
+    },
+    {
+     "t": 2.2532,
+     "tipo": "galho_cresce",
+     "sup": "p1",
+     "x": 0.4311,
+     "y": 0.1704,
+     "forca": 0.538,
+     "tg": 292.2532
+    },
+    {
+     "t": 3.3069,
+     "tipo": "galho_cresce",
+     "sup": "p1",
+     "x": 0.2646,
+     "y": 0.4993,
+     "forca": 0.569,
+     "tg": 293.3069
+    },
+    {
+     "t": 4.936,
+     "tipo": "galho_cresce",
+     "sup": "p2",
+     "x": 0.5011,
+     "y": 0.4903,
+     "forca": 0.574,
+     "tg": 294.936
+    },
+    {
+     "t": 6.0222,
+     "tipo": "galho_cresce",
+     "sup": "p2",
+     "x": 0.8455,
+     "y": 0.7458,
+     "forca": 0.69,
+     "tg": 296.0222
+    },
+    {
+     "t": 6.9112,
+     "tipo": "galho_cresce",
+     "sup": "p1",
+     "x": 0.7898,
+     "y": 0.8406,
+     "forca": 0.826,
+     "tg": 296.9112
+    },
+    {
+     "t": 7.9992,
+     "tipo": "galho_cresce",
+     "sup": "p2",
+     "x": 0.0519,
+     "y": 0.2308,
+     "forca": 0.548,
+     "tg": 297.9992
+    },
+    {
+     "t": 8.8016,
+     "tipo": "galho_cresce",
+     "sup": "p1",
+     "x": 0.4572,
+     "y": 0.4171,
+     "forca": 0.729,
+     "tg": 298.8016
+    },
+    {
+     "t": 10.3615,
+     "tipo": "galho_cresce",
+     "sup": "p2",
+     "x": 0.6654,
+     "y": 0.2138,
+     "forca": 0.551,
+     "tg": 300.3615
+    },
+    {
+     "t": 11.0651,
+     "tipo": "galho_cresce",
+     "sup": "mesa",
+     "x": 0.6657,
+     "y": 0.5541,
+     "forca": 0.914,
+     "tg": 301.0651
+    },
+    {
+     "t": 12.0066,
+     "tipo": "galho_cresce",
+     "sup": "p1",
+     "x": 0.4841,
+     "y": 0.391,
+     "forca": 0.563,
+     "tg": 302.0066
+    },
+    {
+     "t": 13.1165,
+     "tipo": "galho_cresce",
+     "sup": "p2",
+     "x": 0.4186,
+     "y": 0.4078,
+     "forca": 0.712,
+     "tg": 303.1165
+    },
+    {
+     "t": 14.2461,
+     "tipo": "galho_cresce",
+     "sup": "p2",
+     "x": 0.5503,
+     "y": 0.3039,
+     "forca": 0.893,
+     "tg": 304.2461
+    },
+    {
+     "t": 2.5,
+     "tipo": "nota_grave",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.6,
+     "nota": "F5",
+     "tg": 292.5
+    },
+    {
+     "t": 6.25,
+     "tipo": "nota_grave",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.6,
+     "nota": "G5",
+     "tg": 296.25
+    },
+    {
+     "t": 10.0,
+     "tipo": "nota_grave",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.6,
+     "nota": "F5",
+     "tg": 300.0
+    },
+    {
+     "t": 13.75,
+     "tipo": "nota_grave",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.6,
+     "nota": "G5",
+     "tg": 303.75
+    }
+   ],
+   "arquivo": "blocos/26-loop-galhos.wav"
+  },
+  {
+   "tipo": "trans",
+   "dur": 10.0,
+   "ato": "I",
+   "efeito": "gel_toma",
+   "titulo": "Dos galhos às flores",
+   "de": "galhos",
+   "para": "flores",
+   "fonte_de": "cena-07_ini → cena-07",
+   "fonte_para": "cena-08",
+   "t0": 305.0,
+   "n": 27,
+   "id": "27-trans-galhos-para-flores",
+   "eventos": [
+    {
+     "t": 0.3,
+     "tipo": "gel_cobre",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 8.0,
+     "tg": 305.3
+    },
+    {
+     "t": 3.4375,
+     "tipo": "flor_abre",
+     "sup": "p2",
+     "x": 0.2595,
+     "y": 0.302,
+     "forca": 0.6,
+     "nota": "F6",
+     "tg": 308.4375
+    },
+    {
+     "t": 4.375,
+     "tipo": "flor_abre",
+     "sup": "p2",
+     "x": 0.4758,
+     "y": 0.5409,
+     "forca": 0.6,
+     "nota": "F5",
+     "tg": 309.375
+    },
+    {
+     "t": 5.3125,
+     "tipo": "flor_abre",
+     "sup": "mesa",
+     "x": 0.586,
+     "y": 0.5158,
+     "forca": 0.6,
+     "nota": "G5",
+     "tg": 310.3125
+    },
+    {
+     "t": 6.25,
+     "tipo": "flor_abre",
+     "sup": "mesa",
+     "x": 0.68,
+     "y": 0.4216,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 311.25
+    },
+    {
+     "t": 7.1875,
+     "tipo": "flor_abre",
+     "sup": "mesa",
+     "x": 0.3134,
+     "y": 0.4619,
+     "forca": 0.6,
+     "nota": "C6",
+     "tg": 312.1875
+    },
+    {
+     "t": 8.125,
+     "tipo": "flor_abre",
+     "sup": "p1",
+     "x": 0.8615,
+     "y": 0.6358,
+     "forca": 0.6,
+     "nota": "D6",
+     "tg": 313.125
+    },
+    {
+     "t": 9.0625,
+     "tipo": "flor_abre",
+     "sup": "p1",
+     "x": 0.5917,
+     "y": 0.6442,
+     "forca": 0.6,
+     "nota": "F6",
+     "tg": 314.0625
+    }
+   ],
+   "troca": 5.3125,
+   "arquivo": "blocos/27-trans-galhos-para-flores.wav"
+  },
+  {
+   "tipo": "acao",
+   "dur": 10.0,
+   "ato": "I",
+   "cena": "flores",
+   "titulo": "O gel abre as flores",
+   "fonte": "cena-08",
+   "pag": 26,
+   "t0": 315.0,
+   "n": 28,
+   "id": "28-acao-flores",
+   "eventos": [
+    {
+     "t": 0.0324,
+     "tipo": "flor_abre",
+     "sup": "p2",
+     "x": 0.8673,
+     "y": 0.6507,
+     "forca": 1.0,
+     "nota": "F5",
+     "tg": 315.0324
+    },
+    {
+     "t": 0.9453,
+     "tipo": "flor_abre",
+     "sup": "p2",
+     "x": 0.5839,
+     "y": 0.6487,
+     "forca": 0.7,
+     "nota": "A5",
+     "tg": 315.9453
+    },
+    {
+     "t": 1.8969,
+     "tipo": "flor_abre",
+     "sup": "p2",
+     "x": 0.9146,
+     "y": 0.5647,
+     "forca": 0.7,
+     "nota": "D6",
+     "tg": 316.8969
+    },
+    {
+     "t": 2.8332,
+     "tipo": "flor_abre",
+     "sup": "p2",
+     "x": 0.3896,
+     "y": 0.6554,
+     "forca": 0.7,
+     "nota": "F5",
+     "tg": 317.8332
+    },
+    {
+     "t": 3.7845,
+     "tipo": "flor_abre",
+     "sup": "mesa",
+     "x": 0.1908,
+     "y": 0.2964,
+     "forca": 1.0,
+     "nota": "A5",
+     "tg": 318.7845
+    },
+    {
+     "t": 4.6895,
+     "tipo": "flor_abre",
+     "sup": "mesa",
+     "x": 0.3354,
+     "y": 0.6649,
+     "forca": 0.7,
+     "nota": "D6",
+     "tg": 319.6895
+    },
+    {
+     "t": 5.6367,
+     "tipo": "flor_abre",
+     "sup": "mesa",
+     "x": 0.1914,
+     "y": 0.7899,
+     "forca": 0.7,
+     "nota": "F5",
+     "tg": 320.6367
+    },
+    {
+     "t": 6.5829,
+     "tipo": "flor_abre",
+     "sup": "mesa",
+     "x": 0.2359,
+     "y": 0.7657,
+     "forca": 0.7,
+     "nota": "A5",
+     "tg": 321.5829
+    },
+    {
+     "t": 7.5264,
+     "tipo": "flor_abre",
+     "sup": "p1",
+     "x": 0.5423,
+     "y": 0.3633,
+     "forca": 1.0,
+     "nota": "D6",
+     "tg": 322.5264
+    },
+    {
+     "t": 8.4597,
+     "tipo": "flor_abre",
+     "sup": "p1",
+     "x": 0.4022,
+     "y": 0.5622,
+     "forca": 0.7,
+     "nota": "F5",
+     "tg": 323.4597
+    },
+    {
+     "t": 9.4183,
+     "tipo": "flor_abre",
+     "sup": "p1",
+     "x": 0.8476,
+     "y": 0.5181,
+     "forca": 0.7,
+     "nota": "A5",
+     "tg": 324.4183
+    },
+    {
+     "t": 0.2,
+     "tipo": "gel_passa",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.6,
+     "dur": 4.0,
+     "tg": 315.2
+    }
+   ],
+   "arquivo": "blocos/28-acao-flores.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 15.0,
+   "ato": "I",
+   "cena": "flores",
+   "titulo": "O gel abre as flores",
+   "fonte": "cena-08",
+   "pag": 26,
+   "t0": 325.0,
+   "n": 29,
+   "id": "29-loop-flores",
+   "eventos": [
+    {
+     "t": 0.3189,
+     "tipo": "flor_abre",
+     "sup": "p1",
+     "x": 0.7684,
+     "y": 0.4979,
+     "forca": 0.7,
+     "nota": "D6",
+     "tg": 325.3189
+    },
+    {
+     "t": 1.2757,
+     "tipo": "flor_abre",
+     "sup": "p2",
+     "x": 0.2472,
+     "y": 0.4876,
+     "forca": 1.0,
+     "nota": "F5",
+     "tg": 326.2757
+    },
+    {
+     "t": 2.1886,
+     "tipo": "flor_abre",
+     "sup": "p2",
+     "x": 0.3947,
+     "y": 0.3359,
+     "forca": 0.7,
+     "nota": "A5",
+     "tg": 327.1886
+    },
+    {
+     "t": 3.152,
+     "tipo": "flor_abre",
+     "sup": "mesa",
+     "x": 0.489,
+     "y": 0.3757,
+     "forca": 0.7,
+     "nota": "D6",
+     "tg": 328.152
+    },
+    {
+     "t": 4.0886,
+     "tipo": "flor_abre",
+     "sup": "mesa",
+     "x": 0.8216,
+     "y": 0.2658,
+     "forca": 0.7,
+     "nota": "F5",
+     "tg": 329.0886
+    },
+    {
+     "t": 5.0159,
+     "tipo": "flor_abre",
+     "sup": "p1",
+     "x": 0.3007,
+     "y": 0.58,
+     "forca": 1.0,
+     "nota": "A5",
+     "tg": 330.0159
+    },
+    {
+     "t": 5.9869,
+     "tipo": "flor_abre",
+     "sup": "p1",
+     "x": 0.8273,
+     "y": 0.4238,
+     "forca": 0.7,
+     "nota": "D6",
+     "tg": 330.9869
+    },
+    {
+     "t": 6.9043,
+     "tipo": "flor_abre",
+     "sup": "p2",
+     "x": 0.718,
+     "y": 0.7691,
+     "forca": 0.7,
+     "nota": "F5",
+     "tg": 331.9043
+    },
+    {
+     "t": 7.8479,
+     "tipo": "flor_abre",
+     "sup": "p2",
+     "x": 0.2008,
+     "y": 0.6113,
+     "forca": 0.7,
+     "nota": "A5",
+     "tg": 332.8479
+    },
+    {
+     "t": 8.7882,
+     "tipo": "flor_abre",
+     "sup": "mesa",
+     "x": 0.905,
+     "y": 0.7298,
+     "forca": 1.0,
+     "nota": "D6",
+     "tg": 333.7882
+    },
+    {
+     "t": 9.6894,
+     "tipo": "flor_abre",
+     "sup": "mesa",
+     "x": 0.1881,
+     "y": 0.3175,
+     "forca": 0.7,
+     "nota": "F5",
+     "tg": 334.6894
+    },
+    {
+     "t": 10.6323,
+     "tipo": "flor_abre",
+     "sup": "p1",
+     "x": 0.4461,
+     "y": 0.577,
+     "forca": 0.7,
+     "nota": "A5",
+     "tg": 335.6323
+    },
+    {
+     "t": 11.5869,
+     "tipo": "flor_abre",
+     "sup": "p1",
+     "x": 0.7814,
+     "y": 0.2921,
+     "forca": 0.7,
+     "nota": "D6",
+     "tg": 336.5869
+    },
+    {
+     "t": 12.5453,
+     "tipo": "flor_abre",
+     "sup": "p2",
+     "x": 0.4198,
+     "y": 0.7183,
+     "forca": 1.0,
+     "nota": "F5",
+     "tg": 337.5453
+    },
+    {
+     "t": 13.4486,
+     "tipo": "flor_abre",
+     "sup": "p2",
+     "x": 0.512,
+     "y": 0.4868,
+     "forca": 0.7,
+     "nota": "A5",
+     "tg": 338.4486
+    },
+    {
+     "t": 14.3765,
+     "tipo": "flor_abre",
+     "sup": "mesa",
+     "x": 0.6009,
+     "y": 0.4055,
+     "forca": 0.7,
+     "nota": "D6",
+     "tg": 339.3765
+    }
+   ],
+   "arquivo": "blocos/29-loop-flores.wav"
+  },
+  {
+   "tipo": "trans",
+   "dur": 10.0,
+   "ato": "I",
+   "efeito": "absorve",
+   "titulo": "O jardim absorve o gel",
+   "de": "flores",
+   "para": "jardim",
+   "fonte_de": "cena-08",
+   "fonte_para": "cena-09",
+   "t0": 340.0,
+   "n": 30,
+   "id": "30-trans-flores-para-jardim",
+   "eventos": [
+    {
+     "t": 0.3,
+     "tipo": "gel_some",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 8.0,
+     "tg": 340.3
+    },
+    {
+     "t": 0.3125,
+     "tipo": "flor_abre",
+     "sup": "p1",
+     "x": 0.3809,
+     "y": 0.6611,
+     "forca": 0.5,
+     "nota": "F5",
+     "tg": 340.3125
+    },
+    {
+     "t": 2.1875,
+     "tipo": "flor_abre",
+     "sup": "p1",
+     "x": 0.2993,
+     "y": 0.4973,
+     "forca": 0.5,
+     "nota": "D6",
+     "tg": 342.1875
+    },
+    {
+     "t": 4.0625,
+     "tipo": "flor_abre",
+     "sup": "mesa",
+     "x": 0.6005,
+     "y": 0.5845,
+     "forca": 0.5,
+     "nota": "A5",
+     "tg": 344.0625
+    },
+    {
+     "t": 5.9375,
+     "tipo": "flor_abre",
+     "sup": "p1",
+     "x": 0.8367,
+     "y": 0.3969,
+     "forca": 0.5,
+     "nota": "F5",
+     "tg": 345.9375
+    },
+    {
+     "t": 7.8125,
+     "tipo": "flor_abre",
+     "sup": "mesa",
+     "x": 0.2543,
+     "y": 0.6021,
+     "forca": 0.5,
+     "nota": "D6",
+     "tg": 347.8125
+    },
+    {
+     "t": 9.6875,
+     "tipo": "flor_abre",
+     "sup": "mesa",
+     "x": 0.3262,
+     "y": 0.5758,
+     "forca": 0.5,
+     "nota": "A5",
+     "tg": 349.6875
+    },
+    {
+     "t": 5.9375,
+     "tipo": "brisa",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.6,
+     "dur": 4.0,
+     "tg": 345.9375
+    }
+   ],
+   "troca": 5.0,
+   "arquivo": "blocos/30-trans-flores-para-jardim.wav"
+  },
+  {
+   "tipo": "acao",
+   "dur": 10.0,
+   "ato": "I",
+   "cena": "jardim",
+   "titulo": "O jardim vivo",
+   "fonte": "cena-09",
+   "pag": 27,
+   "t0": 350.0,
+   "n": 31,
+   "id": "31-acao-jardim",
+   "eventos": [
+    {
+     "t": 2.5,
+     "tipo": "brisa",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.6,
+     "dur": 3.5,
+     "tg": 352.5
+    },
+    {
+     "t": 5.3125,
+     "tipo": "flor_abre",
+     "sup": "p1",
+     "x": 0.5978,
+     "y": 0.523,
+     "forca": 0.5,
+     "nota": "C6",
+     "tg": 355.3125
+    },
+    {
+     "t": 7.1875,
+     "tipo": "flor_abre",
+     "sup": "p2",
+     "x": 0.7249,
+     "y": 0.6372,
+     "forca": 0.5,
+     "nota": "C6",
+     "tg": 357.1875
+    },
+    {
+     "t": 9.0625,
+     "tipo": "flor_abre",
+     "sup": "p2",
+     "x": 0.8899,
+     "y": 0.3575,
+     "forca": 0.5,
+     "nota": "C6",
+     "tg": 359.0625
+    }
+   ],
+   "arquivo": "blocos/31-acao-jardim.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 15.0,
+   "ato": "I",
+   "cena": "jardim",
+   "titulo": "O jardim vivo",
+   "fonte": "cena-09",
+   "pag": 27,
+   "t0": 360.0,
+   "n": 32,
+   "id": "32-loop-jardim",
+   "eventos": [
+    {
+     "t": 0.0,
+     "tipo": "brisa",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.6,
+     "dur": 3.5,
+     "tg": 360.0
+    },
+    {
+     "t": 7.5,
+     "tipo": "brisa",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.6,
+     "dur": 3.5,
+     "tg": 367.5
+    },
+    {
+     "t": 0.9375,
+     "tipo": "flor_abre",
+     "sup": "p2",
+     "x": 0.5398,
+     "y": 0.6159,
+     "forca": 0.5,
+     "nota": "C6",
+     "tg": 360.9375
+    },
+    {
+     "t": 2.8125,
+     "tipo": "flor_abre",
+     "sup": "p1",
+     "x": 0.667,
+     "y": 0.5669,
+     "forca": 0.5,
+     "nota": "C6",
+     "tg": 362.8125
+    },
+    {
+     "t": 4.6875,
+     "tipo": "flor_abre",
+     "sup": "mesa",
+     "x": 0.6023,
+     "y": 0.3916,
+     "forca": 0.5,
+     "nota": "C6",
+     "tg": 364.6875
+    },
+    {
+     "t": 6.5625,
+     "tipo": "flor_abre",
+     "sup": "p1",
+     "x": 0.0906,
+     "y": 0.4314,
+     "forca": 0.5,
+     "nota": "C6",
+     "tg": 366.5625
+    },
+    {
+     "t": 10.3125,
+     "tipo": "flor_abre",
+     "sup": "p1",
+     "x": 0.8439,
+     "y": 0.3985,
+     "forca": 0.5,
+     "nota": "C6",
+     "tg": 370.3125
+    },
+    {
+     "t": 12.1875,
+     "tipo": "flor_abre",
+     "sup": "p1",
+     "x": 0.5374,
+     "y": 0.4631,
+     "forca": 0.5,
+     "nota": "C6",
+     "tg": 372.1875
+    },
+    {
+     "t": 14.0625,
+     "tipo": "flor_abre",
+     "sup": "p2",
+     "x": 0.3153,
+     "y": 0.4166,
+     "forca": 0.5,
+     "nota": "C6",
+     "tg": 374.0625
+    }
+   ],
+   "arquivo": "blocos/32-loop-jardim.wav"
+  },
+  {
+   "tipo": "trans",
+   "dur": 10.0,
+   "ato": "II",
+   "efeito": "estado",
+   "titulo": "Do jardim ao lago",
+   "de": "jardim",
+   "para": "lago_vazio",
+   "fonte_de": "cena-09",
+   "fonte_para": "cena-10_ini",
+   "t0": 375.0,
+   "n": 33,
+   "id": "33-trans-jardim-para-lago-vazio",
+   "eventos": [
+    {
+     "t": 0.5,
+     "tipo": "muda_estado",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 8.5,
+     "tg": 375.5
+    },
+    {
+     "t": 1.0,
+     "tipo": "escorre",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 5.0,
+     "tg": 376.0
+    },
+    {
+     "t": 6.5625,
+     "tipo": "gota_lago",
+     "sup": "p2",
+     "x": 0.1739,
+     "y": 0.6005,
+     "forca": 0.7,
+     "nota": "B5",
+     "tg": 381.5625
+    },
+    {
+     "t": 7.5,
+     "tipo": "gota_lago",
+     "sup": "p2",
+     "x": 0.883,
+     "y": 0.8189,
+     "forca": 0.7,
+     "nota": "D5",
+     "tg": 382.5
+    },
+    {
+     "t": 8.9062,
+     "tipo": "gota_lago",
+     "sup": "p2",
+     "x": 0.4672,
+     "y": 0.7786,
+     "forca": 0.7,
+     "nota": "A5",
+     "tg": 383.9062
+    }
+   ],
+   "troca": 4.6875,
+   "arquivo": "blocos/33-trans-jardim-para-lago-vazio.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 10.0,
+   "ato": "II",
+   "cena": "lago_vazio",
+   "titulo": "O lago de gel, ainda sem gotas",
+   "fonte": "cena-10_ini",
+   "pag": 32,
+   "t0": 385.0,
+   "n": 34,
+   "id": "34-loop-lago-vazio",
+   "eventos": [],
+   "arquivo": "blocos/34-loop-lago-vazio.wav"
+  },
+  {
+   "tipo": "trans",
+   "dur": 10.0,
+   "ato": "II",
+   "efeito": "gotas",
+   "titulo": "As primeiras gotas caem no lago",
+   "de": "lago_vazio",
+   "para": "lago",
+   "fonte_de": "cena-10_ini",
+   "fonte_para": "cena-10",
+   "t0": 395.0,
+   "n": 35,
+   "id": "35-trans-lago-vazio-para-lago",
+   "eventos": [
+    {
+     "t": 2.5,
+     "tipo": "gota_lago",
+     "sup": "mesa",
+     "x": 0.1248,
+     "y": 0.6407,
+     "forca": 0.657,
+     "nota": "D5",
+     "tg": 397.5
+    },
+    {
+     "t": 3.9062,
+     "tipo": "gota_lago",
+     "sup": "mesa",
+     "x": 0.2925,
+     "y": 0.8231,
+     "forca": 0.637,
+     "nota": "A5",
+     "tg": 398.9062
+    },
+    {
+     "t": 5.3125,
+     "tipo": "gota_lago",
+     "sup": "p2",
+     "x": 0.563,
+     "y": 0.7637,
+     "forca": 0.718,
+     "nota": "D5",
+     "tg": 400.3125
+    },
+    {
+     "t": 6.25,
+     "tipo": "gota_lago",
+     "sup": "p1",
+     "x": 0.7912,
+     "y": 0.7077,
+     "forca": 0.871,
+     "nota": "D5",
+     "tg": 401.25
+    },
+    {
+     "t": 7.6562,
+     "tipo": "gota_lago",
+     "sup": "p1",
+     "x": 0.7493,
+     "y": 0.762,
+     "forca": 0.852,
+     "nota": "A5",
+     "tg": 402.6562
+    },
+    {
+     "t": 8.5938,
+     "tipo": "gota_lago",
+     "sup": "p1",
+     "x": 0.5673,
+     "y": 0.7665,
+     "forca": 0.9,
+     "nota": "A5",
+     "tg": 403.5938
+    },
+    {
+     "t": 9.0625,
+     "tipo": "gota_lago",
+     "sup": "p1",
+     "x": 0.2994,
+     "y": 0.6163,
+     "forca": 0.9,
+     "nota": "D5",
+     "tg": 404.0625
+    }
+   ],
+   "troca": 5.3125,
+   "arquivo": "blocos/35-trans-lago-vazio-para-lago.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 10.0,
+   "ato": "II",
+   "cena": "lago",
+   "titulo": "O lago de gel — gotas no ritmo",
+   "fonte": "cena-10",
+   "pag": 32,
+   "t0": 405.0,
+   "n": 36,
+   "id": "36-loop-lago",
+   "eventos": [
+    {
+     "t": 0.0,
+     "tipo": "gota_lago",
+     "sup": "p1",
+     "x": 0.2636,
+     "y": 0.6211,
+     "forca": 1.0,
+     "nota": "D5",
+     "tg": 405.0
+    },
+    {
+     "t": 1.4062,
+     "tipo": "gota_lago",
+     "sup": "mesa",
+     "x": 0.359,
+     "y": 0.7063,
+     "forca": 0.75,
+     "nota": "A5",
+     "tg": 406.4062
+    },
+    {
+     "t": 2.8125,
+     "tipo": "gota_lago",
+     "sup": "mesa",
+     "x": 0.7182,
+     "y": 0.8365,
+     "forca": 0.75,
+     "nota": "D5",
+     "tg": 407.8125
+    },
+    {
+     "t": 3.75,
+     "tipo": "gota_lago",
+     "sup": "p1",
+     "x": 0.1644,
+     "y": 0.6071,
+     "forca": 1.0,
+     "nota": "E5",
+     "tg": 408.75
+    },
+    {
+     "t": 5.1562,
+     "tipo": "gota_lago",
+     "sup": "p1",
+     "x": 0.8989,
+     "y": 0.7317,
+     "forca": 0.75,
+     "nota": "B5",
+     "tg": 410.1562
+    },
+    {
+     "t": 6.0938,
+     "tipo": "gota_lago",
+     "sup": "p2",
+     "x": 0.5608,
+     "y": 0.6873,
+     "forca": 0.75,
+     "nota": "D5",
+     "tg": 411.0938
+    },
+    {
+     "t": 6.5625,
+     "tipo": "gota_lago",
+     "sup": "p1",
+     "x": 0.2283,
+     "y": 0.7379,
+     "forca": 0.75,
+     "nota": "E5",
+     "tg": 411.5625
+    },
+    {
+     "t": 7.5,
+     "tipo": "gota_lago",
+     "sup": "p2",
+     "x": 0.2314,
+     "y": 0.6858,
+     "forca": 1.0,
+     "nota": "G5",
+     "tg": 412.5
+    },
+    {
+     "t": 8.4375,
+     "tipo": "gota_lago",
+     "sup": "p1",
+     "x": 0.1053,
+     "y": 0.6866,
+     "forca": 0.75,
+     "nota": "B5",
+     "tg": 413.4375
+    },
+    {
+     "t": 8.9062,
+     "tipo": "gota_lago",
+     "sup": "mesa",
+     "x": 0.776,
+     "y": 0.7964,
+     "forca": 0.75,
+     "nota": "D6",
+     "tg": 413.9062
+    }
+   ],
+   "arquivo": "blocos/36-loop-lago.wav"
+  },
+  {
+   "tipo": "trans",
+   "dur": 20.0,
+   "ato": "II",
+   "efeito": "gota_joia",
+   "titulo": "A gota vira joia",
+   "de": "lago",
+   "para": "diamantes",
+   "fonte_de": "cena-10",
+   "fonte_para": "cena-11",
+   "t0": 415.0,
+   "n": 37,
+   "id": "37-trans-lago-para-diamantes",
+   "eventos": [
+    {
+     "t": 0.5,
+     "tipo": "muda_estado",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 10.125,
+     "tg": 415.5
+    },
+    {
+     "t": 0.3125,
+     "tipo": "gota_lago",
+     "sup": "mesa",
+     "x": 0.1701,
+     "y": 0.6848,
+     "forca": 0.6,
+     "nota": "B5",
+     "tg": 415.3125
+    },
+    {
+     "t": 1.25,
+     "tipo": "gota_lago",
+     "sup": "p1",
+     "x": 0.1541,
+     "y": 0.6925,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 416.25
+    },
+    {
+     "t": 2.6562,
+     "tipo": "gota_lago",
+     "sup": "p1",
+     "x": 0.5444,
+     "y": 0.7608,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 417.6562
+    },
+    {
+     "t": 4.0625,
+     "tipo": "gota_lago",
+     "sup": "p1",
+     "x": 0.2046,
+     "y": 0.6736,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 419.0625
+    },
+    {
+     "t": 8.75,
+     "tipo": "gota_lago",
+     "sup": "mesa",
+     "x": 0.2577,
+     "y": 0.7407,
+     "forca": 0.6,
+     "nota": "B5",
+     "tg": 423.75
+    },
+    {
+     "t": 12.5,
+     "tipo": "diamante_cai",
+     "sup": "p2",
+     "x": 0.2179,
+     "y": 0.5911,
+     "forca": 0.55,
+     "nota": "D5",
+     "tg": 427.5
+    },
+    {
+     "t": 14.375,
+     "tipo": "diamante_cai",
+     "sup": "mesa",
+     "x": 0.7055,
+     "y": 0.6948,
+     "forca": 0.55,
+     "nota": "D5",
+     "tg": 429.375
+    },
+    {
+     "t": 16.25,
+     "tipo": "diamante_cai",
+     "sup": "mesa",
+     "x": 0.2548,
+     "y": 0.5584,
+     "forca": 0.55,
+     "nota": "D5",
+     "tg": 431.25
+    },
+    {
+     "t": 18.125,
+     "tipo": "diamante_cai",
+     "sup": "p2",
+     "x": 0.5188,
+     "y": 0.7668,
+     "forca": 0.55,
+     "nota": "D5",
+     "tg": 433.125
+    },
+    {
+     "t": 10.625,
+     "tipo": "gota_toca",
+     "sup": "p2",
+     "x": 0.55,
+     "y": 0.75,
+     "forca": 1.0,
+     "tg": 425.625
+    }
+   ],
+   "troca": 10.625,
+   "arquivo": "blocos/37-trans-lago-para-diamantes.wav"
+  },
+  {
+   "tipo": "acao",
+   "dur": 10.0,
+   "ato": "II",
+   "cena": "diamantes",
+   "titulo": "A cortina de joias",
+   "fonte": "cena-11",
+   "pag": 34,
+   "t0": 435.0,
+   "n": 38,
+   "id": "38-acao-diamantes",
+   "eventos": [
+    {
+     "t": 0.0,
+     "tipo": "diamante_cai",
+     "sup": "p2",
+     "x": 0.2346,
+     "y": 0.7074,
+     "forca": 1.0,
+     "nota": "D5",
+     "tg": 435.0
+    },
+    {
+     "t": 0.9375,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.1172,
+     "y": 0.5544,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 435.9375
+    },
+    {
+     "t": 1.875,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.859,
+     "y": 0.5797,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 436.875
+    },
+    {
+     "t": 2.8125,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.9081,
+     "y": 0.7159,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 437.8125
+    },
+    {
+     "t": 3.2812,
+     "tipo": "diamante_cai",
+     "sup": "p2",
+     "x": 0.1482,
+     "y": 0.784,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 438.2812
+    },
+    {
+     "t": 3.75,
+     "tipo": "diamante_cai",
+     "sup": "p2",
+     "x": 0.8226,
+     "y": 0.6829,
+     "forca": 1.0,
+     "nota": "D5",
+     "tg": 438.75
+    },
+    {
+     "t": 4.2188,
+     "tipo": "diamante_cai",
+     "sup": "mesa",
+     "x": 0.5468,
+     "y": 0.8288,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 439.2188
+    },
+    {
+     "t": 4.6875,
+     "tipo": "diamante_cai",
+     "sup": "p2",
+     "x": 0.2406,
+     "y": 0.8192,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 439.6875
+    },
+    {
+     "t": 5.1562,
+     "tipo": "diamante_cai",
+     "sup": "mesa",
+     "x": 0.3796,
+     "y": 0.7879,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 440.1562
+    },
+    {
+     "t": 5.625,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.4864,
+     "y": 0.76,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 440.625
+    },
+    {
+     "t": 6.0938,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.5844,
+     "y": 0.7917,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 441.0938
+    },
+    {
+     "t": 6.5625,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.4195,
+     "y": 0.663,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 441.5625
+    },
+    {
+     "t": 7.0312,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.7588,
+     "y": 0.753,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 442.0312
+    },
+    {
+     "t": 7.5,
+     "tipo": "diamante_cai",
+     "sup": "mesa",
+     "x": 0.2389,
+     "y": 0.7569,
+     "forca": 1.0,
+     "nota": "D5",
+     "tg": 442.5
+    },
+    {
+     "t": 7.9688,
+     "tipo": "diamante_cai",
+     "sup": "mesa",
+     "x": 0.2155,
+     "y": 0.7252,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 442.9688
+    },
+    {
+     "t": 8.4375,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.4116,
+     "y": 0.8437,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 443.4375
+    },
+    {
+     "t": 8.9062,
+     "tipo": "diamante_cai",
+     "sup": "mesa",
+     "x": 0.8767,
+     "y": 0.8242,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 443.9062
+    },
+    {
+     "t": 9.375,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.3636,
+     "y": 0.8304,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 444.375
+    },
+    {
+     "t": 9.8438,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.392,
+     "y": 0.6127,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 444.8438
+    }
+   ],
+   "arquivo": "blocos/38-acao-diamantes.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 10.0,
+   "ato": "II",
+   "cena": "diamantes",
+   "titulo": "A cortina de joias",
+   "fonte": "cena-11",
+   "pag": 34,
+   "t0": 445.0,
+   "n": 39,
+   "id": "39-loop-diamantes",
+   "eventos": [
+    {
+     "t": 0.3125,
+     "tipo": "diamante_cai",
+     "sup": "mesa",
+     "x": 0.6141,
+     "y": 0.7839,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 445.3125
+    },
+    {
+     "t": 0.7812,
+     "tipo": "diamante_cai",
+     "sup": "p2",
+     "x": 0.6775,
+     "y": 0.5597,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 445.7812
+    },
+    {
+     "t": 1.25,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.6023,
+     "y": 0.6861,
+     "forca": 1.0,
+     "nota": "D5",
+     "tg": 446.25
+    },
+    {
+     "t": 1.7188,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.124,
+     "y": 0.8399,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 446.7188
+    },
+    {
+     "t": 2.1875,
+     "tipo": "diamante_cai",
+     "sup": "p2",
+     "x": 0.4644,
+     "y": 0.7931,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 447.1875
+    },
+    {
+     "t": 2.6562,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.7062,
+     "y": 0.5916,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 447.6562
+    },
+    {
+     "t": 3.125,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.7031,
+     "y": 0.6567,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 448.125
+    },
+    {
+     "t": 3.5938,
+     "tipo": "diamante_cai",
+     "sup": "p2",
+     "x": 0.2526,
+     "y": 0.6073,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 448.5938
+    },
+    {
+     "t": 4.0625,
+     "tipo": "diamante_cai",
+     "sup": "p2",
+     "x": 0.2407,
+     "y": 0.5902,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 449.0625
+    },
+    {
+     "t": 4.5312,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.8887,
+     "y": 0.7731,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 449.5312
+    },
+    {
+     "t": 5.0,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.1936,
+     "y": 0.5719,
+     "forca": 1.0,
+     "nota": "D5",
+     "tg": 450.0
+    },
+    {
+     "t": 5.4688,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.4827,
+     "y": 0.6616,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 450.4688
+    },
+    {
+     "t": 5.9375,
+     "tipo": "diamante_cai",
+     "sup": "p2",
+     "x": 0.2848,
+     "y": 0.7422,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 450.9375
+    },
+    {
+     "t": 6.4062,
+     "tipo": "diamante_cai",
+     "sup": "mesa",
+     "x": 0.551,
+     "y": 0.7001,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 451.4062
+    },
+    {
+     "t": 6.875,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.5288,
+     "y": 0.8478,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 451.875
+    },
+    {
+     "t": 7.3438,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.1585,
+     "y": 0.6442,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 452.3438
+    },
+    {
+     "t": 7.8125,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.2149,
+     "y": 0.6658,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 452.8125
+    },
+    {
+     "t": 8.2812,
+     "tipo": "diamante_cai",
+     "sup": "p2",
+     "x": 0.5296,
+     "y": 0.839,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 453.2812
+    },
+    {
+     "t": 8.75,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.2133,
+     "y": 0.6563,
+     "forca": 1.0,
+     "nota": "D5",
+     "tg": 453.75
+    },
+    {
+     "t": 9.2188,
+     "tipo": "diamante_cai",
+     "sup": "p2",
+     "x": 0.3281,
+     "y": 0.5832,
+     "forca": 0.6,
+     "nota": "A5",
+     "tg": 454.2188
+    },
+    {
+     "t": 9.6875,
+     "tipo": "diamante_cai",
+     "sup": "p2",
+     "x": 0.3142,
+     "y": 0.8079,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 454.6875
+    }
+   ],
+   "arquivo": "blocos/39-loop-diamantes.wav"
+  },
+  {
+   "tipo": "trans",
+   "dur": 30.0,
+   "ato": "II",
+   "efeito": "cristaliza",
+   "titulo": "O gel endurece em cristal",
+   "de": "diamantes",
+   "para": "cristais",
+   "fonte_de": "cena-11",
+   "fonte_para": "cena-12",
+   "t0": 455.0,
+   "n": 40,
+   "id": "40-trans-diamantes-para-cristais",
+   "eventos": [
+    {
+     "t": 0.625,
+     "tipo": "diamante_cai",
+     "sup": "p2",
+     "x": 0.3054,
+     "y": 0.7515,
+     "forca": 0.5,
+     "nota": "D5",
+     "tg": 455.625
+    },
+    {
+     "t": 2.5,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.898,
+     "y": 0.5795,
+     "forca": 0.5,
+     "nota": "B5",
+     "tg": 457.5
+    },
+    {
+     "t": 4.375,
+     "tipo": "diamante_cai",
+     "sup": "p2",
+     "x": 0.4433,
+     "y": 0.6253,
+     "forca": 0.5,
+     "nota": "G5",
+     "tg": 459.375
+    },
+    {
+     "t": 6.25,
+     "tipo": "diamante_cai",
+     "sup": "p1",
+     "x": 0.8329,
+     "y": 0.6186,
+     "forca": 0.5,
+     "nota": "D5",
+     "tg": 461.25
+    },
+    {
+     "t": 7.1875,
+     "tipo": "cristal_cresce",
+     "sup": "p1",
+     "x": 0.4359,
+     "y": 0.7788,
+     "forca": 0.648,
+     "nota": "B5",
+     "tg": 462.1875
+    },
+    {
+     "t": 8.125,
+     "tipo": "diamante_cai",
+     "sup": "p2",
+     "x": 0.5116,
+     "y": 0.7054,
+     "forca": 0.5,
+     "nota": "B5",
+     "tg": 463.125
+    },
+    {
+     "t": 8.125,
+     "tipo": "cristal_cresce",
+     "sup": "p2",
+     "x": 0.3334,
+     "y": 0.8418,
+     "forca": 0.668,
+     "nota": "G5",
+     "tg": 463.125
+    },
+    {
+     "t": 10.0,
+     "tipo": "diamante_cai",
+     "sup": "p2",
+     "x": 0.8165,
+     "y": 0.7264,
+     "forca": 0.5,
+     "nota": "G5",
+     "tg": 465.0
+    },
+    {
+     "t": 10.0,
+     "tipo": "cristal_cresce",
+     "sup": "p1",
+     "x": 0.705,
+     "y": 0.6651,
+     "forca": 0.706,
+     "nota": "B5",
+     "tg": 465.0
+    },
+    {
+     "t": 10.9375,
+     "tipo": "cristal_cresce",
+     "sup": "p2",
+     "x": 0.1616,
+     "y": 0.6624,
+     "forca": 0.726,
+     "nota": "G5",
+     "tg": 465.9375
+    },
+    {
+     "t": 11.875,
+     "tipo": "diamante_cai",
+     "sup": "mesa",
+     "x": 0.4184,
+     "y": 0.6147,
+     "forca": 0.5,
+     "nota": "D5",
+     "tg": 466.875
+    },
+    {
+     "t": 11.875,
+     "tipo": "cristal_cresce",
+     "sup": "p2",
+     "x": 0.6439,
+     "y": 0.6389,
+     "forca": 0.745,
+     "nota": "D5",
+     "tg": 466.875
+    },
+    {
+     "t": 12.8125,
+     "tipo": "cristal_cresce",
+     "sup": "p2",
+     "x": 0.2132,
+     "y": 0.8235,
+     "forca": 0.765,
+     "nota": "B5",
+     "tg": 467.8125
+    },
+    {
+     "t": 13.75,
+     "tipo": "diamante_cai",
+     "sup": "mesa",
+     "x": 0.5459,
+     "y": 0.6572,
+     "forca": 0.5,
+     "nota": "B5",
+     "tg": 468.75
+    },
+    {
+     "t": 13.75,
+     "tipo": "cristal_cresce",
+     "sup": "mesa",
+     "x": 0.0921,
+     "y": 0.8188,
+     "forca": 0.784,
+     "nota": "G5",
+     "tg": 468.75
+    },
+    {
+     "t": 14.6875,
+     "tipo": "cristal_cresce",
+     "sup": "mesa",
+     "x": 0.6673,
+     "y": 0.832,
+     "forca": 0.803,
+     "nota": "D5",
+     "tg": 469.6875
+    },
+    {
+     "t": 15.625,
+     "tipo": "diamante_cai",
+     "sup": "p2",
+     "x": 0.7435,
+     "y": 0.5739,
+     "forca": 0.5,
+     "nota": "G5",
+     "tg": 470.625
+    },
+    {
+     "t": 15.625,
+     "tipo": "cristal_cresce",
+     "sup": "mesa",
+     "x": 0.6176,
+     "y": 0.779,
+     "forca": 0.823,
+     "nota": "B5",
+     "tg": 470.625
+    },
+    {
+     "t": 16.5625,
+     "tipo": "cristal_cresce",
+     "sup": "mesa",
+     "x": 0.6252,
+     "y": 0.7451,
+     "forca": 0.842,
+     "nota": "G5",
+     "tg": 471.5625
+    },
+    {
+     "t": 17.5,
+     "tipo": "cristal_cresce",
+     "sup": "mesa",
+     "x": 0.2811,
+     "y": 0.8332,
+     "forca": 0.861,
+     "nota": "D5",
+     "tg": 472.5
+    },
+    {
+     "t": 18.4375,
+     "tipo": "cristal_cresce",
+     "sup": "p2",
+     "x": 0.27,
+     "y": 0.744,
+     "forca": 0.881,
+     "nota": "B5",
+     "tg": 473.4375
+    },
+    {
+     "t": 23.125,
+     "tipo": "cristal_cresce",
+     "sup": "mesa",
+     "x": 0.5415,
+     "y": 0.7991,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 478.125
+    },
+    {
+     "t": 25.0,
+     "tipo": "cristal_cresce",
+     "sup": "p2",
+     "x": 0.9231,
+     "y": 0.7193,
+     "forca": 0.6,
+     "nota": "G5",
+     "tg": 480.0
+    },
+    {
+     "t": 26.875,
+     "tipo": "cristal_cresce",
+     "sup": "mesa",
+     "x": 0.8504,
+     "y": 0.7455,
+     "forca": 0.6,
+     "nota": "B5",
+     "tg": 481.875
+    },
+    {
+     "t": 28.75,
+     "tipo": "cristal_cresce",
+     "sup": "p2",
+     "x": 0.1398,
+     "y": 0.8255,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 483.75
+    },
+    {
+     "t": 19.375,
+     "tipo": "diamante_cristal",
+     "sup": "p2",
+     "x": 0.55,
+     "y": 0.7,
+     "forca": 1.0,
+     "tg": 474.375
+    }
+   ],
+   "troca": 19.375,
+   "arquivo": "blocos/40-trans-diamantes-para-cristais.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 10.0,
+   "ato": "II",
+   "cena": "cristais",
+   "titulo": "Os cristais tomam o lago",
+   "fonte": "cena-12",
+   "pag": 36,
+   "t0": 485.0,
+   "quadro": "ini",
+   "n": 41,
+   "id": "41-loop-cristais",
+   "eventos": [
+    {
+     "t": 0.6283,
+     "tipo": "cristal_cresce",
+     "sup": "mesa",
+     "x": 0.2472,
+     "y": 0.8265,
+     "forca": 0.912,
+     "nota": "G5",
+     "tg": 485.6283
+    },
+    {
+     "t": 1.6039,
+     "tipo": "cristal_cresce",
+     "sup": "mesa",
+     "x": 0.8546,
+     "y": 0.6305,
+     "forca": 0.791,
+     "nota": "D5",
+     "tg": 486.6039
+    },
+    {
+     "t": 2.5279,
+     "tipo": "cristal_cresce",
+     "sup": "mesa",
+     "x": 0.6906,
+     "y": 0.7693,
+     "forca": 0.989,
+     "nota": "A5",
+     "tg": 487.5279
+    },
+    {
+     "t": 2.5208,
+     "tipo": "cristal_cresce",
+     "sup": "mesa",
+     "x": 0.6895,
+     "y": 0.6867,
+     "forca": 0.971,
+     "nota": "D6",
+     "tg": 487.5208
+    },
+    {
+     "t": 3.4733,
+     "tipo": "cristal_cresce",
+     "sup": "p2",
+     "x": 0.7719,
+     "y": 0.6435,
+     "forca": 0.745,
+     "nota": "D6",
+     "tg": 488.4733
+    },
+    {
+     "t": 4.4188,
+     "tipo": "cristal_cresce",
+     "sup": "mesa",
+     "x": 0.5976,
+     "y": 0.816,
+     "forca": 0.799,
+     "nota": "B5",
+     "tg": 489.4188
+    },
+    {
+     "t": 5.3611,
+     "tipo": "cristal_cresce",
+     "sup": "p1",
+     "x": 0.4983,
+     "y": 0.6531,
+     "forca": 0.999,
+     "nota": "E5",
+     "tg": 490.3611
+    },
+    {
+     "t": 6.27,
+     "tipo": "cristal_cresce",
+     "sup": "mesa",
+     "x": 0.9226,
+     "y": 0.6881,
+     "forca": 0.829,
+     "nota": "B5",
+     "tg": 491.27
+    },
+    {
+     "t": 6.2524,
+     "tipo": "cristal_cresce",
+     "sup": "p1",
+     "x": 0.8992,
+     "y": 0.7604,
+     "forca": 0.631,
+     "nota": "G5",
+     "tg": 491.2524
+    },
+    {
+     "t": 7.2221,
+     "tipo": "cristal_cresce",
+     "sup": "p2",
+     "x": 0.4712,
+     "y": 0.6923,
+     "forca": 0.771,
+     "nota": "D6",
+     "tg": 492.2221
+    },
+    {
+     "t": 8.1683,
+     "tipo": "cristal_cresce",
+     "sup": "p2",
+     "x": 0.6193,
+     "y": 0.8411,
+     "forca": 0.73,
+     "nota": "A5",
+     "tg": 493.1683
+    },
+    {
+     "t": 9.0817,
+     "tipo": "cristal_cresce",
+     "sup": "p1",
+     "x": 0.5912,
+     "y": 0.8152,
+     "forca": 0.961,
+     "nota": "A5",
+     "tg": 494.0817
+    }
+   ],
+   "arquivo": "blocos/41-loop-cristais.wav"
+  },
+  {
+   "tipo": "trans",
+   "dur": 20.0,
+   "ato": "III",
+   "efeito": "ultima_luz",
+   "titulo": "A última luz",
+   "de": "cristais",
+   "para": "rocha",
+   "fonte_de": "cena-12",
+   "fonte_para": "cena-13",
+   "t0": 495.0,
+   "n": 42,
+   "id": "42-trans-cristais-para-rocha",
+   "eventos": [
+    {
+     "t": 0.0,
+     "tipo": "parte_apaga",
+     "sup": "p1",
+     "x": 0.1183,
+     "y": 0.6,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 495.0
+    },
+    {
+     "t": 1.875,
+     "tipo": "parte_apaga",
+     "sup": "mesa",
+     "x": 0.703,
+     "y": 0.6,
+     "forca": 0.56,
+     "nota": "A5",
+     "tg": 496.875
+    },
+    {
+     "t": 3.75,
+     "tipo": "parte_apaga",
+     "sup": "p1",
+     "x": 0.4658,
+     "y": 0.6,
+     "forca": 0.52,
+     "nota": "D6",
+     "tg": 498.75
+    },
+    {
+     "t": 5.625,
+     "tipo": "parte_apaga",
+     "sup": "p2",
+     "x": 0.4942,
+     "y": 0.6,
+     "forca": 0.48,
+     "nota": "Eb5",
+     "tg": 500.625
+    },
+    {
+     "t": 7.5,
+     "tipo": "parte_apaga",
+     "sup": "p1",
+     "x": 0.2663,
+     "y": 0.6,
+     "forca": 0.44,
+     "nota": "Bb5",
+     "tg": 502.5
+    },
+    {
+     "t": 10.3125,
+     "tipo": "ultima_luz",
+     "sup": "p2",
+     "x": 0.6,
+     "y": 0.55,
+     "forca": 1.0,
+     "tg": 505.3125
+    },
+    {
+     "t": 13.125,
+     "tipo": "pedra_assenta",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.8,
+     "tg": 508.125
+    },
+    {
+     "t": 15.9375,
+     "tipo": "brilho_preso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.4,
+     "tg": 510.9375
+    }
+   ],
+   "troca": 10.3125,
+   "arquivo": "blocos/42-trans-cristais-para-rocha.wav"
+  },
+  {
+   "tipo": "acao",
+   "dur": 10.0,
+   "ato": "III",
+   "cena": "rocha",
+   "titulo": "A rocha",
+   "fonte": "cena-13",
+   "pag": 41,
+   "t0": 515.0,
+   "n": 43,
+   "id": "43-acao-rocha",
+   "eventos": [
+    {
+     "t": 6.25,
+     "tipo": "brilho_preso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.5,
+     "tg": 521.25
+    }
+   ],
+   "arquivo": "blocos/43-acao-rocha.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 15.0,
+   "ato": "III",
+   "cena": "rocha",
+   "titulo": "A rocha",
+   "fonte": "cena-13",
+   "pag": 41,
+   "t0": 525.0,
+   "n": 44,
+   "id": "44-loop-rocha",
+   "eventos": [
+    {
+     "t": 3.75,
+     "tipo": "brilho_preso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.5,
+     "tg": 528.75
+    },
+    {
+     "t": 11.25,
+     "tipo": "brilho_preso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.5,
+     "tg": 536.25
+    }
+   ],
+   "arquivo": "blocos/44-loop-rocha.wav"
+  },
+  {
+   "tipo": "trans",
+   "dur": 10.0,
+   "ato": "III",
+   "efeito": "racha",
+   "titulo": "A fissura se abre",
+   "de": "rocha",
+   "para": "fissura",
+   "fonte_de": "cena-13",
+   "fonte_para": "cena-14",
+   "t0": 540.0,
+   "n": 45,
+   "id": "45-trans-rocha-para-fissura",
+   "eventos": [
+    {
+     "t": 3.75,
+     "tipo": "racha",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 1.0,
+     "tg": 543.75
+    },
+    {
+     "t": 4.6875,
+     "tipo": "brilho_fissura",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.4,
+     "dur": 6.25,
+     "tg": 544.6875
+    },
+    {
+     "t": 6.5625,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.4,
+     "tg": 546.5625
+    },
+    {
+     "t": 7.5,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.4,
+     "tg": 547.5
+    },
+    {
+     "t": 8.4375,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.4,
+     "tg": 548.4375
+    },
+    {
+     "t": 9.375,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.4,
+     "tg": 549.375
+    }
+   ],
+   "troca": 4.6875,
+   "arquivo": "blocos/45-trans-rocha-para-fissura.wav"
+  },
+  {
+   "tipo": "acao",
+   "dur": 10.0,
+   "ato": "III",
+   "cena": "fissura",
+   "titulo": "A fissura com brilho",
+   "fonte": "cena-14",
+   "pag": 41,
+   "t0": 550.0,
+   "n": 46,
+   "id": "46-acao-fissura",
+   "eventos": [
+    {
+     "t": 0.3125,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.512,
+     "tg": 550.3125
+    },
+    {
+     "t": 1.25,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.55,
+     "tg": 551.25
+    },
+    {
+     "t": 2.1875,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.588,
+     "tg": 552.1875
+    },
+    {
+     "t": 3.125,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.625,
+     "tg": 553.125
+    },
+    {
+     "t": 4.0625,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.662,
+     "tg": 554.0625
+    },
+    {
+     "t": 5.0,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.7,
+     "tg": 555.0
+    },
+    {
+     "t": 5.9375,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.738,
+     "tg": 555.9375
+    },
+    {
+     "t": 6.875,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.775,
+     "tg": 556.875
+    },
+    {
+     "t": 7.8125,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.812,
+     "tg": 557.8125
+    },
+    {
+     "t": 8.75,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.85,
+     "tg": 558.75
+    },
+    {
+     "t": 9.6875,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.887,
+     "tg": 559.6875
+    },
+    {
+     "t": 5.4688,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.45,
+     "tg": 555.4688
+    },
+    {
+     "t": 6.4062,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.45,
+     "tg": 556.4062
+    },
+    {
+     "t": 7.3438,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.45,
+     "tg": 557.3438
+    },
+    {
+     "t": 8.2812,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.45,
+     "tg": 558.2812
+    },
+    {
+     "t": 9.2188,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.45,
+     "tg": 559.2188
+    },
+    {
+     "t": 1.25,
+     "tipo": "brilho_fissura",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.6,
+     "tg": 551.25
+    },
+    {
+     "t": 5.0,
+     "tipo": "brilho_fissura",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.6,
+     "tg": 555.0
+    },
+    {
+     "t": 8.75,
+     "tipo": "brilho_fissura",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.6,
+     "tg": 558.75
+    }
+   ],
+   "arquivo": "blocos/46-acao-fissura.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 15.0,
+   "ato": "III",
+   "cena": "fissura",
+   "titulo": "A fissura com brilho",
+   "fonte": "cena-14",
+   "pag": 41,
+   "t0": 560.0,
+   "n": 47,
+   "id": "47-loop-fissura",
+   "eventos": [
+    {
+     "t": 0.625,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.6,
+     "tg": 560.625
+    },
+    {
+     "t": 1.5625,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.6,
+     "tg": 561.5625
+    },
+    {
+     "t": 2.5,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.9,
+     "tg": 562.5
+    },
+    {
+     "t": 3.4375,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.6,
+     "tg": 563.4375
+    },
+    {
+     "t": 4.375,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.6,
+     "tg": 564.375
+    },
+    {
+     "t": 5.3125,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.6,
+     "tg": 565.3125
+    },
+    {
+     "t": 6.25,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.9,
+     "tg": 566.25
+    },
+    {
+     "t": 7.1875,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.6,
+     "tg": 567.1875
+    },
+    {
+     "t": 8.125,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.6,
+     "tg": 568.125
+    },
+    {
+     "t": 9.0625,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.6,
+     "tg": 569.0625
+    },
+    {
+     "t": 10.0,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.9,
+     "tg": 570.0
+    },
+    {
+     "t": 10.9375,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.6,
+     "tg": 570.9375
+    },
+    {
+     "t": 11.875,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.6,
+     "tg": 571.875
+    },
+    {
+     "t": 12.8125,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.6,
+     "tg": 572.8125
+    },
+    {
+     "t": 13.75,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.9,
+     "tg": 573.75
+    },
+    {
+     "t": 14.6875,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.6,
+     "tg": 574.6875
+    },
+    {
+     "t": 2.5,
+     "tipo": "brilho_fissura",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.6,
+     "tg": 562.5
+    },
+    {
+     "t": 6.25,
+     "tipo": "brilho_fissura",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.6,
+     "tg": 566.25
+    },
+    {
+     "t": 10.0,
+     "tipo": "brilho_fissura",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.6,
+     "tg": 570.0
+    },
+    {
+     "t": 13.75,
+     "tipo": "brilho_fissura",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.6,
+     "tg": 573.75
+    }
+   ],
+   "arquivo": "blocos/47-loop-fissura.wav"
+  },
+  {
+   "tipo": "trans",
+   "dur": 10.0,
+   "ato": "III",
+   "efeito": "acelera",
+   "titulo": "A energia escapa pela fissura",
+   "de": "fissura",
+   "para": "explosoes",
+   "fonte_de": "cena-14",
+   "fonte_para": "cena-15",
+   "t0": 575.0,
+   "n": 48,
+   "id": "48-trans-fissura-para-explosoes",
+   "eventos": [
+    {
+     "t": 0.0,
+     "tipo": "tensao_sobe",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 10.0,
+     "tg": 575.0
+    },
+    {
+     "t": 0.625,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.438,
+     "tg": 575.625
+    },
+    {
+     "t": 1.5625,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.494,
+     "tg": 576.5625
+    },
+    {
+     "t": 2.5,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.55,
+     "tg": 577.5
+    },
+    {
+     "t": 3.4375,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.606,
+     "tg": 578.4375
+    },
+    {
+     "t": 4.375,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.663,
+     "tg": 579.375
+    },
+    {
+     "t": 4.8438,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.691,
+     "tg": 579.8438
+    },
+    {
+     "t": 5.3125,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.719,
+     "tg": 580.3125
+    },
+    {
+     "t": 5.7812,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.747,
+     "tg": 580.7812
+    },
+    {
+     "t": 6.25,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.775,
+     "tg": 581.25
+    },
+    {
+     "t": 6.7188,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.803,
+     "tg": 581.7188
+    },
+    {
+     "t": 7.1875,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.831,
+     "tg": 582.1875
+    },
+    {
+     "t": 7.6562,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.859,
+     "tg": 582.6562
+    },
+    {
+     "t": 7.8906,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.873,
+     "tg": 582.8906
+    },
+    {
+     "t": 8.125,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.887,
+     "tg": 583.125
+    },
+    {
+     "t": 8.3594,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.902,
+     "tg": 583.3594
+    },
+    {
+     "t": 8.5938,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.916,
+     "tg": 583.5938
+    },
+    {
+     "t": 8.8281,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.93,
+     "tg": 583.8281
+    },
+    {
+     "t": 9.0625,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.944,
+     "tg": 584.0625
+    },
+    {
+     "t": 9.2969,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.958,
+     "tg": 584.2969
+    },
+    {
+     "t": 9.5312,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.972,
+     "tg": 584.5312
+    },
+    {
+     "t": 9.7656,
+     "tipo": "pulso",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.52,
+     "forca": 0.986,
+     "tg": 584.7656
+    }
+   ],
+   "troca": 5.3125,
+   "arquivo": "blocos/48-trans-fissura-para-explosoes.wav"
+  },
+  {
+   "tipo": "acao",
+   "dur": 10.0,
+   "ato": "III",
+   "cena": "explosoes",
+   "titulo": "Explosões de luz",
+   "fonte": "cena-15",
+   "pag": 42,
+   "t0": 585.0,
+   "n": 49,
+   "id": "49-acao-explosoes",
+   "eventos": [
+    {
+     "t": 1.875,
+     "tipo": "explosao",
+     "sup": "p2",
+     "x": 0.6735,
+     "y": 0.5091,
+     "forca": 0.5,
+     "tg": 586.875
+    },
+    {
+     "t": 3.75,
+     "tipo": "explosao",
+     "sup": "mesa",
+     "x": 0.4499,
+     "y": 0.45,
+     "forca": 0.625,
+     "tg": 588.75
+    },
+    {
+     "t": 5.625,
+     "tipo": "explosao",
+     "sup": "p1",
+     "x": 0.5971,
+     "y": 0.5949,
+     "forca": 0.75,
+     "tg": 590.625
+    },
+    {
+     "t": 7.5,
+     "tipo": "explosao",
+     "sup": "all",
+     "x": 0.5522,
+     "y": 0.4501,
+     "forca": 0.875,
+     "tg": 592.5
+    },
+    {
+     "t": 9.375,
+     "tipo": "explosao",
+     "sup": "p2",
+     "x": 0.554,
+     "y": 0.5109,
+     "forca": 1.0,
+     "tg": 594.375
+    }
+   ],
+   "arquivo": "blocos/49-acao-explosoes.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 15.0,
+   "ato": "III",
+   "cena": "explosoes",
+   "titulo": "Explosões de luz",
+   "fonte": "cena-15",
+   "pag": 42,
+   "t0": 595.0,
+   "n": 50,
+   "id": "50-loop-explosoes",
+   "eventos": [
+    {
+     "t": 1.25,
+     "tipo": "explosao",
+     "sup": "p2",
+     "x": 0.5731,
+     "y": 0.5696,
+     "forca": 0.9,
+     "tg": 596.25
+    },
+    {
+     "t": 3.125,
+     "tipo": "explosao",
+     "sup": "mesa",
+     "x": 0.5873,
+     "y": 0.454,
+     "forca": 0.65,
+     "tg": 598.125
+    },
+    {
+     "t": 5.0,
+     "tipo": "explosao",
+     "sup": "p1",
+     "x": 0.6135,
+     "y": 0.561,
+     "forca": 0.9,
+     "tg": 600.0
+    },
+    {
+     "t": 6.875,
+     "tipo": "explosao",
+     "sup": "all",
+     "x": 0.5054,
+     "y": 0.4109,
+     "forca": 0.65,
+     "tg": 601.875
+    },
+    {
+     "t": 8.75,
+     "tipo": "explosao",
+     "sup": "p2",
+     "x": 0.6842,
+     "y": 0.4014,
+     "forca": 0.9,
+     "tg": 603.75
+    },
+    {
+     "t": 10.625,
+     "tipo": "explosao",
+     "sup": "mesa",
+     "x": 0.6838,
+     "y": 0.4223,
+     "forca": 0.65,
+     "tg": 605.625
+    },
+    {
+     "t": 12.5,
+     "tipo": "explosao",
+     "sup": "p1",
+     "x": 0.6576,
+     "y": 0.5242,
+     "forca": 0.9,
+     "tg": 607.5
+    },
+    {
+     "t": 14.375,
+     "tipo": "explosao",
+     "sup": "all",
+     "x": 0.6383,
+     "y": 0.4661,
+     "forca": 0.65,
+     "tg": 609.375
+    }
+   ],
+   "arquivo": "blocos/50-loop-explosoes.wav"
+  },
+  {
+   "tipo": "trans",
+   "dur": 10.0,
+   "ato": "IV",
+   "efeito": "explosao_branco",
+   "titulo": "Da explosão à rede de gel (sala toda branca)",
+   "de": "explosoes",
+   "para": "rede",
+   "fonte_de": "cena-15",
+   "fonte_para": "cena-17",
+   "t0": 610.0,
+   "n": 51,
+   "id": "51-trans-explosoes-para-rede",
+   "eventos": [
+    {
+     "t": 0.0,
+     "tipo": "impacto_final",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "tg": 610.0
+    },
+    {
+     "t": 0.0,
+     "tipo": "branco",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 2.5,
+     "tg": 610.0
+    },
+    {
+     "t": 2.5,
+     "tipo": "branco_baixa",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 7.5,
+     "tg": 612.5
+    }
+   ],
+   "troca": 5.0,
+   "arquivo": "blocos/51-trans-explosoes-para-rede.wav"
+  },
+  {
+   "tipo": "acao",
+   "dur": 10.0,
+   "ato": "IV",
+   "cena": "rede",
+   "titulo": "A rede de fibras de gel",
+   "fonte": "cena-17",
+   "pag": 46,
+   "t0": 620.0,
+   "n": 52,
+   "id": "52-acao-rede",
+   "eventos": [
+    {
+     "t": 2.5,
+     "tipo": "rede_acende",
+     "sup": "p1",
+     "x": 0.3597,
+     "y": 0.3622,
+     "forca": 0.7,
+     "nota": "E5",
+     "tg": 622.5
+    },
+    {
+     "t": 4.375,
+     "tipo": "rede_acende",
+     "sup": "p2",
+     "x": 0.2892,
+     "y": 0.3052,
+     "forca": 0.7,
+     "nota": "D6",
+     "tg": 624.375
+    },
+    {
+     "t": 6.25,
+     "tipo": "rede_acende",
+     "sup": "mesa",
+     "x": 0.1302,
+     "y": 0.6572,
+     "forca": 0.7,
+     "nota": "B5",
+     "tg": 626.25
+    },
+    {
+     "t": 8.125,
+     "tipo": "rede_acende",
+     "sup": "p1",
+     "x": 0.8358,
+     "y": 0.3146,
+     "forca": 0.7,
+     "nota": "F#5",
+     "tg": 628.125
+    }
+   ],
+   "arquivo": "blocos/52-acao-rede.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 15.0,
+   "ato": "IV",
+   "cena": "rede",
+   "titulo": "A rede de fibras de gel",
+   "fonte": "cena-17",
+   "pag": 46,
+   "t0": 630.0,
+   "n": 53,
+   "id": "53-loop-rede",
+   "eventos": [
+    {
+     "t": 0.0,
+     "tipo": "rede_acende",
+     "sup": "p2",
+     "x": 0.4383,
+     "y": 0.3942,
+     "forca": 0.7,
+     "nota": "D5",
+     "tg": 630.0
+    },
+    {
+     "t": 1.875,
+     "tipo": "rede_acende",
+     "sup": "mesa",
+     "x": 0.5996,
+     "y": 0.3327,
+     "forca": 0.7,
+     "nota": "F#5",
+     "tg": 631.875
+    },
+    {
+     "t": 3.75,
+     "tipo": "rede_acende",
+     "sup": "p1",
+     "x": 0.5306,
+     "y": 0.5955,
+     "forca": 0.7,
+     "nota": "B5",
+     "tg": 633.75
+    },
+    {
+     "t": 5.625,
+     "tipo": "rede_acende",
+     "sup": "p2",
+     "x": 0.7184,
+     "y": 0.6082,
+     "forca": 0.7,
+     "nota": "A5",
+     "tg": 635.625
+    },
+    {
+     "t": 7.5,
+     "tipo": "rede_acende",
+     "sup": "mesa",
+     "x": 0.6448,
+     "y": 0.4275,
+     "forca": 0.7,
+     "nota": "E5",
+     "tg": 637.5
+    },
+    {
+     "t": 9.375,
+     "tipo": "rede_acende",
+     "sup": "p1",
+     "x": 0.2419,
+     "y": 0.6919,
+     "forca": 0.7,
+     "nota": "D6",
+     "tg": 639.375
+    },
+    {
+     "t": 11.25,
+     "tipo": "rede_acende",
+     "sup": "p2",
+     "x": 0.5965,
+     "y": 0.5831,
+     "forca": 0.7,
+     "nota": "B5",
+     "tg": 641.25
+    },
+    {
+     "t": 13.125,
+     "tipo": "rede_acende",
+     "sup": "mesa",
+     "x": 0.4635,
+     "y": 0.3398,
+     "forca": 0.7,
+     "nota": "F#5",
+     "tg": 643.125
+    }
+   ],
+   "arquivo": "blocos/53-loop-rede.wav"
+  },
+  {
+   "tipo": "trans",
+   "dur": 10.0,
+   "ato": "IV",
+   "efeito": "ligacoes",
+   "titulo": "Os fios de gel se ligam e a rede cresce",
+   "de": "rede",
+   "para": "rede_cresce",
+   "fonte_de": "cena-17",
+   "fonte_para": "cena-17_fim",
+   "t0": 645.0,
+   "n": 54,
+   "id": "54-trans-rede-para-rede-cresce",
+   "eventos": [
+    {
+     "t": 0.0,
+     "tipo": "fio_liga",
+     "sup": "mesa",
+     "x": 0.3101,
+     "y": 0.6086,
+     "forca": 0.8,
+     "tg": 645.0
+    },
+    {
+     "t": 0.0,
+     "tipo": "rede_acende",
+     "sup": "p1",
+     "x": 0.2404,
+     "y": 0.6322,
+     "forca": 0.6,
+     "nota": "B5",
+     "tg": 645.0
+    },
+    {
+     "t": 0.9375,
+     "tipo": "fio_liga",
+     "sup": "p1",
+     "x": 0.2992,
+     "y": 0.5908,
+     "forca": 0.5,
+     "tg": 645.9375
+    },
+    {
+     "t": 1.875,
+     "tipo": "fio_liga",
+     "sup": "p2",
+     "x": 0.8548,
+     "y": 0.4234,
+     "forca": 0.5,
+     "tg": 646.875
+    },
+    {
+     "t": 1.875,
+     "tipo": "rede_acende",
+     "sup": "mesa",
+     "x": 0.8913,
+     "y": 0.3887,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 646.875
+    },
+    {
+     "t": 2.8125,
+     "tipo": "fio_liga",
+     "sup": "mesa",
+     "x": 0.3965,
+     "y": 0.6455,
+     "forca": 0.5,
+     "tg": 647.8125
+    },
+    {
+     "t": 3.75,
+     "tipo": "fio_liga",
+     "sup": "p1",
+     "x": 0.5384,
+     "y": 0.4741,
+     "forca": 0.8,
+     "tg": 648.75
+    },
+    {
+     "t": 3.75,
+     "tipo": "rede_acende",
+     "sup": "p2",
+     "x": 0.1263,
+     "y": 0.6918,
+     "forca": 0.6,
+     "nota": "F#5",
+     "tg": 648.75
+    },
+    {
+     "t": 4.6875,
+     "tipo": "fio_liga",
+     "sup": "p2",
+     "x": 0.1699,
+     "y": 0.3475,
+     "forca": 0.5,
+     "tg": 649.6875
+    },
+    {
+     "t": 5.625,
+     "tipo": "fio_liga",
+     "sup": "mesa",
+     "x": 0.4738,
+     "y": 0.6082,
+     "forca": 0.5,
+     "tg": 650.625
+    },
+    {
+     "t": 5.625,
+     "tipo": "rede_acende",
+     "sup": "p1",
+     "x": 0.3575,
+     "y": 0.3116,
+     "forca": 0.6,
+     "nota": "B5",
+     "tg": 650.625
+    },
+    {
+     "t": 6.5625,
+     "tipo": "fio_liga",
+     "sup": "p1",
+     "x": 0.76,
+     "y": 0.59,
+     "forca": 0.5,
+     "tg": 651.5625
+    },
+    {
+     "t": 7.5,
+     "tipo": "fio_liga",
+     "sup": "p2",
+     "x": 0.1515,
+     "y": 0.62,
+     "forca": 0.8,
+     "tg": 652.5
+    },
+    {
+     "t": 7.5,
+     "tipo": "rede_acende",
+     "sup": "mesa",
+     "x": 0.37,
+     "y": 0.3282,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 652.5
+    },
+    {
+     "t": 8.4375,
+     "tipo": "fio_liga",
+     "sup": "mesa",
+     "x": 0.5391,
+     "y": 0.4681,
+     "forca": 0.5,
+     "tg": 653.4375
+    },
+    {
+     "t": 9.375,
+     "tipo": "fio_liga",
+     "sup": "p1",
+     "x": 0.3297,
+     "y": 0.5956,
+     "forca": 0.5,
+     "tg": 654.375
+    },
+    {
+     "t": 9.375,
+     "tipo": "rede_acende",
+     "sup": "p2",
+     "x": 0.4278,
+     "y": 0.6408,
+     "forca": 0.6,
+     "nota": "F#5",
+     "tg": 654.375
+    }
+   ],
+   "troca": 4.6875,
+   "arquivo": "blocos/54-trans-rede-para-rede-cresce.wav"
+  },
+  {
+   "tipo": "acao",
+   "dur": 10.0,
+   "ato": "IV",
+   "cena": "rede_cresce",
+   "titulo": "A rede cresce na superfície espelhada",
+   "fonte": "cena-17_fim",
+   "pag": 47,
+   "t0": 655.0,
+   "n": 55,
+   "id": "55-acao-rede-cresce",
+   "eventos": [
+    {
+     "t": 0.3125,
+     "tipo": "rede_acende",
+     "sup": "mesa",
+     "x": 0.468,
+     "y": 0.6601,
+     "forca": 0.55,
+     "nota": "B5",
+     "tg": 655.3125
+    },
+    {
+     "t": 1.25,
+     "tipo": "rede_acende",
+     "sup": "p1",
+     "x": 0.2417,
+     "y": 0.3537,
+     "forca": 0.8,
+     "nota": "F#5",
+     "tg": 656.25
+    },
+    {
+     "t": 2.1875,
+     "tipo": "rede_acende",
+     "sup": "p1",
+     "x": 0.1223,
+     "y": 0.4967,
+     "forca": 0.55,
+     "nota": "E5",
+     "tg": 657.1875
+    },
+    {
+     "t": 3.125,
+     "tipo": "rede_acende",
+     "sup": "p2",
+     "x": 0.7168,
+     "y": 0.3739,
+     "forca": 0.55,
+     "nota": "A5",
+     "tg": 658.125
+    },
+    {
+     "t": 3.125,
+     "tipo": "fio_liga",
+     "sup": "p2",
+     "x": 0.501,
+     "y": 0.4445,
+     "forca": 0.6,
+     "tg": 658.125
+    },
+    {
+     "t": 4.0625,
+     "tipo": "rede_acende",
+     "sup": "p2",
+     "x": 0.9189,
+     "y": 0.4099,
+     "forca": 0.55,
+     "nota": "D5",
+     "tg": 659.0625
+    },
+    {
+     "t": 5.0,
+     "tipo": "rede_acende",
+     "sup": "mesa",
+     "x": 0.7791,
+     "y": 0.6005,
+     "forca": 0.8,
+     "nota": "D5",
+     "tg": 660.0
+    },
+    {
+     "t": 5.9375,
+     "tipo": "rede_acende",
+     "sup": "mesa",
+     "x": 0.1201,
+     "y": 0.4598,
+     "forca": 0.55,
+     "nota": "F#5",
+     "tg": 660.9375
+    },
+    {
+     "t": 6.875,
+     "tipo": "rede_acende",
+     "sup": "p1",
+     "x": 0.2915,
+     "y": 0.6392,
+     "forca": 0.55,
+     "nota": "B5",
+     "tg": 661.875
+    },
+    {
+     "t": 6.875,
+     "tipo": "fio_liga",
+     "sup": "p1",
+     "x": 0.7565,
+     "y": 0.4651,
+     "forca": 0.6,
+     "tg": 661.875
+    },
+    {
+     "t": 7.8125,
+     "tipo": "rede_acende",
+     "sup": "p1",
+     "x": 0.7829,
+     "y": 0.6871,
+     "forca": 0.55,
+     "nota": "A5",
+     "tg": 662.8125
+    },
+    {
+     "t": 8.75,
+     "tipo": "rede_acende",
+     "sup": "p2",
+     "x": 0.3688,
+     "y": 0.4558,
+     "forca": 0.8,
+     "nota": "E5",
+     "tg": 663.75
+    },
+    {
+     "t": 9.6875,
+     "tipo": "rede_acende",
+     "sup": "p2",
+     "x": 0.8625,
+     "y": 0.6256,
+     "forca": 0.55,
+     "nota": "D6",
+     "tg": 664.6875
+    }
+   ],
+   "arquivo": "blocos/55-acao-rede-cresce.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 15.0,
+   "ato": "IV",
+   "cena": "rede_cresce",
+   "titulo": "A rede cresce na superfície espelhada",
+   "fonte": "cena-17_fim",
+   "pag": 47,
+   "t0": 665.0,
+   "n": 56,
+   "id": "56-loop-rede-cresce",
+   "eventos": [
+    {
+     "t": 0.625,
+     "tipo": "rede_acende",
+     "sup": "mesa",
+     "x": 0.6612,
+     "y": 0.6391,
+     "forca": 0.55,
+     "nota": "B5",
+     "tg": 665.625
+    },
+    {
+     "t": 0.625,
+     "tipo": "fio_liga",
+     "sup": "mesa",
+     "x": 0.364,
+     "y": 0.4694,
+     "forca": 0.6,
+     "tg": 665.625
+    },
+    {
+     "t": 1.5625,
+     "tipo": "rede_acende",
+     "sup": "mesa",
+     "x": 0.7407,
+     "y": 0.4648,
+     "forca": 0.55,
+     "nota": "F#5",
+     "tg": 666.5625
+    },
+    {
+     "t": 2.5,
+     "tipo": "rede_acende",
+     "sup": "p1",
+     "x": 0.2683,
+     "y": 0.3256,
+     "forca": 0.8,
+     "nota": "D5",
+     "tg": 667.5
+    },
+    {
+     "t": 3.4375,
+     "tipo": "rede_acende",
+     "sup": "p1",
+     "x": 0.3963,
+     "y": 0.3004,
+     "forca": 0.55,
+     "nota": "A5",
+     "tg": 668.4375
+    },
+    {
+     "t": 4.375,
+     "tipo": "rede_acende",
+     "sup": "p2",
+     "x": 0.7802,
+     "y": 0.6584,
+     "forca": 0.55,
+     "nota": "D6",
+     "tg": 669.375
+    },
+    {
+     "t": 4.375,
+     "tipo": "fio_liga",
+     "sup": "p2",
+     "x": 0.24,
+     "y": 0.3914,
+     "forca": 0.6,
+     "tg": 669.375
+    },
+    {
+     "t": 5.3125,
+     "tipo": "rede_acende",
+     "sup": "p2",
+     "x": 0.1694,
+     "y": 0.5715,
+     "forca": 0.55,
+     "nota": "B5",
+     "tg": 670.3125
+    },
+    {
+     "t": 6.25,
+     "tipo": "rede_acende",
+     "sup": "mesa",
+     "x": 0.5513,
+     "y": 0.5441,
+     "forca": 0.8,
+     "nota": "F#5",
+     "tg": 671.25
+    },
+    {
+     "t": 7.1875,
+     "tipo": "rede_acende",
+     "sup": "mesa",
+     "x": 0.6172,
+     "y": 0.5161,
+     "forca": 0.55,
+     "nota": "E5",
+     "tg": 672.1875
+    },
+    {
+     "t": 8.125,
+     "tipo": "rede_acende",
+     "sup": "p1",
+     "x": 0.239,
+     "y": 0.6305,
+     "forca": 0.55,
+     "nota": "A5",
+     "tg": 673.125
+    },
+    {
+     "t": 8.125,
+     "tipo": "fio_liga",
+     "sup": "p1",
+     "x": 0.7309,
+     "y": 0.336,
+     "forca": 0.6,
+     "tg": 673.125
+    },
+    {
+     "t": 9.0625,
+     "tipo": "rede_acende",
+     "sup": "p1",
+     "x": 0.5197,
+     "y": 0.6054,
+     "forca": 0.55,
+     "nota": "D5",
+     "tg": 674.0625
+    },
+    {
+     "t": 10.0,
+     "tipo": "rede_acende",
+     "sup": "p2",
+     "x": 0.4304,
+     "y": 0.656,
+     "forca": 0.8,
+     "nota": "D5",
+     "tg": 675.0
+    },
+    {
+     "t": 10.9375,
+     "tipo": "rede_acende",
+     "sup": "p2",
+     "x": 0.8557,
+     "y": 0.6128,
+     "forca": 0.55,
+     "nota": "F#5",
+     "tg": 675.9375
+    },
+    {
+     "t": 11.875,
+     "tipo": "rede_acende",
+     "sup": "mesa",
+     "x": 0.8351,
+     "y": 0.6592,
+     "forca": 0.55,
+     "nota": "B5",
+     "tg": 676.875
+    },
+    {
+     "t": 11.875,
+     "tipo": "fio_liga",
+     "sup": "mesa",
+     "x": 0.3179,
+     "y": 0.5284,
+     "forca": 0.6,
+     "tg": 676.875
+    },
+    {
+     "t": 12.8125,
+     "tipo": "rede_acende",
+     "sup": "mesa",
+     "x": 0.7501,
+     "y": 0.5223,
+     "forca": 0.55,
+     "nota": "A5",
+     "tg": 677.8125
+    },
+    {
+     "t": 13.75,
+     "tipo": "rede_acende",
+     "sup": "p1",
+     "x": 0.5253,
+     "y": 0.5355,
+     "forca": 0.8,
+     "nota": "E5",
+     "tg": 678.75
+    },
+    {
+     "t": 14.6875,
+     "tipo": "rede_acende",
+     "sup": "p1",
+     "x": 0.4765,
+     "y": 0.698,
+     "forca": 0.55,
+     "nota": "D6",
+     "tg": 679.6875
+    }
+   ],
+   "arquivo": "blocos/56-loop-rede-cresce.wav"
+  },
+  {
+   "tipo": "trans",
+   "dur": 10.0,
+   "ato": "IV",
+   "efeito": "volta",
+   "titulo": "A gota volta ao logo",
+   "de": "rede_cresce",
+   "para": "logo_final",
+   "fonte_de": "cena-17_fim",
+   "fonte_para": "cena-18",
+   "t0": 680.0,
+   "n": 57,
+   "id": "57-trans-rede-cresce-para-logo-final",
+   "eventos": [
+    {
+     "t": 0.3,
+     "tipo": "desacelera",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 4.0,
+     "tg": 680.3
+    },
+    {
+     "t": 2.5,
+     "tipo": "gota_volta",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.62,
+     "forca": 1.0,
+     "dur": 4.0,
+     "tg": 682.5
+    },
+    {
+     "t": 6.25,
+     "tipo": "gota_funde",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.62,
+     "forca": 1.0,
+     "tg": 686.25
+    },
+    {
+     "t": 6.25,
+     "tipo": "logo_recompoe",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.42,
+     "forca": 1.0,
+     "tg": 686.25
+    }
+   ],
+   "troca": 6.25,
+   "arquivo": "blocos/57-trans-rede-cresce-para-logo-final.wav"
+  },
+  {
+   "tipo": "acao",
+   "dur": 10.0,
+   "ato": "IV",
+   "cena": "logo_final",
+   "titulo": "A gota volta ao logo",
+   "fonte": "cena-18",
+   "pag": 49,
+   "t0": 690.0,
+   "n": 58,
+   "id": "58-acao-logo-final",
+   "eventos": [
+    {
+     "t": 0.5,
+     "tipo": "rede_desfaz",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.6,
+     "dur": 6.0,
+     "tg": 690.5
+    },
+    {
+     "t": 1.0,
+     "tipo": "halo_prato",
+     "sup": "mesa",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.5,
+     "prato": 1,
+     "tg": 691.0
+    },
+    {
+     "t": 1.55,
+     "tipo": "halo_prato",
+     "sup": "mesa",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.5,
+     "prato": 2,
+     "tg": 691.55
+    },
+    {
+     "t": 2.1,
+     "tipo": "halo_prato",
+     "sup": "mesa",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.5,
+     "prato": 3,
+     "tg": 692.1
+    },
+    {
+     "t": 2.65,
+     "tipo": "halo_prato",
+     "sup": "mesa",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.5,
+     "prato": 4,
+     "tg": 692.65
+    },
+    {
+     "t": 3.2,
+     "tipo": "halo_prato",
+     "sup": "mesa",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.5,
+     "prato": 5,
+     "tg": 693.2
+    },
+    {
+     "t": 3.75,
+     "tipo": "halo_prato",
+     "sup": "mesa",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.5,
+     "prato": 6,
+     "tg": 693.75
+    },
+    {
+     "t": 4.3,
+     "tipo": "halo_prato",
+     "sup": "mesa",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.5,
+     "prato": 7,
+     "tg": 694.3
+    },
+    {
+     "t": 4.85,
+     "tipo": "halo_prato",
+     "sup": "mesa",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.5,
+     "prato": 8,
+     "tg": 694.85
+    },
+    {
+     "t": 5.4,
+     "tipo": "halo_prato",
+     "sup": "mesa",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.5,
+     "prato": 9,
+     "tg": 695.4
+    },
+    {
+     "t": 5.95,
+     "tipo": "halo_prato",
+     "sup": "mesa",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.5,
+     "prato": 10,
+     "tg": 695.95
+    },
+    {
+     "t": 6.5,
+     "tipo": "halo_prato",
+     "sup": "mesa",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.5,
+     "prato": 11,
+     "tg": 696.5
+    },
+    {
+     "t": 7.05,
+     "tipo": "halo_prato",
+     "sup": "mesa",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.5,
+     "prato": 12,
+     "tg": 697.05
+    },
+    {
+     "t": 7.6,
+     "tipo": "halo_prato",
+     "sup": "mesa",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.5,
+     "prato": 13,
+     "tg": 697.6
+    },
+    {
+     "t": 8.15,
+     "tipo": "halo_prato",
+     "sup": "mesa",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 0.5,
+     "prato": 14,
+     "tg": 698.15
+    },
+    {
+     "t": 0.0,
+     "tipo": "taca",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.42,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 690.0
+    },
+    {
+     "t": 3.75,
+     "tipo": "taca",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.42,
+     "forca": 0.6,
+     "nota": "A4",
+     "tg": 693.75
+    },
+    {
+     "t": 7.5,
+     "tipo": "taca",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.42,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 697.5
+    }
+   ],
+   "arquivo": "blocos/58-acao-logo-final.wav"
+  },
+  {
+   "tipo": "loop",
+   "dur": 15.0,
+   "ato": "IV",
+   "cena": "logo_final",
+   "titulo": "A gota volta ao logo",
+   "fonte": "cena-18",
+   "pag": 49,
+   "t0": 700.0,
+   "n": 59,
+   "id": "59-loop-logo-final",
+   "eventos": [
+    {
+     "t": 1.25,
+     "tipo": "taca",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.42,
+     "forca": 0.6,
+     "nota": "A4",
+     "tg": 701.25
+    },
+    {
+     "t": 5.0,
+     "tipo": "taca",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.42,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 705.0
+    },
+    {
+     "t": 8.75,
+     "tipo": "taca",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.42,
+     "forca": 0.6,
+     "nota": "A4",
+     "tg": 708.75
+    },
+    {
+     "t": 12.5,
+     "tipo": "taca",
+     "sup": "p2",
+     "x": 0.5,
+     "y": 0.42,
+     "forca": 0.6,
+     "nota": "D5",
+     "tg": 712.5
+    }
+   ],
+   "arquivo": "blocos/59-loop-logo-final.wav"
+  },
+  {
+   "tipo": "final",
+   "dur": 10.0,
+   "ato": "IV",
+   "cena": "logo_final",
+   "titulo": "A gota volta ao logo",
+   "fonte": "cena-18",
+   "pag": 49,
+   "t0": 715.0,
+   "n": 60,
+   "id": "60-final-logo-final",
+   "eventos": [
+    {
+     "t": 1.25,
+     "tipo": "acorde_final",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "tg": 716.25
+    },
+    {
+     "t": 1.25,
+     "tipo": "apaga",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "dur": 7.0,
+     "tg": 716.25
+    },
+    {
+     "t": 10.0,
+     "tipo": "fim",
+     "sup": "all",
+     "x": 0.5,
+     "y": 0.5,
+     "forca": 1.0,
+     "tg": 725.0
+    }
+   ],
+   "arquivo": "blocos/60-final-logo-final.wav"
+  }
+ ]
+}
