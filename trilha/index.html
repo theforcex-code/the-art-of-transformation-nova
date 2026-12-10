@@ -415,8 +415,8 @@ function anima() {
   U.tempo.value = performance.now() / 1000;
   const fase = (t / (60 / 64)) % 1; U.pulso.value = tocando ? Math.exp(-fase * 5) : 0;      // respira a cada tempo (64 BPM)
   let soma = 0; for (let i = 0; i < CX.length; i++) soma += Math.pow(10, (NV[i] ?? -60) / 20); soma /= 4; U.nivel.value += (Math.min(1, soma * 2.2) - U.nivel.value) * .15;
-  U.vivo.value = String(q.a).startsWith('video:') && String(q.c).startsWith('video:') ? .35 : 1;   // vídeo já tem movimento
-  bloom.strength = .2 + .15 * U.nivel.value + .6 * q.w;
+  U.vivo.value = 0;   // 10/12: sem ondular/cintilar/pulsar: as imagens ficam paradas como são
+  bloom.strength = .2 + .6 * q.w;   // brilho fixo (só sobe no branco da explosão)
   luz.intensity = 1.2 * q.l + 3 * q.w;
   desenhaSom(t);
   if (q.b !== ultBloco) {
