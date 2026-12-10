@@ -108,7 +108,8 @@ const CX = (await fetch('caixas.json').then(r => r.json())).caixas;
 const p = (x, y, z) => new THREE.Vector3(x, z, -y);   // sala (x, y, z) -> three
 // cenas que já têm vídeo em loop (kling/videos/ato2, prévias 1080)
 // 10/12: loops fechados do Kling (A -> A' -> A, primeiro quadro = último). Tocam no bloco de loop, presos ao tempo da música.
-const VIDEOS = {paris_pontos: 'paris_pontos.mp4', galeria: 'galeria.mp4', galhos: 'galhos.mp4', flores: 'flores.mp4'};
+const VIDEOS = {paris_pontos: 'paris_pontos.mp4', galeria: 'galeria.mp4', galhos: 'galhos.mp4', flores: 'flores.mp4',
+  lago_vazio: 'lago_vazio.mp4', lago: 'lago.mp4', fissura: 'fissura.mp4', explosoes: 'explosoes.mp4'};   // L09 cortina de joias: refazendo (gotas caindo)
 // vídeos de transição: [bloco, de (s), até (s), arquivo] — cobrem um trecho entre dois quadros do meio
 const VTRANS = [['40-trans-diamantes-para-cristais', 0, 10.0, 'T3a.mp4']];
 // cenas sem vídeo ainda: a imagem respira A -> A' -> A (A' = a variação do loop)
@@ -195,7 +196,7 @@ const pontos = CX.map(c => {
 // o centro do som: uma luz que anda pela sala para onde o som está mais forte
 const centro = new THREE.Mesh(new THREE.SphereGeometry(.045, 24, 16), new THREE.MeshBasicMaterial({color: 0xfff1d6, transparent: true, opacity: .9}));
 const halo = new THREE.Mesh(new THREE.SphereGeometry(.12, 24, 16), new THREE.MeshBasicMaterial({color: 0xffcf80, transparent: true, opacity: .22, depthWrite: false, blending: THREE.AdditiveBlending}));
-centro.add(halo); S.add(centro);
+centro.add(halo); centro.visible = false;   // 10/12: a bola no meio da sala saiu (pedido da usuária); o caminho do som fica só na planta
 
 // nível de cada caixa medido na mixagem final, 20 vezes por segundo (trilha_niveis.py): 0 = -60 dB, 255 = -6 dB
 const NIV = new Uint8Array(await fetch('niveis.bin', {cache: 'no-store'}).then(r => r.arrayBuffer()));
@@ -219,7 +220,9 @@ function quadroEm(t) {
     const k2 = LOOP_A2[b.cena], x = vid[b.cena], d = x?.v.duration;
     if (x && d && x.v.readyState >= 2) {      // vídeo em loop: voltas inteiras no bloco, termina no mesmo quadro em que começou
       const n = Math.max(1, Math.round(b.dur / d)), r = n * d / b.dur;
-      a = c = 'video:' + b.cena; vt[b.cena] = {t: ((t - b.t0) * r) % d, r};
+      const A = a, s = t - b.t0;      // o quadro parado se funde com o vídeo em 1,5 s na entrada e na saída (o vídeo é um pouco mais escuro e macio)
+      a = 'video:' + b.cena; c = A; m = suave(Math.max(0, 1 - s / 1.5, 1 - (b.dur - s) / 1.5));
+      vt[b.cena] = {t: (s * r) % d, r};
     }
     else if (k2 && IM[k2]) { c = IM[k2].ini; m = Math.sin(Math.PI * u) ** 2; }    // A -> A' -> A, sem nada novo
   }
@@ -402,7 +405,7 @@ function desenhaSom(t) {
   }
 }
 $('#fechaSom').onclick = () => { $('#som').classList.add('fora'); $('#verSom').style.display = 'block'; pontos.forEach(x => x.ondas.forEach(o => o.visible = false)); centro.visible = false; };
-$('#verSom').onclick = () => { $('#som').classList.remove('fora'); $('#verSom').style.display = 'none'; pontos.forEach(x => x.ondas.forEach(o => o.visible = true)); centro.visible = true; };
+$('#verSom').onclick = () => { $('#som').classList.remove('fora'); $('#verSom').style.display = 'none'; pontos.forEach(x => x.ondas.forEach(o => o.visible = true)); };
 
 function anima() {
   requestAnimationFrame(anima);
