@@ -12,83 +12,91 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color:
   font-family: system-ui, -apple-system, "Segoe UI Variable", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
 canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 
-#inicio { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, .55); transition: opacity .6s; z-index: 5; cursor: pointer; }
-#inicio div { text-align: center; }
-#inicio .bola { width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 26px; display: grid; place-items: center;
-  background: rgba(255, 255, 255, .92); box-shadow: 0 10px 50px rgba(255, 255, 255, .25); transition: transform .15s; }
-#inicio:active .bola { transform: scale(.94); }
-#inicio .bola svg { width: 44px; height: 44px; margin-left: 6px; }
-#inicio h1 { margin: 0; font-size: 34px; font-weight: 600; letter-spacing: -.01em; }
-#inicio p { margin: 10px 0 0; font-size: 19px; color: rgba(255, 255, 255, .7); }
-#inicio.fora { opacity: 0; pointer-events: none; }
-
-#baixo { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); width: min(980px, calc(100% - 48px)); z-index: 3;
-  padding: 22px 26px 20px; border-radius: 28px; background: rgba(18, 16, 14, .42);
-  backdrop-filter: blur(30px) saturate(160%); -webkit-backdrop-filter: blur(30px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, .13); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .14); }
-#linha { display: flex; align-items: center; gap: 24px; }
-#play { flex: none; width: 72px; height: 72px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center;
-  background: radial-gradient(circle at 50% 35%, #fff, #e9e3d6); color: #15120c; transition: transform .12s;
-  box-shadow: 0 0 0 6px rgba(230, 200, 140, .16), 0 10px 30px rgba(0, 0, 0, .5); }
-#play:active { transform: scale(.93); }
-#play svg { width: 28px; height: 28px; }
-#ato { font: 500 40px/1.05 "Cormorant Garamond", "Cormorant", Georgia, serif; letter-spacing: .01em; }
-#cena { font-size: 18px; color: rgba(255, 255, 255, .72); margin-top: 4px; letter-spacing: .01em; }
-#atos { display: flex; gap: 6px; margin-top: 20px; }
-#atos button { flex: var(--d); position: relative; height: 50px; border: 0; border-radius: 14px; cursor: pointer; overflow: hidden; text-align: left;
-  background: rgba(255, 255, 255, .07); color: rgba(255, 255, 255, .6); font: 500 16px system-ui, sans-serif; padding: 0 14px; transition: background .3s, color .3s; }
-#atos button:hover { background: rgba(255, 255, 255, .12); color: #fff; }
-#atos button b { position: absolute; top: 0; bottom: 0; width: 18px; margin-left: -9px; cursor: pointer; z-index: 2; }
-#atos button b::after { content: ''; position: absolute; left: 8px; top: 9px; bottom: 9px; width: 2px; border-radius: 1px; background: rgba(255, 255, 255, .55); }
-#atos button b:hover::after { background: #fff; width: 3px; }
-#trans { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: #f3d9a4; height: 18px; margin-bottom: 2px; }
-#atos button i { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--c); box-shadow: 0 0 12px var(--c); }
-#atos button span { position: relative; }
-#atos button.on { background: rgba(255, 255, 255, .14); color: #fff; }
 #marca { position: fixed; top: 26px; left: 50%; transform: translateX(-50%); z-index: 3; text-align: center; pointer-events: none;
   font: 500 15px/1 "Cormorant Garamond", Georgia, serif; letter-spacing: .32em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
-#inicio h1 { font: 500 46px/1.1 "Cormorant Garamond", Georgia, serif; letter-spacing: .01em; }
+.vidro { background: rgba(16, 14, 12, .86);
+  border: 1px solid rgba(255, 255, 255, .13); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .14); }
+button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+button:active { transform: scale(.97); transition: transform .1s ease-out; }
+
 #som { position: fixed; top: 22px; right: 22px; z-index: 3; width: 400px; padding: 16px 18px 14px; border-radius: 24px;
-  background: rgba(18, 16, 14, .42); backdrop-filter: blur(30px) saturate(160%); -webkit-backdrop-filter: blur(30px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, .13); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .14);
   transition: opacity .4s, transform .4s; transform-origin: top right; }
 #som.fora { opacity: 0; transform: scale(.96); pointer-events: none; }
 #som h2 { margin: 0 0 10px; font: 500 22px/1.1 "Cormorant Garamond", Georgia, serif; letter-spacing: .01em; }
 #som canvas { position: static; width: 100%; height: auto; display: block; }
-#onde { margin-top: 10px; font-size: 17px; line-height: 1.35; color: rgba(255, 255, 255, .85); min-height: 46px; }
+#onde { display: none; margin-top: 10px; font-size: 17px; line-height: 1.35; color: rgba(255, 255, 255, .85); min-height: 46px; }
 #verSom { position: fixed; top: 22px; right: 22px; z-index: 4; height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid rgba(255, 255, 255, .16);
-  background: rgba(18, 16, 14, .5); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); color: #fff; font: 500 15px system-ui, sans-serif; cursor: pointer; display: none; }
+  background: rgba(16, 14, 12, .86); color: #fff; font: 500 17px system-ui, sans-serif; cursor: pointer; }
 #verSom:active, #fechaSom:active { transform: scale(.96); }
 #fechaSom { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .1); color: #fff; font-size: 18px; cursor: pointer; }
 @media (max-width: 900px) { #som { width: 250px; top: 12px; right: 12px; padding: 12px; } #som h2 { font-size: 18px; } #onde { font-size: 14px; min-height: 38px; } }
-@media (max-width: 700px) { #atos button { font-size: 13px; padding: 0 8px; } #ato { font-size: 30px; } }
+/* painel de baixo: onde estou + a fita do storyboard (60 min) para arrastar */
+#baixo { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(1200px, calc(100% - 28px)); z-index: 3;
+  padding: 16px 20px 14px; border-radius: 26px; }
+#agora { display: flex; align-items: center; gap: 18px; }
+#play { flex: none; width: 70px; height: 70px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center;
+  background: #f4efe4; color: #15120c; box-shadow: 0 0 0 6px rgba(230, 200, 140, .16); }
+#play svg { width: 28px; height: 28px; }
+#txt { flex: 1; min-width: 0; }
+#ato { font: 500 36px/1.05 "Cormorant Garamond", Georgia, serif; }
+#tipo { display: inline-block; margin-top: 7px; padding: 5px 12px; border-radius: 10px; font: 700 15px/1 system-ui, sans-serif; letter-spacing: .12em;
+  text-transform: uppercase; background: rgba(255, 255, 255, .12); color: #fff; }
+#tipo.loop { background: var(--c, #d9a441); color: #111; }
+#tipo:empty { display: none; }
+#tempo { font: 600 21px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #fff; white-space: nowrap; }
+#tempo small { font-weight: 500; color: rgba(255, 255, 255, .6); }
+#prox { flex: none; height: 56px; padding: 0 22px; border-radius: 28px; border: 1px solid rgba(255, 255, 255, .25); cursor: pointer;
+  background: rgba(255, 255, 255, .1); color: #fff; font-size: 18px; font-weight: 600; }
+#prox:hover { background: rgba(255, 255, 255, .18); }
+
+/* cartões: uma cena (loop) ou uma passagem (transição); a linha branca do meio é o agora */
+#trilho { position: relative; margin-top: 14px; height: 150px; }
+#rolo { position: absolute; inset: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; touch-action: pan-x; cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+#rolo::-webkit-scrollbar { display: none; }
+#rolo.arrasta { cursor: grabbing; }
+#cartoes { position: relative; display: flex; align-items: flex-end; height: 100%; gap: 22px; width: max-content; padding-bottom: 8px; box-sizing: border-box; }
+.grupo { display: flex; flex-direction: column; gap: 8px; }
+.grupo h3 { position: sticky; left: 0; align-self: flex-start; margin: 0; padding: 0 0 0 10px; border-left: 4px solid var(--c);
+  font: 500 24px/1.1 "Cormorant Garamond", Georgia, serif; color: #fff; white-space: nowrap; }
+.grupo .fila { display: flex; align-items: center; gap: 8px; height: 100px; }
+#cartoes .esp { flex: none; height: 1px; }
+.cart { flex: none; position: relative; height: 96px; border-radius: 14px; overflow: hidden; background: #111 center / cover; user-select: none; -webkit-user-select: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); transition: transform .25s, box-shadow .25s; }
+.cart.trans { height: 74px; background: #0c0c0c; }
+.cart.trans i { position: absolute; top: 0; bottom: 0; width: 50%; background: center / cover; opacity: .75; }
+.cart.trans i + i { left: 50%; }
+.cart.trans::before { content: '→'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1; width: 30px; height: 30px; border-radius: 50%;
+  background: #fff; color: #111; font: 700 18px/30px system-ui, sans-serif; text-align: center; }
+.cart b { position: absolute; left: 8px; top: 8px; z-index: 1; padding: 4px 9px; border-radius: 8px; font: 700 12px/1 system-ui, sans-serif; letter-spacing: .1em;
+  background: var(--c); color: #111; }
+.cart.trans b { background: #fff; }
+.cart.agora { box-shadow: inset 0 0 0 3px #fff; transform: scale(1.03); }
+#agulha { position: absolute; left: 50%; top: 32px; bottom: 0; width: 4px; margin-left: -2px; border-radius: 2px; background: #fff; pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .5), 0 0 14px rgba(255, 255, 255, .5); }
+#agulha::before { content: ''; position: absolute; left: 50%; top: -6px; margin-left: -8px; border: 8px solid transparent; border-top-color: #fff; }
+@media (max-width: 800px) { #ato { font-size: 28px; } #cena { font-size: 16px; } #prox { padding: 0 14px; font-size: 16px; } #tempo { font-size: 17px; } }
+@media (max-width: 560px) { #tempo { display: none; } }
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
 
-<div id="inicio">
-  <div>
-    <div class="bola"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l15-8.5z" fill="#000"/></svg></div>
-    <h1>Toque para começar</h1>
-    <p>A sala do jantar, com as imagens e a música</p>
-  </div>
-</div>
-
 <div id="marca">The Art of Transformation</div>
-<div id="som">
+<div id="som" class="vidro">
   <button id="fechaSom" aria-label="Fechar">×</button>
   <h2>O som na sala</h2>
   <canvas id="mapa" width="760" height="380"></canvas>
   <div id="onde"></div>
 </div>
-<button id="verSom">Ver o som na sala</button>
-<div id="baixo">
-  <div id="linha">
+<button id="verSom" style="display:none">Ver as caixas de som</button>
+<div id="baixo" class="vidro">
+  <div id="agora">
     <button id="play" aria-label="Tocar ou pausar"><svg viewBox="0 0 24 24"><path id="ic" d="M6 3.5v17l15-8.5z" fill="currentColor"/></svg></button>
-    <div><div id="trans"></div><div id="ato">Origem</div><div id="cena">O logo</div></div>
+    <div id="txt"><div id="ato">O jantar, em 60 minutos</div><div id="tipo"></div></div>
+    <div id="tempo"></div>
   </div>
-  <div id="atos"></div>
+  <div id="trilho"><div id="rolo"><div id="cartoes"></div></div><div id="agulha"></div></div>
 </div>
 
 <script src="imagens-cenas/imagens.js"></script>
@@ -99,7 +107,6 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
-import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 
 const $ = q => document.querySelector(q);
@@ -108,7 +115,7 @@ const CX = (await fetch('caixas.json').then(r => r.json())).caixas;
 const p = (x, y, z) => new THREE.Vector3(x, z, -y);   // sala (x, y, z) -> three
 // cenas que já têm vídeo em loop (kling/videos/ato2, prévias 1080)
 // 10/12: loops fechados do Kling (A -> A' -> A, primeiro quadro = último). Tocam no bloco de loop, presos ao tempo da música.
-const VIDEOS = {paris_pontos: 'paris_pontos.mp4', galeria: 'galeria.mp4', galhos: 'galhos.mp4', flores: 'flores.mp4',
+const VIDEOS = {gota: 'gota.mp4', paris_pontos: 'paris_pontos.mp4', galeria: 'galeria.mp4', galhos: 'galhos.mp4', flores: 'flores.mp4',
   lago_vazio: 'lago_vazio.mp4', lago: 'lago.mp4', fissura: 'fissura.mp4', explosoes: 'explosoes.mp4'};   // L09 cortina de joias: refazendo (gotas caindo)
 // vídeos de transição: [bloco, de (s), até (s), arquivo] — cobrem um trecho entre dois quadros do meio
 const VTRANS = [['40-trans-diamantes-para-cristais', 0, 10.0, 'T3a.mp4']];
@@ -125,7 +132,7 @@ const MEIOS = {gotas: [['T', 'k10ondas']], gota_joia: [['T', 'meio24']], cristal
 
 // ---------- cena 3D ----------
 const R = new THREE.WebGLRenderer({canvas: $('#gl'), antialias: true});
-R.setPixelRatio(Math.min(devicePixelRatio, 2));
+R.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 const S = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(58, 1, .05, 60);
 cam.position.copy(p(7.3, 2.75, 1.75));
@@ -135,31 +142,47 @@ ctl.minPolarAngle = 1.1; ctl.maxPolarAngle = 1.75; ctl.update();
 S.add(new THREE.HemisphereLight(0xffffff, 0x202020, .25));
 const luz = new THREE.PointLight(0xffffff, 0, 0, 1.3); luz.position.copy(p(3.9, 1.6, 1.6)); S.add(luz);
 const comp = new EffectComposer(R); comp.addPass(new RenderPass(S, cam));
-const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .25, .4, .88); comp.addPass(bloom); comp.addPass(new OutputPass());
+const bloom = {strength: 0}; comp.addPass(new OutputPass());   // 10/12: sem bloom: imagens nítidas e mais leve
 
 // telas: mistura duas imagens/vídeos (troca suave)
 const vazia = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); vazia.needsUpdate = true;
-const U = {a: {value: vazia}, b: {value: vazia}, m: {value: 0}, luz: {value: 0}, branco: {value: 0}, tempo: {value: 0}, pulso: {value: 0}, nivel: {value: 0}, vivo: {value: 1}};
+const U = {a: {value: vazia}, b: {value: vazia}, m: {value: 0}, luz: {value: 0}, branco: {value: 0}, tempo: {value: 0}, pulso: {value: 0}, nivel: {value: 0}, vivo: {value: 1}, nv: {value: vazia}, np: {value: -1}, nd: {value: 1}};
 const matTela = new THREE.ShaderMaterial({
   uniforms: U, side: THREE.DoubleSide, toneMapped: false,
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-  // imagens paradas ganham vida leve: o gel ondula (sem esticar), as luzes cintilam, tudo respira no tempo da música
-  fragmentShader: `uniform sampler2D a, b; uniform float m, luz, branco, tempo, pulso, nivel, vivo; varying vec2 vUv;
-    float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  // 10/12 (usuária): as imagens e os vídeos aparecem como são, sem animação nem tratamento de cor por cima
+  fragmentShader: `uniform sampler2D a, b, nv; uniform float m, luz, branco, tempo, pulso, nivel, vivo, np, nd; varying vec2 vUv;
     void main(){
-      vec2 o = vivo * 0.0009 * vec2(sin(vUv.y * 38.0 + tempo * 0.9), cos(vUv.x * 21.0 - tempo * 0.7));
-      vec4 c = mix(texture2D(a, vUv + o), texture2D(b, vUv + o), m);
-      float L = dot(c.rgb, vec3(0.299, 0.587, 0.114));
-      float cint = smoothstep(0.55, 0.95, L) * (0.5 + 0.5 * sin(tempo * (2.0 + 3.0 * h(floor(vUv * 420.0))) + 6.28 * h(floor(vUv * 420.0) + 7.0)));
-      c.rgb *= 1.0 + vivo * (0.07 * cint + 0.035 * pulso + 0.05 * nivel * smoothstep(0.35, 0.9, L));
-      c.rgb = min(c.rgb, vec3(1.0));
-      c.rgb = mix(c.rgb * luz, vec3(1.0), branco); gl_FragColor = c;
+      vec4 c = mix(texture2D(a, vUv), texture2D(b, vUv), m);
+      c.rgb = mix(c.rgb * luz, vec3(1.0), branco);
+      if (np >= 0.0) {       // navegação: a cena nova nasce na parede menor (B) e na cabeceira da mesa junto dela e avança pela sala
+        float x = 1.0 - vUv.x;      // no combinado, a Parede B e a ponta da mesa junto dela ficam à direita (x = 1)
+        float frente = np * 1.16 - 0.08 + 0.02 * sin(vUv.y * 9.0 + np * 5.0);
+        c = mix(texture2D(nv, vUv), c, smoothstep(frente + 0.04, frente - 0.04, x));
+      }
+      gl_FragColor = c;
       #include <colorspace_fragment>
     }`,
 });
-const tex = {};
-Object.values(IM).forEach(v => Object.values(v).forEach(f => new THREE.TextureLoader().loadAsync('imagens-cenas/' + f)
-  .then(t => { t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 8; tex[f] = t; })));
+// imagens: a versão leve (1024 px) de todas fica pronta na placa de vídeo desde o começo (arrastar não trava);
+// a versão nítida (2560 px) só das imagens em uso, carregada quando a fita para (guarda as 10 últimas)
+const tex = {}, nitida = {}, ordemN = [];
+const prepTex = t => { t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 4; return t; };
+const fila = [];
+Object.values(IM).forEach(v => Object.values(v).forEach(f => fila.push(f)));
+(async () => { for (const f of fila) { const t = prepTex(await new THREE.TextureLoader().loadAsync('imagens-cenas/media/' + f)); R.initTexture(t); tex[f] = t; await new Promise(r => setTimeout(r, 16)); } })();
+function texDe(f) {
+  if (!f || f.startsWith('video:')) return tex[f];
+  if (nitida[f] && nitida[f] !== 1) return nitida[f];
+  if (!arrastando && !nitida[f]) {
+    nitida[f] = 1;
+    new THREE.TextureLoader().loadAsync('imagens-cenas/' + f).then(t => {
+      nitida[f] = prepTex(t); ordemN.push(f);
+      while (ordemN.length > 10) { const v = ordemN.shift(); if (nitida[v] && nitida[v] !== 1) nitida[v].dispose(); delete nitida[v]; }
+    });
+  }
+  return tex[f];
+}
 const vid = {};
 for (const [k, f] of [...Object.entries(VIDEOS), ...VTRANS.map(x => [x[3], x[3]])]) {
   const v = Object.assign(document.createElement('video'), {src: 'videos-cenas/' + f, muted: true, loop: true, playsInline: true, preload: 'auto'});
@@ -210,106 +233,245 @@ function niveisEm(t) {
 const ini = k => IM[k]?.ini;
 const fim = k => IM[k]?.fim || IM[k]?.ini;
 const suave = u => u * u * (3 - 2 * u);
+const fotoDe = k => (LOOP_INI.has(k) || k == 'lago_vazio') ? IM[k]?.ini : (IM[k]?.fim || IM[k]?.ini);   // a imagem aprovada da cena (quadro 0 do loop)
+// 10/12 (roteiro5/FLUXO-VIDEOS.md): nenhuma fusão entre cenas. Os vídeos tocam a 1×, começam no início da ação
+// e repetem ciclos inteiros até o fim do loop (o quadro 0 é a imagem aprovada, a mesma em que a transição começa).
+// Sem vídeo: a imagem aprovada fica parada e troca em corte seco no tempo forte da transição (b.troca).
+function videoEm(k, vt) {           // vídeo do loop da cena k, se já carregou: t = segundos desde o início da cena
+  const x = vid[k], d = x?.v.duration;
+  if (!x || !d || x.v.readyState < 2 || !VCTX || VCTX.cena != k) return null;
+  vt[k] = {t: VCTX.s % d, r: 1};
+  return 'video:' + k;
+}
 function quadroEm(t) {
   const b = P.blocos.find(x => t >= x.t0 && t < x.t0 + x.dur) || P.blocos.at(-1);
   const u = Math.min(1, Math.max(0, (t - b.t0) / b.dur));
   let a, c, m = 0, l = 1, w = 0; const vt = {};
-  if (b.tipo == 'acao') { a = ini(b.cena); c = LOOP_INI.has(b.cena) ? a : fim(b.cena); m = suave(u); if (b.n == 1) l = Math.min(1, u * 3); }
-  else if (b.tipo == 'loop') {
-    a = c = (LOOP_INI.has(b.cena) || b.quadro == 'ini' || b.cena == 'lago_vazio') ? ini(b.cena) : fim(b.cena);
-    const k2 = LOOP_A2[b.cena], x = vid[b.cena], d = x?.v.duration;
-    if (x && d && x.v.readyState >= 2) {      // vídeo em loop: voltas inteiras no bloco, termina no mesmo quadro em que começou
-      const n = Math.max(1, Math.round(b.dur / d)), r = n * d / b.dur;
-      const A = a, s = t - b.t0;      // o quadro parado se funde com o vídeo em 1,5 s na entrada e na saída (o vídeo é um pouco mais escuro e macio)
-      a = 'video:' + b.cena; c = A; m = suave(Math.max(0, 1 - s / 1.5, 1 - (b.dur - s) / 1.5));
-      vt[b.cena] = {t: (s * r) % d, r};
-    }
-    else if (k2 && IM[k2]) { c = IM[k2].ini; m = Math.sin(Math.PI * u) ** 2; }    // A -> A' -> A, sem nada novo
+  if (b.tipo == 'acao' || b.tipo == 'loop') {
+    a = c = videoEm(b.cena, vt) || fotoDe(b.cena);
+    if (b.tipo == 'acao' && b.n == 1) l = Math.min(1, u * 3);        // o jantar começa no escuro
   }
-  else if (b.tipo == 'final') { a = c = fim(b.cena); l = Math.max(0, 1 - u * 1.25); }
+  else if (b.tipo == 'final') { a = c = fotoDe(b.cena); l = Math.max(0, 1 - u * 1.25); }
   else {
-    // a imagem troca no tempo forte em que o som da transição chega (b.troca, do plano)
     const tc = b.troca ?? b.dur / 2, s = t - b.t0;
-    a = fim(b.de); c = ini(b.para); m = suave(Math.min(1, Math.max(0, (s - tc + 1.8) / 3.6)));
-    const ms = (MEIOS[b.id] || MEIOS[b.efeito] || []).filter(([, k]) => IM[k]);
-    // loop no primeiro quadro: a transição começa pela mudança da própria cena (ini -> fim) antes do quadro do meio
-    const abre = LOOP_INI.has(b.de) && IM[b.de]?.fim && b.efeito != 'explosao_branco' ? [[0, ini(b.de)], [.45 * tc, fim(b.de)]] : [[0, a]];
-    if (ms.length || abre.length > 1) {      // de -> M1 -> M2 -> para, cada troca terminando no seu quadro
-      const kf = [...abre, ...ms.map(([tt, k]) => [tt == 'T' ? tc : tt, IM[k].ini]), [b.dur, c]];
-      let j = 0; while (j < kf.length - 2 && s > kf[j + 1][0]) j++;
-      const u = Math.min(1, Math.max(0, (s - kf[j][0]) / (kf[j + 1][0] - kf[j][0])));
-      a = kf[j][1]; c = kf[j + 1][1]; m = suave(u);
-      if (b.efeito == 'apagar') l = 1 - .55 * Math.sin(Math.PI * u);   // apagar com quadro do meio: a luz baixa entre os quadros e volta no tempo forte
-      for (const [id, v0, v1, f] of VTRANS) {      // trecho com vídeo de verdade entre dois quadros
-        const x = vid[f], d = x?.v.duration;
-        if (id == b.id && kf[j][0] == v0 && kf[j + 1][0] == v1 && d && x.v.readyState >= 2) {
-          a = c = 'video:' + f; m = 0; vt[f] = {t: Math.min(d - .04, (s - v0) / (v1 - v0) * d), r: d / (v1 - v0)};
-        }
-      }
+    a = c = s < tc ? fotoDe(b.de) : fotoDe(b.para);
+    for (const [id, v0, v1, f] of VTRANS) {      // vídeo de transição: 1×, do quadro da cena que sai ao da que entra
+      const x = vid[f], d = x?.v.duration;
+      if (id == b.id && d && x.v.readyState >= 2 && s >= v0 && s < v0 + d) { a = c = 'video:' + f; vt[f] = {t: Math.min(d - .04, s - v0), r: 1}; }
+      else if (id == b.id && d && s >= v0 + d) a = c = fotoDe(b.para);
     }
-    if (b.efeito == 'apagar' && !ms.length) { m = s < tc ? 0 : 1; l = s < tc ? Math.max(.04, 1 - s / tc) : Math.min(1, .04 + (s - tc) / (b.dur - tc)); }
-    if (b.efeito == 'explosao_branco') {
-      if (s < tc && LOOP_INI.has(b.de)) { a = ini(b.de); c = fim(b.de); m = suave(s / tc); }   // a explosão vira branco
-      else m = s < tc ? 0 : 1;
-      w = s < tc ? Math.pow(s / tc, 3) : Math.max(0, 1 - (s - tc) / 4);
-    }
+    if (b.efeito == 'explosao_branco') w = s < tc ? Math.pow(s / tc, 3) : Math.max(0, 1 - (s - tc) / 4);   // roteiro: a sala fica toda branca
   }
   return {b, a, c, m, l, w, vt};
 }
 
-// ---------- som: a soma estéreo das 6 caixas ----------
-let ac, el, an = [];
-const nivel = new Float32Array(CX.length);
-async function abreSom() {
-  const safari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent) || /iP(hone|ad|od)/.test(navigator.userAgent);
-  const seis = !safari && new Audio().canPlayType('audio/webm; codecs=opus');
-  window.SEIS = !!seis;
-  if (location.hostname == 'localhost') {      // servidor local sem Range: baixa o arquivo inteiro
-    const blob = await fetch(seis ? 'sala_6caixas.webm' : 'trilha_completa.mp3', {cache: 'no-store'}).then(r => r.blob());
-    el = new Audio(URL.createObjectURL(blob));
-  } else {
-    el = new Audio(seis ? 'sala_6caixas.webm' : 'trilha_completa.mp3');
-    el.preload = 'auto';
+// ---------- som: a trilha em blocos, numa linha do tempo de 60 min ----------
+// cada loop repete em voltas inteiras até preencher o tempo do prato; pular, pausar e arrastar fazem fade curto (nunca corte seco)
+const SAFARI = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent) || /iP(hone|ad|od)/.test(navigator.userAgent);
+const SEIS = !SAFARI, PASTA = 'blocos-web/' + (SEIS ? '6/' : '2/'), EXT = SEIS ? '.webm' : '.m4a';
+const ALVO_ATO = {O: 8, I: 12, II: 12, III: 15, IV: 13};   // minutos de cada ato no jantar (60 no total)
+const TL = []; let TOTAL = 0;
+for (const a of P.atos) {
+  const bs = P.blocos.filter(b => b.ato == a.id), lp = bs.filter(b => b.tipo == 'loop');
+  let extra = ALVO_ATO[a.id] * 60 - bs.reduce((s, b) => s + b.dur, 0);
+  // a cena cresce em ciclos inteiros do tamanho ação + loop (= voltas inteiras do vídeo), dividido igual entre os loops do ato
+  const unid = new Map(lp.map(b => { const ac = bs.find(x => x.tipo == 'acao' && x.cena == b.cena); return [b, b.dur + (ac ? ac.dur : 0)]; }));
+  const reps = new Map(lp.map(b => [b, 0]));
+  for (let mudou = true; mudou;) {
+    mudou = false;
+    for (const b of lp) if (extra >= unid.get(b) / 2) { reps.set(b, reps.get(b) + 1); extra -= unid.get(b); mudou = true; }
   }
-  el.onended = () => icone(false);
-  ac = new AudioContext();
-  const src = ac.createMediaElementSource(el);
-  if (!window.SEIS) {          // estéreo (Safari/iPhone): toca direto; as luzes das caixas seguem a soma
-    src.connect(ac.destination);
-    const a = ac.createAnalyser(); a.fftSize = 1024; src.connect(a);
-    CX.forEach(() => an.push(a));
-    return;
-  }
-  src.channelCountMode = 'explicit'; src.channelInterpretation = 'discrete';
-  const sp = ac.createChannelSplitter(CX.length), mg = ac.createChannelMerger(2); src.connect(sp); mg.connect(ac.destination);
-  CX.forEach((c, i) => {
-    const a = ac.createAnalyser(); a.fftSize = 1024; sp.connect(a, i); an.push(a);
+  a.tl0 = TOTAL;
+  for (const b of bs) { const n = reps.get(b) || 0, d = b.dur + n * (unid.get(b) || 0); TL.push({b, i: TL.length, tl0: TOTAL, dur: d, k: n}); TOTAL += d; }
+  a.tl1 = TOTAL;
+}
+const segEm = T => TL.find(x => T < x.tl0 + x.dur) || TL.at(-1);
+// tempo da linha de 60 min -> tempo da trilha original (onde as imagens e os níveis estão)
+let VCTX = null;                   // a cena em vídeo agora e há quantos segundos ela começou (início da ação)
+function tDe(T) {
+  const s = segEm(T), b = s.b, o = Math.max(0, T - s.tl0);
+  if (b.tipo == 'acao') VCTX = {cena: b.cena, s: o};
+  else if (b.tipo == 'loop') { const p = TL[s.i - 1]; VCTX = {cena: b.cena, s: T - (p && p.b.tipo == 'acao' && p.b.cena == b.cena ? p.tl0 : s.tl0)}; }
+  else VCTX = null;
+  if (b.tipo != 'loop') return b.t0 + Math.min(o, b.dur - 1e-3);
+  return b.t0 + (o % b.dur);
+}
+
+let ac, mestre, sessao = null, posT = 0, tocandoG = false, arrastando = false;
+function abre() {
+  if (ac) return;
+  ac = new (window.AudioContext || window.webkitAudioContext)({sampleRate: 48000});
+  mestre = ac.createGain();
+  if (!SEIS) { mestre.connect(ac.destination); return; }
+  mestre.channelCount = CX.length; mestre.channelCountMode = 'explicit'; mestre.channelInterpretation = 'discrete';
+  const sp = ac.createChannelSplitter(CX.length), mg = ac.createChannelMerger(2); mestre.connect(sp); mg.connect(ac.destination);
+  CX.forEach((c, i) => {             // 6 caixas -> fones/caixas do computador, cada uma no seu lado
     const ang = (c.est + 1) * Math.PI / 4, gl = ac.createGain(), gr = ac.createGain();
     gl.gain.value = Math.cos(ang) * Math.sqrt(2 / CX.length) * 1.15; gr.gain.value = Math.sin(ang) * Math.sqrt(2 / CX.length) * 1.15;
     sp.connect(gl, i); sp.connect(gr, i); gl.connect(mg, 0, 0); gr.connect(mg, 0, 1);
   });
 }
-const somPronto = abreSom();
+const cache = new Map();          // arquivo -> {k, p}
+function carrega(nome, k) {
+  if (!cache.has(nome)) cache.set(nome, {k, p: fetch(PASTA + nome + EXT).then(r => r.arrayBuffer()).then(x => ac.decodeAudioData(x))});
+  return cache.get(nome).p;
+}
+const arquivos = s => s.b.tipo == 'loop' ? [s.b.id + '_1', s.b.id] : [s.b.id];
+const prepara = k => Promise.all(arquivos(TL[k]).map(f => carrega(f, k)));
+function limpa(k) { for (const [f, x] of cache) if (x.k < k - 1 || x.k > k + 3) cache.delete(f); }
+
+function fonte(s, buf, quando, off, dur, loop, cauda = 0) {
+  const n = ac.createBufferSource(); n.buffer = buf; n.loop = !!loop;
+  if (cauda) {
+    const g = ac.createGain(); n.connect(g); g.connect(s.g);
+    g.gain.setValueAtTime(1, Math.max(ac.currentTime, quando + dur - .05)); g.gain.linearRampToValueAtTime(0, quando + dur + cauda);
+  } else n.connect(s.g);
+  if (loop) { n.start(quando, off); n.stop(quando + dur + cauda); } else n.start(quando, off, dur);
+  s.fontes.push(n);
+}
+async function agendaSeg(s, k, off) {
+  const sg = TL[k], b = sg.b;
+  const [b1, b2] = await prepara(k);
+  if (sessao !== s) return;
+  const base = s.base + sg.tl0;
+  if (b.tipo != 'loop') { fonte(s, b1, base + off, off, sg.dur - off); return; }
+  if (off < b.dur) fonte(s, b1, base + off, off, b.dur - off);                 // primeira volta (com o rabo da cena anterior)
+  const o2 = Math.max(off, b.dur);
+  const quebra = Math.abs(((sg.dur - b.dur) / b.dur) % 1) > 1e-3 && Math.abs(((sg.dur - b.dur) / b.dur) % 1 - 1) > 1e-3;
+  if (sg.dur > o2) fonte(s, b2, base + o2, (o2 - b.dur) % b.dur, sg.dur - o2, true, quebra ? .4 : 0);   // voltas puras; se o fim cai no meio da volta, sai em 0,4 s
+}
+async function tocaDe(T) {
+  abre(); await ac.resume();
+  T = Math.max(0, Math.min(TOTAL - .5, T));
+  paraSessao();
+  const s = {g: ac.createGain(), fontes: []}; s.g.connect(mestre); sessao = s;
+  const k = TL.indexOf(segEm(T));
+  await prepara(k);
+  if (sessao !== s) return;
+  const agora = ac.currentTime + .06;
+  s.base = agora - T; s.prox = k + 1;
+  s.g.gain.setValueAtTime(0, agora); s.g.gain.linearRampToValueAtTime(1, agora + .4);    // entra suave
+  await agendaSeg(s, k, T - TL[k].tl0);
+  tocandoG = true; icone(true);
+}
+function paraSessao() {
+  const s = sessao; sessao = null; if (!s) return;
+  const a = ac.currentTime; s.g.gain.cancelScheduledValues(a); s.g.gain.setValueAtTime(s.g.gain.value, a); s.g.gain.linearRampToValueAtTime(0, a + .35);   // sai suave
+  setTimeout(() => s.fontes.forEach(f => { try { f.stop(); } catch (e) {} }), 500);
+}
+function pausar() { posT = agoraT(); tocandoG = false; paraSessao(); icone(false); }
+const agoraT = () => sessao && tocandoG && sessao.base != null ? ac.currentTime - sessao.base : posT;
+function vigia() {                 // agenda o próximo bloco uns segundos antes, e carrega o seguinte
+  const s = sessao; if (!s || !tocandoG || s.base == null) return;
+  const T = ac.currentTime - s.base;
+  if (T >= TOTAL - .05) { pausar(); posT = 0; return; }
+  while (s.prox < TL.length && TL[s.prox].tl0 - T < 6) { agendaSeg(s, s.prox, 0); s.prox++; }
+  if (s.prox < TL.length && TL[s.prox].tl0 - T < 20) prepara(s.prox);
+  limpa(TL.indexOf(segEm(T)));
+}
+setInterval(vigia, 250);
 
 // ---------- controles ----------
 const icone = toca => $('#ic').setAttribute('d', toca ? 'M6 4h4.5v16H6zM13.5 4H18v16h-4.5z' : 'M6 3.5v17l15-8.5z');
-async function tocar() { await somPronto; await ac.resume(); await el.play(); icone(true); $('#inicio').classList.add('fora'); }
-$('#inicio').onclick = tocar;
-$('#play').onclick = () => { if (!el || el.paused) tocar(); else { el.pause(); icone(false); } };
-P.atos.forEach(a => {
-  const bt = document.createElement('button'); bt.style.setProperty('--d', a.dur); bt.style.setProperty('--c', a.cor);
-  bt.innerHTML = `<i></i><span>${a.nome}</span>`;
-  bt.onclick = async () => { await somPronto; el.currentTime = a.t0; if (el.paused) tocar(); };
-  // um risquinho por transição dentro do ato: clicar pula para 2 s antes do som da troca
-  for (const b of P.blocos.filter(x => x.tipo == 'trans' && x.t0 >= a.t0 && x.t0 < a.t0 + a.dur)) {
-    const mk = document.createElement('b'), tt = b.t0 + (b.troca ?? b.dur / 2);
-    mk.style.left = ((tt - a.t0) / a.dur * 100) + '%'; mk.title = b.titulo;
-    mk.onclick = async ev => { ev.stopPropagation(); await somPronto; el.currentTime = Math.max(0, tt - 3); if (el.paused) tocar(); };
-    bt.append(mk);
+const mmss = x => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
+$('#play').onclick = () => tocandoG ? pausar() : tocaDe(posT);
+// cartões: cada cena (ação + loop) é um cartão LOOP; cada passagem é um cartão TRANSIÇÃO.
+// a linha branca do meio é o agora: arrastar a fileira (dedo, mouse ou trackpad) escolhe o momento; ela desliza com embalo
+const rolo = $('#rolo'), CT = $('#cartoes');
+const CARTS = [];
+for (let i = 0; i < TL.length;) {
+  const b = TL[i].b, tr = b.tipo == 'trans';
+  let j = i; if (!tr) while (j + 1 < TL.length && TL[j + 1].b.tipo != 'trans' && TL[j + 1].b.cena == b.cena) j++;
+  const a = P.atos.find(x => x.id == b.ato), el = document.createElement('div');
+  el.className = 'cart' + (tr ? ' trans' : ''); el.style.setProperty('--c', a.cor);
+  if (tr) { el.style.width = '150px'; el.innerHTML = `<i style="background-image:url(imagens-cenas/mini/${fotoDe(b.de) || ''})"></i><i style="background-image:url(imagens-cenas/mini/${fotoDe(b.para) || ''})"></i><b>TRANSIÇÃO</b>`; }
+  else { el.style.width = '200px'; const f = fotoDe(b.cena); if (f) el.style.backgroundImage = `url(imagens-cenas/mini/${f})`; el.innerHTML = '<b>LOOP</b>'; }
+  let g = CT.querySelector(`.grupo[data-ato="${b.ato}"] .fila`);
+  if (!g) {
+    const gr = document.createElement('div'); gr.className = 'grupo'; gr.dataset.ato = b.ato; gr.style.setProperty('--c', a.cor);
+    gr.innerHTML = `<h3>${a.nome}</h3><div class="fila"></div>`; CT.append(gr); g = gr.querySelector('.fila');
   }
-  $('#atos').append(bt); a.bt = bt;
+  g.append(el);
+  CARTS.push({el, t0: TL[i].tl0, t1: TL[j].tl0 + TL[j].dur, ato: b.ato});
+  i = j + 1;
+}
+const esq = document.createElement('div'), dir = document.createElement('div'); esq.className = dir.className = 'esp';
+CT.prepend(esq); CT.append(dir);
+let MEIO = 0;
+function medir() {
+  MEIO = rolo.clientWidth / 2; esq.style.width = dir.style.width = (MEIO - 8) + 'px';
+  for (const c of CARTS) { c.x0 = c.el.offsetLeft; c.w = c.el.offsetWidth; }
+}
+medir(); addEventListener('resize', () => { medir(); rolo.scrollLeft = xDeT(agoraT()); });
+function xDeT(T) {        // tempo -> posição da fileira (o momento fica sob a linha do meio)
+  let c = CARTS.find(c => T < c.t1) || CARTS.at(-1);
+  const u = Math.max(0, Math.min(1, (T - c.t0) / (c.t1 - c.t0)));
+  return c.x0 + u * c.w - MEIO;
+}
+function tDeX(x) {        // posição -> tempo (o vão entre cartões leva ao começo do seguinte)
+  const m = x + MEIO;
+  for (const c of CARTS) { if (m < c.x0) return c.t0; if (m <= c.x0 + c.w) return c.t0 + (m - c.x0) / c.w * (c.t1 - c.t0); }
+  return TOTAL;
+}
+// arrastar: toque usa a rolagem nativa; mouse arrasta com embalo; roda do mouse também anda
+let usuario = false, tocavaAntes = false, fimRol = 0, vel = 0, embalo = 0, progX = -1;
+function comecaUsuario() {
+  if (!usuario) { usuario = true; arrastando = true; tocavaAntes = tocandoG; if (tocandoG) pausar(); }
+  clearTimeout(fimRol);
+}
+function terminaUsuario() {
+  clearTimeout(fimRol);
+  fimRol = setTimeout(() => { usuario = false; arrastando = false; rolo.classList.remove('arrasta'); posT = tDeX(rolo.scrollLeft); if (tocavaAntes) tocaDe(posT); }, 180);
+}
+rolo.addEventListener('scroll', () => {
+  if (Math.abs(rolo.scrollLeft - progX) < 1) return;        // fui eu que rolei (tocando)
+  comecaUsuario(); posT = tDeX(rolo.scrollLeft); terminaUsuario();
+}, {passive: true});
+rolo.addEventListener('wheel', e => {
+  if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); rolo.scrollLeft += e.deltaY; }
+}, {passive: false});
+let px0 = 0, sx0 = 0, mov = 0, hist = [];
+rolo.addEventListener('pointerdown', e => {
+  if (e.pointerType != 'mouse') { comecaUsuario(); return; }
+  cancelAnimationFrame(embalo); try { rolo.setPointerCapture(e.pointerId); } catch (_) {} rolo.classList.add('arrasta');
+  px0 = e.clientX; sx0 = rolo.scrollLeft; mov = 0; hist = [[performance.now(), e.clientX]]; comecaUsuario();
 });
-addEventListener('keydown', e => { if (e.code == 'Space') { e.preventDefault(); $('#play').click(); } });
+rolo.addEventListener('pointermove', e => {
+  if (!rolo.hasPointerCapture(e.pointerId)) return;
+  mov = Math.max(mov, Math.abs(e.clientX - px0));
+  rolo.scrollLeft = sx0 - (e.clientX - px0);
+  hist.push([performance.now(), e.clientX]); if (hist.length > 6) hist.shift();
+});
+const soltaMouse = e => {
+  if (!rolo.hasPointerCapture(e.pointerId)) { if (e.pointerType != 'mouse') terminaUsuario(); return; }
+  rolo.releasePointerCapture(e.pointerId);
+  if (mov < 6) { rolo.classList.remove('arrasta'); terminaUsuario(); return; }   // só arrastar navega
+  const [t0, x0] = hist[0], [t1, x1] = hist.at(-1); vel = t1 > t0 ? Math.max(-40, Math.min(40, -(x1 - x0) / (t1 - t0) * 16.7)) : 0;   // px por quadro (com limite)
+  const passo = () => {         // embalo: desacelera como a rolagem do celular
+    vel *= .94; rolo.scrollLeft += vel;
+    if (Math.abs(vel) > .4) { embalo = requestAnimationFrame(passo); comecaUsuario(); terminaUsuario(); } else terminaUsuario();
+  };
+  embalo = requestAnimationFrame(passo);
+};
+rolo.addEventListener('pointerup', soltaMouse); rolo.addEventListener('pointercancel', soltaMouse);
+rolo.addEventListener('touchend', terminaUsuario, {passive: true});
+// ir até um momento deslizando a fileira (sem pulo)
+function irSuave(T, tocar = tocandoG) {
+  if (tocandoG) pausar();
+  const x0 = rolo.scrollLeft, x1 = xDeT(T), t0 = performance.now(), D = 600;
+  arrastando = true; usuario = true;
+  const f = () => {
+    const u = Math.min(1, (performance.now() - t0) / D), e = 1 - Math.pow(1 - u, 3);
+    progX = rolo.scrollLeft = x0 + (x1 - x0) * e; posT = tDeX(progX);
+    if (u < 1) requestAnimationFrame(f); else { posT = T; arrastando = false; usuario = false; if (tocar) tocaDe(T); }
+  };
+  requestAnimationFrame(f);
+}
+addEventListener('keydown', e => {
+  if (e.code == 'Space') { e.preventDefault(); $('#play').click(); }
+  if (e.code == 'ArrowRight' || e.code == 'ArrowLeft') { e.preventDefault(); const T = agoraT() + (e.code == 'ArrowRight' ? 15 : -15); if (tocandoG) tocaDe(T); else posT = Math.max(0, Math.min(TOTAL, T)); }
+});
+
 const tam = () => { R.setSize(innerWidth, innerHeight, false); comp.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1.3 ? 72 : 58; cam.updateProjectionMatrix(); };
 addEventListener('resize', tam); tam();
 
@@ -320,7 +482,7 @@ function sincVideo(k, alvo, tocando) {      // o vídeo segue o relógio da mús
   const x = vid[k]; if (!x) return;
   if (x.v.playbackRate != alvo.r) x.v.playbackRate = alvo.r;
   const d = x.v.duration || 1, dif = Math.abs(x.v.currentTime - alvo.t);
-  if (Math.min(dif, d - dif) > (tocando ? .2 : .04)) x.v.currentTime = alvo.t;
+  if (Math.min(dif, d - dif) > (tocando ? .2 : .03) && !x.v.seeking) x.v.currentTime = alvo.t;   // arrastando: mostra o quadro exato (vídeos com quadro-chave a cada 12)
   if (tocando && x.v.paused) x.v.play().catch(() => {});
   if (!tocando && !x.v.paused) x.v.pause();
 }
@@ -396,7 +558,7 @@ function desenhaSom(t) {
     ultTexto = agora;
     const r0 = rasto[0] || [CEN.x, CEN.y], anda = Math.hypot(CEN.x - r0[0], CEN.y - r0[1]);
     let txt;
-    if (!el || el.paused && t < .5) txt = 'Cada quadrado é uma caixa de som. A luz mostra de onde vem a música.';
+    if (!tocandoG && posT < .5) txt = 'Cada quadrado é uma caixa de som. A luz mostra de onde vem a música.';
     else if (vol < .08) txt = 'Silêncio na sala.';
     else if (anda > .9) txt = `O som atravessa a sala: da ${lugar(r0[0], r0[1])} para a ${lugar(CEN.x, CEN.y)}.`;
     else if (abre < 4.5) txt = 'A música envolve a sala inteira, igual em todas as caixas.';
@@ -407,13 +569,25 @@ function desenhaSom(t) {
 $('#fechaSom').onclick = () => { $('#som').classList.add('fora'); $('#verSom').style.display = 'block'; pontos.forEach(x => x.ondas.forEach(o => o.visible = false)); centro.visible = false; };
 $('#verSom').onclick = () => { $('#som').classList.remove('fora'); $('#verSom').style.display = 'none'; pontos.forEach(x => x.ondas.forEach(o => o.visible = true)); };
 
+let cartAt = null, atoAt = null, navDom = null, navP = -1, navT0 = 0, Tant = 0;
 function anima() {
   requestAnimationFrame(anima);
-  const t = el ? el.currentTime : 0, tocando = el && !el.paused;
-  const q = quadroEm(t);
+  const T = agoraT(), tocando = tocandoG, agoraMs = performance.now();
+  const t = tDe(T);
+  let q = quadroEm(t);
+  // navegação (arrastar, atos, próxima): sem fusão e sem corte seco. A cena que está à frente varre a sala
+  // no sentido do arraste; se o dedo segue andando, a varredura termina na cena mais nova.
+  // arrastando devagar: cada segundo aparece como toca de verdade (vídeo, fusões e quadros do meio);
+  // só um salto grande num quadro (embalo forte) usa a varredura, para não piscar cenas
+  const dom = q.m < .5 ? q.a : q.c;
+  if (arrastando && Math.abs(T - Tant) > 12 && navDom && dom !== navDom && navP < 0 && texDe(navDom)) { U.nv.value = texDe(navDom); navT0 = agoraMs; navP = 0; U.nd.value = T >= Tant ? 1 : -1; }
+  navDom = dom;
+  if (navP >= 0) { navP = Math.min(1, (agoraMs - navT0) / 650); if (navP >= 1) navP = -1; }
+  U.np.value = navP < 0 ? -1 : 1 - Math.pow(1 - navP, 2.2); Tant = T;
   for (const k in vid) if (q.vt[k]) sincVideo(k, q.vt[k], tocando); else if (!vid[k].v.paused) vid[k].v.pause();
-  if (tex[q.a]) U.a.value = tex[q.a];
-  if (tex[q.c]) U.b.value = tex[q.c];
+  const ta = texDe(q.a), tc = texDe(q.c);
+  if (ta) U.a.value = ta;
+  if (tc) U.b.value = tc;
   U.m.value = q.m; U.luz.value = q.l; U.branco.value = q.w;
   U.tempo.value = performance.now() / 1000;
   const fase = (t / (60 / 64)) % 1; U.pulso.value = tocando ? Math.exp(-fase * 5) : 0;      // respira a cada tempo (64 BPM)
@@ -426,16 +600,20 @@ function anima() {
     ultBloco = q.b;
     const ato = P.atos.find(a => a.id == q.b.ato);
     $('#ato').textContent = ato.nome;
-    $('#trans').textContent = q.b.tipo == 'trans' ? 'Transição' : '';
-    $('#cena').textContent = (q.b.titulo || '').replace(/\s*\(.*\)/, '').replace(/^(Ação|Loop|Final)\s*[—-]\s*/i, '');
-    P.atos.forEach(a => a.bt.classList.toggle('on', a === ato));
+    const tp = $('#tipo'); tp.textContent = q.b.tipo == 'trans' ? 'Transição' : 'Loop'; tp.className = q.b.tipo == 'trans' ? '' : 'loop'; tp.style.setProperty('--c', ato.cor);
   }
-  P.atos.forEach(a => a.bt.firstChild.style.width = (Math.max(0, Math.min(1, (t - a.t0) / a.dur)) * 100) + '%');
+  if (!usuario) { const x = xDeT(T); if (Math.abs(rolo.scrollLeft - x) > .5) { progX = x; rolo.scrollLeft = x; progX = rolo.scrollLeft; } }
+  const cc = CARTS.find(c => T < c.t1) || CARTS.at(-1);
+  if (cc !== cartAt) { cartAt?.el.classList.remove('agora'); cc.el.classList.add('agora'); cartAt = cc; }
+  atoAt = cc.ato;
+  const tx = mmss(T);
+  if ($('#tempo').dataset.t != tx) { $('#tempo').dataset.t = tx; $('#tempo').innerHTML = tx + ' <small>/ ' + mmss(TOTAL) + '</small>'; }
   ctl.update(); comp.render();
 }
 anima();
 window.quadroEm = quadroEm; window.VID = vid;   // para conferir sem tocar
-window.irPara = async s => { await somPronto; el.currentTime = s; };   // para conferir as imagens sem tocar o som
+window.irPara = T => { posT = T; };   // para conferir as imagens sem tocar o som (tempo da linha de 60 min)
+window.TL = TL; window.SOM = {abre, tocaDe, pausar, agoraT, mudo: () => { abre(); mestre.gain.value = 0; }, sessao: () => sessao, TOTAL};   // para conferir (sem som)
 </script>
 </body>
 </html>

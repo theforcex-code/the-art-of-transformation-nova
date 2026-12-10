@@ -5938,33 +5938,33 @@
    "id": "51-trans-explosoes-para-rede",
    "eventos": [
     {
-     "t": 0.0,
+     "t": 5.0,
      "tipo": "impacto_final",
      "sup": "all",
      "x": 0.5,
      "y": 0.5,
      "forca": 1.0,
-     "tg": 610.0
+     "tg": 615.0
     },
     {
-     "t": 0.0,
+     "t": 5.0,
      "tipo": "branco",
      "sup": "all",
      "x": 0.5,
      "y": 0.5,
      "forca": 1.0,
      "dur": 2.5,
-     "tg": 610.0
+     "tg": 615.0
     },
     {
-     "t": 2.5,
+     "t": 7.5,
      "tipo": "branco_baixa",
      "sup": "all",
      "x": 0.5,
      "y": 0.5,
      "forca": 1.0,
-     "dur": 7.5,
-     "tg": 612.5
+     "dur": 2.5,
+     "tg": 617.5
     }
    ],
    "troca": 5.0,
