@@ -48,6 +48,19 @@ canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 #marca { position: fixed; top: 26px; left: 50%; transform: translateX(-50%); z-index: 3; text-align: center; pointer-events: none;
   font: 500 15px/1 "Cormorant Garamond", Georgia, serif; letter-spacing: .32em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
 #inicio h1 { font: 500 46px/1.1 "Cormorant Garamond", Georgia, serif; letter-spacing: .01em; }
+#som { position: fixed; top: 22px; right: 22px; z-index: 3; width: 400px; padding: 16px 18px 14px; border-radius: 24px;
+  background: rgba(18, 16, 14, .42); backdrop-filter: blur(30px) saturate(160%); -webkit-backdrop-filter: blur(30px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, .13); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .14);
+  transition: opacity .4s, transform .4s; transform-origin: top right; }
+#som.fora { opacity: 0; transform: scale(.96); pointer-events: none; }
+#som h2 { margin: 0 0 10px; font: 500 22px/1.1 "Cormorant Garamond", Georgia, serif; letter-spacing: .01em; }
+#som canvas { position: static; width: 100%; height: auto; display: block; }
+#onde { margin-top: 10px; font-size: 17px; line-height: 1.35; color: rgba(255, 255, 255, .85); min-height: 46px; }
+#verSom { position: fixed; top: 22px; right: 22px; z-index: 4; height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid rgba(255, 255, 255, .16);
+  background: rgba(18, 16, 14, .5); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); color: #fff; font: 500 15px system-ui, sans-serif; cursor: pointer; display: none; }
+#verSom:active, #fechaSom:active { transform: scale(.96); }
+#fechaSom { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .1); color: #fff; font-size: 18px; cursor: pointer; }
+@media (max-width: 900px) { #som { width: 250px; top: 12px; right: 12px; padding: 12px; } #som h2 { font-size: 18px; } #onde { font-size: 14px; min-height: 38px; } }
 @media (max-width: 700px) { #atos button { font-size: 13px; padding: 0 8px; } #ato { font-size: 30px; } }
 </style>
 </head>
@@ -63,6 +76,13 @@ canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 </div>
 
 <div id="marca">The Art of Transformation</div>
+<div id="som">
+  <button id="fechaSom" aria-label="Fechar">×</button>
+  <h2>O som na sala</h2>
+  <canvas id="mapa" width="760" height="380"></canvas>
+  <div id="onde"></div>
+</div>
+<button id="verSom">Ver o som na sala</button>
 <div id="baixo">
   <div id="linha">
     <button id="play" aria-label="Tocar ou pausar"><svg viewBox="0 0 24 24"><path id="ic" d="M6 3.5v17l15-8.5z" fill="currentColor"/></svg></button>
@@ -145,15 +165,35 @@ try {
   }
 } catch (e) { console.error(e); }
 
-// caixas: só um ponto de luz que pulsa com o som
+// caixas: a caixa de verdade (preta), a frente acende com o volume dela e solta ondas para dentro da sala
+const SALA = {x: 7.94, y: 3.2};
+const corOuro = new THREE.Color(0xffd79a);
 const pontos = CX.map(c => {
   const g = new THREE.Group(); g.position.copy(p(c.x, c.y, c.z));
-  g.add(new THREE.Mesh(new THREE.BoxGeometry(.18, .28, .18), new THREE.MeshStandardMaterial({color: 0x111111, roughness: .5})));
-  const brilho = new THREE.Mesh(new THREE.SphereGeometry(.03, 16, 12), new THREE.MeshBasicMaterial({color: 0xffe2a8, transparent: true, opacity: .1}));
-  const aura = new THREE.Mesh(new THREE.SphereGeometry(.03, 16, 12), new THREE.MeshBasicMaterial({color: 0xffd38a, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending}));
-  g.add(brilho, aura); S.add(g);
-  return {brilho, aura};
+  g.lookAt(p(SALA.x / 2, SALA.y / 2, 1.2));            // virada para o meio da sala
+  g.add(new THREE.Mesh(new THREE.BoxGeometry(.2, .32, .16), new THREE.MeshStandardMaterial({color: 0x0c0c0c, roughness: .45})));
+  const frente = new THREE.Mesh(new THREE.CircleGeometry(.065, 32), new THREE.MeshBasicMaterial({color: corOuro, transparent: true, opacity: .15}));
+  frente.position.z = .082; g.add(frente);
+  const ondas = [0, 1, 2].map(() => {
+    const o = new THREE.Mesh(new THREE.RingGeometry(.94, 1, 64),      // anel fino, de frente para a sala
+      new THREE.MeshBasicMaterial({color: corOuro, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending}));
+    o.position.z = .09; g.add(o); return o;
+  });
+  S.add(g);
+  return {frente, ondas};
 });
+// o centro do som: uma luz que anda pela sala para onde o som está mais forte
+const centro = new THREE.Mesh(new THREE.SphereGeometry(.045, 24, 16), new THREE.MeshBasicMaterial({color: 0xfff1d6, transparent: true, opacity: .9}));
+const halo = new THREE.Mesh(new THREE.SphereGeometry(.12, 24, 16), new THREE.MeshBasicMaterial({color: 0xffcf80, transparent: true, opacity: .22, depthWrite: false, blending: THREE.AdditiveBlending}));
+centro.add(halo); S.add(centro);
+
+// nível de cada caixa medido na mixagem final, 20 vezes por segundo (trilha_niveis.py): 0 = -60 dB, 255 = -6 dB
+const NIV = new Uint8Array(await fetch('niveis.bin', {cache: 'no-store'}).then(r => r.arrayBuffer()));
+const NQ = NIV.length / CX.length;
+function niveisEm(t) {
+  const f = Math.max(0, Math.min(NQ - 1.001, t * 20)), i = Math.floor(f), u = f - i;
+  return CX.map((_, c) => (NIV[i * CX.length + c] * (1 - u) + NIV[(i + 1) * CX.length + c] * u) / 255 * 54 - 60);   // dB
+}
 
 // ---------- o que as telas mostram em cada momento ----------
 const ini = k => VIDEOS[k] ? 'video:' + k : IM[k]?.ini;
@@ -253,6 +293,89 @@ function sincVideo(k, t, tocando) {
   if (tocando && x.v.paused) x.v.play().catch(() => {});
   if (!tocando && !x.v.paused) x.v.pause();
 }
+// ---------- o som na sala: caixas, centro e planta ----------
+let NV = [], CEN = {x: 4, y: 1.6}, rasto = [], ultTexto = 0, ultT = 0;
+const mapa = $('#mapa'), mx = mapa.getContext('2d');
+const MW = mapa.width, MH = mapa.height, PAD = 44, ESC = Math.min((MW - 2 * PAD) / SALA.x, (MH - 2 * PAD) / SALA.y);
+const OX = (MW - SALA.x * ESC) / 2, OY = (MH - SALA.y * ESC) / 2;
+const mp = (x, y) => [OX + x * ESC, OY + y * ESC];       // planta vista de cima: Parede B à esquerda, Parede A em cima
+const PAREDE = [['Parede B', 0], ['Parede A', 1], ['Cozinha', 2], ['Fundo', 3]];
+function lugar(x, y) {
+  const d = [x, y, SALA.y - y, SALA.x - x];     // distância a B, A, cozinha, fundo
+  let k = 0; for (let i = 1; i < 4; i++) if (d[i] < d[k]) k = i;
+  return [0, 1, 2, 3].map(i => PAREDE[i][0])[k];
+}
+function desenhaSom(t) {
+  NV = niveisEm(t);
+  const pw = NV.map(d => Math.pow(10, d / 10)), tot = pw.reduce((a, b) => a + b, 0) + 1e-12;
+  // peso ao quadrado: o centro vai de verdade para a caixa mais forte
+  const w = pw.map(v => v * v), tw = w.reduce((a, b) => a + b, 0) + 1e-24;
+  const alvo = {x: CX.reduce((a, c, i) => a + c.x * w[i], 0) / tw, y: CX.reduce((a, c, i) => a + c.y * w[i], 0) / tw};
+  if (Math.abs(t - ultT) > .6) { CEN = {...alvo}; rasto = []; ultTexto = 0; }   // pulou no tempo: sem rasto falso
+  ultT = t;
+  CEN.x += (alvo.x - CEN.x) * .12; CEN.y += (alvo.y - CEN.y) * .12;
+  const vol = Math.max(0, Math.min(1, (10 * Math.log10(tot / CX.length) + 50) / 38));
+  const abre = Math.max(...NV) - Math.min(...NV);          // dB entre a caixa mais forte e a mais fraca
+  centro.position.copy(p(CX.length ? CEN.x : 4, CEN.y, 1.25));
+  centro.material.opacity = .25 + .7 * vol; halo.scale.setScalar(.7 + .8 * vol); halo.material.opacity = .06 + .14 * vol;
+  const agora = performance.now() / 1000;
+  pontos.forEach((pt, i) => {
+    const u = Math.max(0, Math.min(1, (NV[i] + 48) / 40));
+    pt.frente.material.opacity = .12 + .88 * u;
+    pt.ondas.forEach((o, j) => {             // três ondas que saem da caixa, maiores e mais fortes quanto mais alto
+      const f = ((agora * .7 + j / 3) % 1);
+      o.scale.setScalar(.1 + f * (.25 + .75 * u)); o.material.opacity = (1 - f) * (1 - f) * .45 * u * u;
+    });
+  });
+  // planta
+  mx.clearRect(0, 0, MW, MH);
+  const [x0, y0] = mp(0, 0), [x1, y1] = mp(SALA.x, SALA.y);
+  mx.fillStyle = 'rgba(255,255,255,.04)'; mx.strokeStyle = 'rgba(255,255,255,.35)'; mx.lineWidth = 2;
+  mx.beginPath(); mx.roundRect(x0, y0, x1 - x0, y1 - y0, 6); mx.fill(); mx.stroke();
+  mx.strokeStyle = 'rgba(255,215,154,.9)'; mx.lineWidth = 5;      // as duas paredes com imagem
+  mx.beginPath(); mx.moveTo(x0, y0); mx.lineTo(x0, y1); mx.moveTo(x0, y0); mx.lineTo(x1 - 3 * ESC * .1, y0); mx.stroke();
+  const [mx0, my0] = mp(1.395, SALA.y / 2 - .55), [mx1, my1] = mp(1.395 + 4.6, SALA.y / 2 + .55);
+  mx.fillStyle = 'rgba(255,255,255,.12)'; mx.beginPath(); mx.roundRect(mx0, my0, mx1 - mx0, my1 - my0, 8); mx.fill();
+  mx.font = '600 24px system-ui, sans-serif'; mx.fillStyle = 'rgba(255,255,255,.55)'; mx.textAlign = 'center'; mx.textBaseline = 'middle';
+  mx.fillText('mesa', (mx0 + mx1) / 2, (my0 + my1) / 2);
+  mx.fillStyle = 'rgba(255,225,170,.95)'; mx.fillText('Parede A', (x0 + x1) / 2, y0 - 19);
+  mx.save(); mx.translate(x0 - 19, (y0 + y1) / 2); mx.rotate(-Math.PI / 2); mx.fillText('Parede B', 0, 0); mx.restore();
+  mx.fillStyle = 'rgba(255,255,255,.45)'; mx.fillText('cozinha', (x0 + x1) / 2, y1 + 19);
+  // rasto do centro (3 s)
+  rasto.push([CEN.x, CEN.y, agora]); rasto = rasto.filter(r => agora - r[2] < 3);
+  for (let i = 1; i < rasto.length; i++) {
+    const [ax, ay] = mp(rasto[i - 1][0], rasto[i - 1][1]), [bx, by] = mp(rasto[i][0], rasto[i][1]);
+    mx.strokeStyle = `rgba(255,214,150,${.5 * (1 - (agora - rasto[i][2]) / 3)})`; mx.lineWidth = 6; mx.lineCap = 'round';
+    mx.beginPath(); mx.moveTo(ax, ay); mx.lineTo(bx, by); mx.stroke();
+  }
+  // caixas: círculo que cresce com o volume
+  CX.forEach((c, i) => {
+    const [cx, cy] = mp(c.x, c.y), u = Math.max(0, Math.min(1, (NV[i] + 48) / 40));
+    const gr = mx.createRadialGradient(cx, cy, 0, cx, cy, 14 + 46 * u);
+    gr.addColorStop(0, `rgba(255,214,150,${.25 + .6 * u})`); gr.addColorStop(1, 'rgba(255,214,150,0)');
+    mx.fillStyle = gr; mx.beginPath(); mx.arc(cx, cy, 14 + 46 * u, 0, 7); mx.fill();
+    mx.fillStyle = '#111'; mx.strokeStyle = 'rgba(255,255,255,.8)'; mx.lineWidth = 2;
+    mx.beginPath(); mx.roundRect(cx - 16, cy - 16, 32, 32, 7); mx.fill(); mx.stroke();
+    mx.fillStyle = '#fff'; mx.font = '700 20px system-ui, sans-serif'; mx.fillText(c.n, cx, cy + 1);
+  });
+  const [ccx, ccy] = mp(CEN.x, CEN.y);
+  mx.fillStyle = '#fff8ea'; mx.shadowColor = '#ffd79a'; mx.shadowBlur = 24; mx.beginPath(); mx.arc(ccx, ccy, 9 + 6 * vol, 0, 7); mx.fill(); mx.shadowBlur = 0;
+  // frase simples, trocada no máximo a cada 1,5 s
+  if (agora - ultTexto > 1.5) {
+    ultTexto = agora;
+    const r0 = rasto[0] || [CEN.x, CEN.y], anda = Math.hypot(CEN.x - r0[0], CEN.y - r0[1]);
+    let txt;
+    if (!el || el.paused && t < .5) txt = 'Cada quadrado é uma caixa de som. A luz mostra de onde vem a música.';
+    else if (vol < .08) txt = 'Silêncio na sala.';
+    else if (anda > .9) txt = `O som atravessa a sala: da ${lugar(r0[0], r0[1])} para a ${lugar(CEN.x, CEN.y)}.`;
+    else if (abre < 4.5) txt = 'A música envolve a sala inteira, igual em todas as caixas.';
+    else txt = `O som vem mais da ${lugar(CEN.x, CEN.y)}.`;
+    $('#onde').textContent = txt.replace('da Fundo', 'do fundo').replace('para a Fundo', 'para o fundo').replace('da Cozinha', 'da cozinha').replace('para a Cozinha', 'para a cozinha');
+  }
+}
+$('#fechaSom').onclick = () => { $('#som').classList.add('fora'); $('#verSom').style.display = 'block'; pontos.forEach(x => x.ondas.forEach(o => o.visible = false)); centro.visible = false; };
+$('#verSom').onclick = () => { $('#som').classList.remove('fora'); $('#verSom').style.display = 'none'; pontos.forEach(x => x.ondas.forEach(o => o.visible = true)); centro.visible = true; };
+
 function anima() {
   requestAnimationFrame(anima);
   const t = el ? el.currentTime : 0, tocando = el && !el.paused;
@@ -264,18 +387,11 @@ function anima() {
   U.m.value = q.m; U.luz.value = q.l; U.branco.value = q.w;
   U.tempo.value = performance.now() / 1000;
   const fase = (t / (60 / 64)) % 1; U.pulso.value = tocando ? Math.exp(-fase * 5) : 0;      // respira a cada tempo (64 BPM)
-  let soma = 0; for (let i = 0; i < CX.length; i++) soma += nivel[i]; U.nivel.value += (Math.min(1, soma * 2.2) - U.nivel.value) * .15;
+  let soma = 0; for (let i = 0; i < CX.length; i++) soma += Math.pow(10, (NV[i] ?? -60) / 20); soma /= 4; U.nivel.value += (Math.min(1, soma * 2.2) - U.nivel.value) * .15;
   U.vivo.value = String(q.a).startsWith('video:') && String(q.c).startsWith('video:') ? .35 : 1;   // vídeo já tem movimento
   bloom.strength = .2 + .15 * U.nivel.value + .6 * q.w;
   luz.intensity = 1.2 * q.l + 3 * q.w;
-  CX.forEach((c, i) => {
-    let r = 0;
-    if (an[i] && tocando) { an[i].getFloatTimeDomainData(buf); for (const v of buf) r += v * v; r = Math.sqrt(r / buf.length); }
-    nivel[i] = Math.max(r, nivel[i] * .92);
-    const u = Math.max(0, Math.min(1, (20 * Math.log10(nivel[i] + 1e-6) + 46) / 40));
-    pontos[i].brilho.material.opacity = .1 + .6 * u;
-    pontos[i].aura.material.opacity = .18 * u; pontos[i].aura.scale.setScalar(1 + 3 * u);
-  });
+  desenhaSom(t);
   if (q.b !== ultBloco) {
     ultBloco = q.b;
     const ato = P.atos.find(a => a.id == q.b.ato);
