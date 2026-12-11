@@ -115,8 +115,7 @@ const CX = (await fetch('caixas.json').then(r => r.json())).caixas;
 const p = (x, y, z) => new THREE.Vector3(x, z, -y);   // sala (x, y, z) -> three
 // cenas que já têm vídeo em loop (kling/videos/ato2, prévias 1080)
 // 10/12: loops fechados do Kling (A -> A' -> A, primeiro quadro = último). Tocam no bloco de loop, presos ao tempo da música.
-const VIDEOS = {gota: 'gota.mp4', paris_pontos: 'paris_pontos.mp4', galeria: 'galeria.mp4', galhos: 'galhos.mp4', flores: 'flores.mp4',
-  lago_vazio: 'lago_vazio.mp4', lago: 'lago.mp4', fissura: 'fissura.mp4', explosoes: 'explosoes.mp4'};   // L09 cortina de joias: refazendo (gotas caindo)
+const VIDEOS = {paris_pontos: 'paris_pontos.mp4', galeria: 'galeria.mp4', galhos: 'galhos.mp4', flores: 'flores.mp4', jardim: 'jardim.mp4', lago_vazio: 'lago_vazio.mp4', lago: 'lago.mp4', diamantes: 'diamantes.mp4', cristais: 'cristais.mp4', rocha: 'rocha.mp4', fissura: 'fissura.mp4', explosoes: 'explosoes.mp4'};   // gerado por trilha_loops_finais.py (cenas com logo sem vídeo por enquanto)
 // vídeos de transição: [bloco, de (s), até (s), arquivo] — cobrem um trecho entre dois quadros do meio
 const VTRANS = [['40-trans-diamantes-para-cristais', 0, 10.0, 'T3a.mp4']];
 // cenas sem vídeo ainda: a imagem respira A -> A' -> A (A' = a variação do loop)
@@ -124,6 +123,7 @@ const LOOP_A2 = {gota: 'meio64', paris_pontos: 'meio65', galeria: 'meio66', galh
   lago_vazio: 'meio60', lago: 'meio61', diamantes: 'meio62', cristais: 'meio63', rocha: 'meio70', fissura: 'meio71', explosoes: 'meio72'};
 // cenas cujo loop fica no primeiro quadro: a mudança (gota cai, Galeria apaga, gel some, cristais apagam, explosão vira branco) abre a transição
 const LOOP_INI = new Set(['gota', 'galeria', 'jardim', 'cristais', 'explosoes']);
+const fotoDe = k => (LOOP_INI.has(k) || k == 'lago_vazio') ? IM[k]?.ini : (IM[k]?.fim || IM[k]?.ini);   // a imagem aprovada da cena (quadro 0 do loop)
 // ato 2: quadros do meio das transições (o M cai no ponto alto da música; BEAT = 0,9375 s)
 const MEIOS = {gotas: [['T', 'k10ondas']], gota_joia: [['T', 'meio24']], cristaliza: [[10.0, 'meio26'], ['T', 'meio27']], ultima_luz: [['T', 'meio28b']],
   '12-trans-paris-foto-para-opera': [['T', 'meio40']], '15-trans-opera-para-ponte': [['T', 'meio41']], '18-trans-ponte-para-vendome': [['T', 'meio42']], '21-trans-vendome-para-galeria': [['T', 'meio43']], '06-trans-gota-para-paris-pontos': [['T', 'meio44']], '09-trans-paris-pontos-para-paris-foto': [['T', 'meio45']], '24-trans-galeria-para-galhos': [['T', 'meio46']], '27-trans-galhos-para-flores': [['T', 'meio47']], '33-trans-jardim-para-lago-vazio': [['T', 'meio48']],
@@ -158,29 +158,46 @@ const matTela = new THREE.ShaderMaterial({
       if (np >= 0.0) {       // navegação: a cena nova nasce na parede menor (B) e na cabeceira da mesa junto dela e avança pela sala
         float x = 1.0 - vUv.x;      // no combinado, a Parede B e a ponta da mesa junto dela ficam à direita (x = 1)
         float frente = np * 1.16 - 0.08 + 0.02 * sin(vUv.y * 9.0 + np * 5.0);
-        c = mix(texture2D(nv, vUv), c, smoothstep(frente + 0.04, frente - 0.04, x));
+        c = mix(texture2D(nv, vUv), c, 1.0 - smoothstep(frente - 0.04, frente + 0.04, x));   // bordas em ordem (invertidas o GLSL não define)
       }
       gl_FragColor = c;
       #include <colorspace_fragment>
     }`,
 });
-// imagens: a versão leve (1024 px) de todas fica pronta na placa de vídeo desde o começo (arrastar não trava);
-// a versão nítida (2560 px) só das imagens em uso, carregada quando a fita para (guarda as 10 últimas)
-const tex = {}, nitida = {}, ordemN = [];
+// imagens: a versão leve (1024 px) das imagens que as telas mostram fica pronta na placa de vídeo desde o começo (arrastar não trava);
+// a versão nítida (2560 px) só das imagens em uso e da próxima cena, carregada quando a fita para (guarda as 10 usadas por último)
+const tex = {}, nitida = {}, ordemN = [], falhouN = new Set();
 const prepTex = t => { t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 4; return t; };
-const fila = [];
-Object.values(IM).forEach(v => Object.values(v).forEach(f => fila.push(f)));
-(async () => { for (const f of fila) { const t = prepTex(await new THREE.TextureLoader().loadAsync('imagens-cenas/media/' + f)); R.initTexture(t); tex[f] = t; await new Promise(r => setTimeout(r, 16)); } })();
+// só as imagens que aparecem (a imagem aprovada de cada cena, de quem sai e de quem entra), na ordem do jantar; uma que falhe não para as outras
+const fila = [...new Set(P.blocos.flatMap(b => [b.cena, b.de, b.para]).filter(Boolean).map(fotoDe).filter(Boolean))];
+(async () => {
+  for (const f of fila) {
+    try { const t = prepTex(await new THREE.TextureLoader().loadAsync('imagens-cenas/media/' + f)); R.initTexture(t); tex[f] = t; }
+    catch (e) { console.warn('imagem leve não carregou:', f, e); }
+    await new Promise(r => setTimeout(r, 16));
+  }
+})();
+function usaN(f) { const i = ordemN.indexOf(f); if (i >= 0) ordemN.splice(i, 1); ordemN.push(f); }   // a usada agora vai para o fim da fila
+function podaN() {        // tira as menos usadas, nunca uma que está numa tela (U.a, U.b) ou na varredura (U.nv)
+  const presas = new Set([U.a.value, U.b.value, U.nv.value]);
+  for (let i = 0; ordemN.length > 10 && i < ordemN.length;) {
+    const f = ordemN[i], t = nitida[f];
+    if (presas.has(t)) { i++; continue; }
+    ordemN.splice(i, 1); if (t && t !== 1) t.dispose(); delete nitida[f];
+  }
+}
+function pedeN(f) {       // carrega a versão nítida e já sobe para a placa de vídeo (o primeiro quadro com ela não trava)
+  if (!f || f.startsWith('video:') || nitida[f] || falhouN.has(f)) return;
+  nitida[f] = 1;
+  new THREE.TextureLoader().loadAsync('imagens-cenas/' + f).then(t => {
+    nitida[f] = prepTex(t); R.initTexture(t); usaN(f); podaN();
+  }, e => { delete nitida[f]; falhouN.add(f); console.warn('imagem nítida não carregou:', f, e); });
+}
 function texDe(f) {
   if (!f || f.startsWith('video:')) return tex[f];
-  if (nitida[f] && nitida[f] !== 1) return nitida[f];
-  if (!arrastando && !nitida[f]) {
-    nitida[f] = 1;
-    new THREE.TextureLoader().loadAsync('imagens-cenas/' + f).then(t => {
-      nitida[f] = prepTex(t); ordemN.push(f);
-      while (ordemN.length > 10) { const v = ordemN.shift(); if (nitida[v] && nitida[v] !== 1) nitida[v].dispose(); delete nitida[v]; }
-    });
-  }
+  const n = nitida[f];
+  if (n && n !== 1) { usaN(f); return n; }
+  if (!arrastando) pedeN(f);
   return tex[f];
 }
 const vid = {};
@@ -233,11 +250,11 @@ function niveisEm(t) {
 const ini = k => IM[k]?.ini;
 const fim = k => IM[k]?.fim || IM[k]?.ini;
 const suave = u => u * u * (3 - 2 * u);
-const fotoDe = k => (LOOP_INI.has(k) || k == 'lago_vazio') ? IM[k]?.ini : (IM[k]?.fim || IM[k]?.ini);   // a imagem aprovada da cena (quadro 0 do loop)
-// 10/12 (roteiro5/FLUXO-VIDEOS.md): nenhuma fusão entre cenas. Os vídeos tocam a 1×, começam no início da ação
-// e repetem ciclos inteiros até o fim do loop (o quadro 0 é a imagem aprovada, a mesma em que a transição começa).
-// Sem vídeo: a imagem aprovada fica parada e troca em corte seco no tempo forte da transição (b.troca).
-function videoEm(k, vt) {           // vídeo do loop da cena k, se já carregou: t = segundos desde o início da cena
+// 10/12 (roteiro5/FLUXO-VIDEOS.md): nenhuma fusão entre cenas. Os vídeos tocam a 1×, começam no início do bloco de loop
+// e repetem ciclos inteiros até o fim dele (o quadro 0 é a imagem aprovada, a mesma em que a transição começa).
+// Na ação a imagem aprovada fica parada (o vídeo espera nela). Sem vídeo: a imagem aprovada fica parada e troca em corte seco
+// no tempo forte da transição (b.troca).
+function videoEm(k, vt) {           // vídeo do loop da cena k, se já carregou: t = segundos desde o início do loop, na volta do vídeo
   const x = vid[k], d = x?.v.duration;
   if (!x || !d || x.v.readyState < 2 || !VCTX || VCTX.cena != k) return null;
   vt[k] = {t: VCTX.s % d, r: 1};
@@ -274,25 +291,23 @@ const TL = []; let TOTAL = 0;
 for (const a of P.atos) {
   const bs = P.blocos.filter(b => b.ato == a.id), lp = bs.filter(b => b.tipo == 'loop');
   let extra = ALVO_ATO[a.id] * 60 - bs.reduce((s, b) => s + b.dur, 0);
-  // a cena cresce em ciclos inteiros do tamanho ação + loop (= voltas inteiras do vídeo), dividido igual entre os loops do ato
-  const unid = new Map(lp.map(b => { const ac = bs.find(x => x.tipo == 'acao' && x.cena == b.cena); return [b, b.dur + (ac ? ac.dur : 0)]; }));
+  // a cena cresce em voltas inteiras do bloco de loop (b.dur = o período do vídeo: 25, 20 ou 10 s), dividido igual entre os loops do ato;
+  // o segmento de loop dura b.dur × (1 + N): a primeira passada e N repetições, e o vídeo termina no quadro A
   const reps = new Map(lp.map(b => [b, 0]));
   for (let mudou = true; mudou;) {
     mudou = false;
-    for (const b of lp) if (extra >= unid.get(b) / 2) { reps.set(b, reps.get(b) + 1); extra -= unid.get(b); mudou = true; }
+    for (const b of lp) if (extra >= b.dur / 2) { reps.set(b, reps.get(b) + 1); extra -= b.dur; mudou = true; }
   }
   a.tl0 = TOTAL;
-  for (const b of bs) { const n = reps.get(b) || 0, d = b.dur + n * (unid.get(b) || 0); TL.push({b, i: TL.length, tl0: TOTAL, dur: d, k: n}); TOTAL += d; }
+  for (const b of bs) { const n = reps.get(b) || 0, d = b.dur * (1 + n); TL.push({b, i: TL.length, tl0: TOTAL, dur: d, k: n}); TOTAL += d; }
   a.tl1 = TOTAL;
 }
 const segEm = T => TL.find(x => T < x.tl0 + x.dur) || TL.at(-1);
 // tempo da linha de 60 min -> tempo da trilha original (onde as imagens e os níveis estão)
-let VCTX = null;                   // a cena em vídeo agora e há quantos segundos ela começou (início da ação)
+let VCTX = null;                   // a cena em vídeo agora e há quantos segundos o loop dela começou (quadro 0 = imagem aprovada)
 function tDe(T) {
   const s = segEm(T), b = s.b, o = Math.max(0, T - s.tl0);
-  if (b.tipo == 'acao') VCTX = {cena: b.cena, s: o};
-  else if (b.tipo == 'loop') { const p = TL[s.i - 1]; VCTX = {cena: b.cena, s: T - (p && p.b.tipo == 'acao' && p.b.cena == b.cena ? p.tl0 : s.tl0)}; }
-  else VCTX = null;
+  VCTX = b.tipo == 'loop' ? {cena: b.cena, s: o} : null;      // na ação a imagem aprovada fica parada; o vídeo começa com o loop
   if (b.tipo != 'loop') return b.t0 + Math.min(o, b.dur - 1e-3);
   return b.t0 + (o % b.dur);
 }
@@ -313,60 +328,109 @@ function abre() {
 }
 const cache = new Map();          // arquivo -> {k, p}
 function carrega(nome, k) {
-  if (!cache.has(nome)) cache.set(nome, {k, p: fetch(PASTA + nome + EXT).then(r => r.arrayBuffer()).then(x => ac.decodeAudioData(x))});
-  return cache.get(nome).p;
+  let x = cache.get(nome);
+  if (!x) {
+    // revalida no servidor (arquivo refeito aparece); erro HTTP vira erro; a promessa que falhou sai do cache (tenta de novo depois)
+    x = {k, p: fetch(PASTA + nome + EXT, {cache: 'no-cache'})
+      .then(r => { if (!r.ok) throw new Error(nome + EXT + ': HTTP ' + r.status); return r.arrayBuffer(); })
+      .then(a => ac.decodeAudioData(a))};
+    x.p.catch(() => { if (cache.get(nome) === x) cache.delete(nome); });
+    cache.set(nome, x);
+  }
+  return x.p;
 }
-const arquivos = s => s.b.tipo == 'loop' ? [s.b.id + '_1', s.b.id] : [s.b.id];
+// segmento de loop: a primeira passada (<id>_1); com N >= 1 repetições também a volta pura (<id>) e a cama longa (<id>_cama)
+const arquivos = s => s.b.tipo != 'loop' ? [s.b.id] : s.k >= 1 ? [s.b.id + '_1', s.b.id, s.b.id + '_cama'] : [s.b.id + '_1'];
+// o que precisa estar pronto para começar a tocar em off (segundos dentro do segmento); o resto chega enquanto toca
+const precisa = (s, off) => s.b.tipo != 'loop' ? [s.b.id] : (off < s.b.dur || s.k < 1) ? [s.b.id + '_1'] : [s.b.id, s.b.id + '_cama'];
 const prepara = k => Promise.all(arquivos(TL[k]).map(f => carrega(f, k)));
-function limpa(k) { for (const [f, x] of cache) if (x.k < k - 1 || x.k > k + 3) cache.delete(f); }
+// guarda o bloco anterior e os 3 seguintes; a cama (120 s, pesada) só do bloco atual e dos 2 seguintes
+// (a que ainda soa no começo do bloco seguinte segue tocando: a fonte segura o buffer)
+function limpa(k) { for (const [f, x] of cache) if (x.k < k - 1 || x.k > k + 3 || (f.endsWith('_cama') && (x.k < k || x.k > k + 2))) cache.delete(f); }
 
-function fonte(s, buf, quando, off, dur, loop, cauda = 0) {
-  const n = ac.createBufferSource(); n.buffer = buf; n.loop = !!loop;
-  if (cauda) {
-    const g = ac.createGain(); n.connect(g); g.connect(s.g);
-    g.gain.setValueAtTime(1, Math.max(ac.currentTime, quando + dur - .05)); g.gain.linearRampToValueAtTime(0, quando + dur + cauda);
-  } else n.connect(s.g);
-  if (loop) { n.start(quando, off); n.stop(quando + dur + cauda); } else n.start(quando, off, dur);
+const CAMA_ENTRA = 1.5, CAMA_SAI = 2;          // a cama entra em 1,5 s no começo das repetições e sai em 2 s já dentro do bloco seguinte
+const camaNom = b => b.dur <= 10 ? 60 : 120;   // tamanho nominal da cama (s)
+// período real de um arquivo de laço: o buffer decodificado inteiro (nunca b.dur por suposição); se o decodificador
+// acrescentou amostras no fim (Opus/AAC), o laço fecha no tamanho nominal (loopEnd) para não escorregar a cada volta
+function periodo(buf, nominal) {
+  const n = Math.round(nominal * buf.sampleRate), d = buf.length - n;
+  return d > 0 && d <= buf.sampleRate / 4 ? n / buf.sampleRate : buf.duration;
+}
+function liga(s, n, g) {           // a fonte se desliga e sai da lista quando acaba (não acumula nós)
+  n.onended = () => {
+    try { n.disconnect(); } catch (e) {}
+    if (g) try { g.disconnect(); } catch (e) {}
+    const i = s.fontes.indexOf(n); if (i >= 0) s.fontes.splice(i, 1);
+  };
   s.fontes.push(n);
 }
-async function agendaSeg(s, k, off) {
-  const sg = TL[k], b = sg.b;
-  const [b1, b2] = await prepara(k);
-  if (sessao !== s) return;
-  const base = s.base + sg.tl0;
-  if (b.tipo != 'loop') { fonte(s, b1, base + off, off, sg.dur - off); return; }
-  if (off < b.dur) fonte(s, b1, base + off, off, b.dur - off);                 // primeira volta (com o rabo da cena anterior)
-  const o2 = Math.max(off, b.dur);
-  const quebra = Math.abs(((sg.dur - b.dur) / b.dur) % 1) > 1e-3 && Math.abs(((sg.dur - b.dur) / b.dur) % 1 - 1) > 1e-3;
-  if (sg.dur > o2) fonte(s, b2, base + o2, (o2 - b.dur) % b.dur, sg.dur - o2, true, quebra ? .4 : 0);   // voltas puras; se o fim cai no meio da volta, sai em 0,4 s
+function umaVez(s, buf, quando, off, dur) {
+  if (off >= buf.duration - 1e-3) return;
+  const n = ac.createBufferSource(); n.buffer = buf; n.connect(s.g);
+  n.start(quando, off, Math.min(dur, buf.duration - off)); liga(s, n);
 }
+function emLaco(s, buf, L, quando, r, fim, g) {      // em laço de período L, do ponto r (s desde o começo das repetições) até fim
+  const n = ac.createBufferSource(); n.buffer = buf; n.loop = true;
+  if (buf.length != Math.round(L * buf.sampleRate)) { n.loopStart = 0; n.loopEnd = L; }
+  n.connect(g || s.g); n.start(quando, r % L); n.stop(fim); liga(s, n, g);
+}
+function agendaSeg(s, k, off) {
+  const sg = TL[k], b = sg.b, z = s.base + sg.tl0;          // z = o começo do segmento no relógio do áudio
+  // cada arquivo entra assim que fica pronto; se ficou pronto tarde, entra no ponto em que a música está agora (nunca atrasado)
+  const quando = (f, a0, a1, toca) => carrega(f, k).then(buf => {
+    if (sessao !== s) return;
+    const a = Math.max(a0, ac.currentTime + .02 - z);
+    if (a < a1) toca(buf, z + a, a);
+  }).catch(e => console.warn('som:', f, e));
+  if (b.tipo != 'loop') { quando(b.id, off, sg.dur, (buf, t, a) => umaVez(s, buf, t, a, sg.dur - a)); return; }
+  if (off < b.dur) quando(b.id + '_1', off, b.dur, (buf, t, a) => umaVez(s, buf, t, a, b.dur - a));   // primeira passada (com o rabo da cena anterior)
+  if (sg.k < 1) return;
+  // repetições: de b.dur até o fim do segmento (sempre um número inteiro de b.dur, termina no quadro A)
+  const o2 = Math.max(off, b.dur), rep0 = z + b.dur, fim = z + sg.dur;
+  quando(b.id, o2, sg.dur, (buf, t, a) => emLaco(s, buf, periodo(buf, b.dur), t, a - b.dur, fim));   // a volta pura: eventos + cama fina
+  quando(b.id + '_cama', o2, sg.dur, (buf, t, a) => {      // a cama longa continua a da primeira passada
+    const g = ac.createGain(), v = Math.max(0, Math.min(1, (t - rep0) / CAMA_ENTRA));
+    g.gain.value = v; g.gain.setValueAtTime(v, t);
+    if (v < 1) g.gain.linearRampToValueAtTime(1, rep0 + CAMA_ENTRA);
+    g.gain.setValueAtTime(1, fim); g.gain.linearRampToValueAtTime(0, fim + CAMA_SAI);
+    g.connect(s.g);
+    emLaco(s, buf, periodo(buf, camaNom(b)), t, a - b.dur, fim + CAMA_SAI, g);
+  });
+}
+function larga(s) { if (s && sessao === s) { paraSessao(); tocandoG = false; icone(false); } }
 async function tocaDe(T) {
-  abre(); await ac.resume();
-  T = Math.max(0, Math.min(TOTAL - .5, T));
-  paraSessao();
-  const s = {g: ac.createGain(), fontes: []}; s.g.connect(mestre); sessao = s;
-  const k = TL.indexOf(segEm(T));
-  await prepara(k);
-  if (sessao !== s) return;
-  const agora = ac.currentTime + .06;
-  s.base = agora - T; s.prox = k + 1;
-  s.g.gain.setValueAtTime(0, agora); s.g.gain.linearRampToValueAtTime(1, agora + .4);    // entra suave
-  await agendaSeg(s, k, T - TL[k].tl0);
-  tocandoG = true; icone(true);
+  let s = null;
+  try {
+    abre();
+    T = Math.max(0, Math.min(TOTAL - .5, T)); posT = T;
+    paraSessao(); tocandoG = false;
+    s = {g: ac.createGain(), fontes: [], base: null, ini: null}; s.g.gain.value = 0; s.g.connect(mestre); sessao = s; icone(true);   // mudo até a entrada
+    await ac.resume();
+    if (sessao !== s || usuario) return larga(s);          // pausou ou começou a arrastar enquanto o áudio acordava
+    const k = TL.indexOf(segEm(T)), off = T - TL[k].tl0;
+    await Promise.all(precisa(TL[k], off).map(f => f.endsWith('_cama') ? carrega(f, k).catch(() => null) : carrega(f, k)));   // sem a cama ainda toca
+    if (sessao !== s || usuario) return larga(s);          // idem, durante a decodificação
+    const agora = ac.currentTime + .06;
+    s.base = agora - T; s.ini = agora; s.prox = k + 1;
+    s.g.gain.setValueAtTime(0, agora); s.g.gain.linearRampToValueAtTime(1, agora + .4);    // entra suave
+    agendaSeg(s, k, off);
+    tocandoG = true;
+  } catch (e) { console.error(e); larga(s); }
 }
 function paraSessao() {
   const s = sessao; sessao = null; if (!s) return;
-  const a = ac.currentTime; s.g.gain.cancelScheduledValues(a); s.g.gain.setValueAtTime(s.g.gain.value, a); s.g.gain.linearRampToValueAtTime(0, a + .35);   // sai suave
-  setTimeout(() => s.fontes.forEach(f => { try { f.stop(); } catch (e) {} }), 500);
+  const a = ac.currentTime, v = s.ini == null ? 0 : Math.max(0, Math.min(1, (a - s.ini) / .4));   // o valor real da entrada (0 nos primeiros 60 ms)
+  s.g.gain.cancelScheduledValues(a); s.g.gain.setValueAtTime(v, a); s.g.gain.linearRampToValueAtTime(0, a + .35);   // sai suave
+  setTimeout(() => { s.fontes.slice().forEach(f => { try { f.stop(); } catch (e) {} }); try { s.g.disconnect(); } catch (e) {} }, 500);
 }
 function pausar() { posT = agoraT(); tocandoG = false; paraSessao(); icone(false); }
-const agoraT = () => sessao && tocandoG && sessao.base != null ? ac.currentTime - sessao.base : posT;
+const agoraT = () => sessao && tocandoG && sessao.base != null ? Math.max(0, ac.currentTime - sessao.base) : posT;
 function vigia() {                 // agenda o próximo bloco uns segundos antes, e carrega o seguinte
   const s = sessao; if (!s || !tocandoG || s.base == null) return;
-  const T = ac.currentTime - s.base;
+  const T = Math.max(0, ac.currentTime - s.base);
   if (T >= TOTAL - .05) { pausar(); posT = 0; return; }
   while (s.prox < TL.length && TL[s.prox].tl0 - T < 6) { agendaSeg(s, s.prox, 0); s.prox++; }
-  if (s.prox < TL.length && TL[s.prox].tl0 - T < 20) prepara(s.prox);
+  if (s.prox < TL.length && TL[s.prox].tl0 - T < 20) prepara(s.prox).catch(() => {});   // com a volta e a cama, se ele repete
   limpa(TL.indexOf(segEm(T)));
 }
 setInterval(vigia, 250);
@@ -374,7 +438,7 @@ setInterval(vigia, 250);
 // ---------- controles ----------
 const icone = toca => $('#ic').setAttribute('d', toca ? 'M6 4h4.5v16H6zM13.5 4H18v16h-4.5z' : 'M6 3.5v17l15-8.5z');
 const mmss = x => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
-$('#play').onclick = () => tocandoG ? pausar() : tocaDe(posT);
+$('#play').onclick = () => (tocandoG || sessao) ? pausar() : tocaDe(posT);   // também cancela um começo que ainda está carregando
 // cartões: cada cena (ação + loop) é um cartão LOOP; cada passagem é um cartão TRANSIÇÃO.
 // a linha branca do meio é o agora: arrastar a fileira (dedo, mouse ou trackpad) escolhe o momento; ela desliza com embalo
 const rolo = $('#rolo'), CT = $('#cartoes');
@@ -414,14 +478,17 @@ function tDeX(x) {        // posição -> tempo (o vão entre cartões leva ao c
   return TOTAL;
 }
 // arrastar: toque usa a rolagem nativa; mouse arrasta com embalo; roda do mouse também anda
-let usuario = false, tocavaAntes = false, fimRol = 0, vel = 0, embalo = 0, progX = -1;
+let usuario = false, tocavaAntes = false, fimRol = 0, vel = 0, embalo = 0, progX = -1, segura = false;   // segura: mouse ou dedo ainda na fita
 function comecaUsuario() {
-  if (!usuario) { usuario = true; arrastando = true; tocavaAntes = tocandoG; if (tocandoG) pausar(); }
+  if (!usuario) { usuario = true; arrastando = true; tocavaAntes = tocandoG || !!sessao; if (tocavaAntes) pausar(); }   // conta também um começo carregando
   clearTimeout(fimRol);
 }
 function terminaUsuario() {
   clearTimeout(fimRol);
-  fimRol = setTimeout(() => { usuario = false; arrastando = false; rolo.classList.remove('arrasta'); posT = tDeX(rolo.scrollLeft); if (tocavaAntes) tocaDe(posT); }, 180);
+  fimRol = setTimeout(() => {
+    if (segura || !usuario) return;      // ainda segurando: quem solta chama de novo; um clique ou toque parado não pausa nem recomeça
+    usuario = false; arrastando = false; rolo.classList.remove('arrasta'); posT = tDeX(rolo.scrollLeft); if (tocavaAntes) tocaDe(posT);
+  }, 180);
 }
 rolo.addEventListener('scroll', () => {
   if (Math.abs(rolo.scrollLeft - progX) < 1) return;        // fui eu que rolei (tocando)
@@ -430,34 +497,43 @@ rolo.addEventListener('scroll', () => {
 rolo.addEventListener('wheel', e => {
   if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); rolo.scrollLeft += e.deltaY; }
 }, {passive: false});
-let px0 = 0, sx0 = 0, mov = 0, hist = [];
+// toque: a rolagem nativa move a fita (o evento scroll começa o arraste); o dedo na fita segura o fim
+const toque = e => { segura = e.touches.length > 0; if (!segura && usuario) terminaUsuario(); };
+rolo.addEventListener('touchstart', toque, {passive: true}); rolo.addEventListener('touchend', toque, {passive: true}); rolo.addEventListener('touchcancel', toque, {passive: true});
+let px0 = 0, sx0 = 0, mov = 0, hist = [], pega = null;       // pega: o mouse (botão esquerdo) que segura a fita
 rolo.addEventListener('pointerdown', e => {
-  if (e.pointerType != 'mouse') { comecaUsuario(); return; }
+  if (e.pointerType != 'mouse') { if (e.pointerType == 'pen') segura = true; return; }
+  if (e.button !== 0) return;                                 // só o botão esquerdo arrasta
   cancelAnimationFrame(embalo); try { rolo.setPointerCapture(e.pointerId); } catch (_) {} rolo.classList.add('arrasta');
-  px0 = e.clientX; sx0 = rolo.scrollLeft; mov = 0; hist = [[performance.now(), e.clientX]]; comecaUsuario();
+  pega = e.pointerId; segura = true;
+  px0 = e.clientX; sx0 = rolo.scrollLeft; mov = 0; hist = [[performance.now(), e.clientX]];
 });
 rolo.addEventListener('pointermove', e => {
-  if (!rolo.hasPointerCapture(e.pointerId)) return;
+  if (e.pointerId !== pega) return;
+  if (!(e.buttons & 1)) { soltaMouse(e); return; }            // o botão foi solto sem pointerup (fora da janela)
   mov = Math.max(mov, Math.abs(e.clientX - px0));
+  if (mov <= 6) return;                                       // só depois de 6 px vira arraste (clique parado não pausa)
+  comecaUsuario();
   rolo.scrollLeft = sx0 - (e.clientX - px0);
   hist.push([performance.now(), e.clientX]); if (hist.length > 6) hist.shift();
 });
-const soltaMouse = e => {
-  if (!rolo.hasPointerCapture(e.pointerId)) { if (e.pointerType != 'mouse') terminaUsuario(); return; }
-  rolo.releasePointerCapture(e.pointerId);
-  if (mov < 6) { rolo.classList.remove('arrasta'); terminaUsuario(); return; }   // só arrastar navega
+function soltaMouse(e) {
+  if (e.pointerId !== pega) { if (e.pointerType == 'pen' && e.type != 'lostpointercapture') { segura = false; if (usuario) terminaUsuario(); } return; }
+  pega = null; segura = false;                                // solta uma vez só (pointerup, pointercancel ou lostpointercapture)
+  try { if (rolo.hasPointerCapture(e.pointerId)) rolo.releasePointerCapture(e.pointerId); } catch (_) {}
+  rolo.classList.remove('arrasta');
+  if (mov <= 6) { if (usuario) terminaUsuario(); return; }   // só arrastar navega
   const [t0, x0] = hist[0], [t1, x1] = hist.at(-1); vel = t1 > t0 ? Math.max(-40, Math.min(40, -(x1 - x0) / (t1 - t0) * 16.7)) : 0;   // px por quadro (com limite)
   const passo = () => {         // embalo: desacelera como a rolagem do celular
     vel *= .94; rolo.scrollLeft += vel;
     if (Math.abs(vel) > .4) { embalo = requestAnimationFrame(passo); comecaUsuario(); terminaUsuario(); } else terminaUsuario();
   };
   embalo = requestAnimationFrame(passo);
-};
-rolo.addEventListener('pointerup', soltaMouse); rolo.addEventListener('pointercancel', soltaMouse);
-rolo.addEventListener('touchend', terminaUsuario, {passive: true});
+}
+rolo.addEventListener('pointerup', soltaMouse); rolo.addEventListener('pointercancel', soltaMouse); rolo.addEventListener('lostpointercapture', soltaMouse);
 // ir até um momento deslizando a fileira (sem pulo)
-function irSuave(T, tocar = tocandoG) {
-  if (tocandoG) pausar();
+function irSuave(T, tocar = tocandoG || !!sessao) {
+  if (tocandoG || sessao) pausar();
   const x0 = rolo.scrollLeft, x1 = xDeT(T), t0 = performance.now(), D = 600;
   arrastando = true; usuario = true;
   const f = () => {
@@ -468,8 +544,10 @@ function irSuave(T, tocar = tocandoG) {
   requestAnimationFrame(f);
 }
 addEventListener('keydown', e => {
-  if (e.code == 'Space') { e.preventDefault(); $('#play').click(); }
-  if (e.code == 'ArrowRight' || e.code == 'ArrowLeft') { e.preventDefault(); const T = agoraT() + (e.code == 'ArrowRight' ? 15 : -15); if (tocandoG) tocaDe(T); else posT = Math.max(0, Math.min(TOTAL, T)); }
+  if (e.code != 'Space' && e.code != 'ArrowRight' && e.code != 'ArrowLeft') return;
+  e.preventDefault(); if (e.repeat) return;                   // segurar a tecla não repete (nem liga e desliga)
+  if (e.code == 'Space') $('#play').click();
+  else { const T = agoraT() + (e.code == 'ArrowRight' ? 15 : -15); if (tocandoG || sessao) tocaDe(T); else posT = Math.max(0, Math.min(TOTAL, T)); }
 });
 
 const tam = () => { R.setSize(innerWidth, innerHeight, false); comp.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1.3 ? 72 : 58; cam.updateProjectionMatrix(); };
@@ -480,11 +558,20 @@ const buf = new Float32Array(1024);
 let ultBloco = null;
 function sincVideo(k, alvo, tocando) {      // o vídeo segue o relógio da música (alvo = {t, r})
   const x = vid[k]; if (!x) return;
-  if (x.v.playbackRate != alvo.r) x.v.playbackRate = alvo.r;
-  const d = x.v.duration || 1, dif = Math.abs(x.v.currentTime - alvo.t);
-  if (Math.min(dif, d - dif) > (tocando ? .2 : .03) && !x.v.seeking) x.v.currentTime = alvo.t;   // arrastando: mostra o quadro exato (vídeos com quadro-chave a cada 12)
-  if (tocando && x.v.paused) x.v.play().catch(() => {});
-  if (!tocando && !x.v.paused) x.v.pause();
+  const v = x.v, d = v.duration || 1, agora = performance.now();
+  let dif = alvo.t - v.currentTime; if (dif > d / 2) dif -= d; else if (dif < -d / 2) dif += d;   // > 0: o vídeo está atrás (pela volta mais curta)
+  if (!tocando) {               // parado ou arrastando: mostra o quadro exato (vídeos com quadro-chave a cada 12)
+    if (v.playbackRate != alvo.r) v.playbackRate = alvo.r;
+    if (Math.abs(dif) > .03 && !v.seeking) v.currentTime = alvo.t;
+    if (!v.paused) v.pause();
+    return;
+  }
+  // tocando: só pula se escorregou mais de 0,5 s (no máximo um pulo por segundo), um pouco à frente porque o pulo demora;
+  // um escorregão pequeno se corrige devagar com a velocidade (no máximo ±3%)
+  if (Math.abs(dif) > .5 && !v.seeking && agora - (x.pulo || 0) > 1000) { v.currentTime = (alvo.t + .1) % d; x.pulo = agora; }
+  const r = alvo.r * (Math.abs(dif) < .03 ? 1 : 1 + Math.max(-.03, Math.min(.03, dif * .1)));
+  if (Math.abs(v.playbackRate - r) > .004 || (r == alvo.r && v.playbackRate != r)) v.playbackRate = r;
+  if (v.paused) v.play().catch(() => {});
 }
 // ---------- o som na sala: caixas, centro e planta ----------
 let NV = [], CEN = {x: 4, y: 1.6}, rasto = [], ultTexto = 0, ultT = 0;
@@ -498,22 +585,27 @@ function lugar(x, y) {
   let k = 0; for (let i = 1; i < 4; i++) if (d[i] < d[k]) k = i;
   return [0, 1, 2, 3].map(i => PAREDE[i][0])[k];
 }
-function desenhaSom(t) {
+function desenhaSom(t, T) {       // t = tempo da trilha (níveis), T = tempo da linha de 60 min
   NV = niveisEm(t);
   const pw = NV.map(d => Math.pow(10, d / 10)), tot = pw.reduce((a, b) => a + b, 0) + 1e-12;
   // peso ao quadrado: o centro vai de verdade para a caixa mais forte
   const w = pw.map(v => v * v), tw = w.reduce((a, b) => a + b, 0) + 1e-24;
   const alvo = {x: CX.reduce((a, c, i) => a + c.x * w[i], 0) / tw, y: CX.reduce((a, c, i) => a + c.y * w[i], 0) / tw};
-  if (Math.abs(t - ultT) > .6) { CEN = {...alvo}; rasto = []; ultTexto = 0; }   // pulou no tempo: sem rasto falso
-  ultT = t;
+  if (Math.abs(T - ultT) > .6) { CEN = {...alvo}; rasto = []; ultTexto = 0; }   // pulou no tempo (na linha de 60 min, não na volta do loop): sem rasto falso
+  ultT = T;
   CEN.x += (alvo.x - CEN.x) * .12; CEN.y += (alvo.y - CEN.y) * .12;
   const vol = Math.max(0, Math.min(1, (10 * Math.log10(tot / CX.length) + 50) / 38));
   const abre = Math.max(...NV) - Math.min(...NV);          // dB entre a caixa mais forte e a mais fraca
   centro.position.copy(p(CX.length ? CEN.x : 4, CEN.y, 1.25));
   centro.material.opacity = .25 + .7 * vol; halo.scale.setScalar(.7 + .8 * vol); halo.material.opacity = .06 + .14 * vol;
   const agora = performance.now() / 1000;
+  // 10/12: as caixas só acendem com o som tocando, e devagar (arrastar não faz piscar); parado ou arrastando ficam apagadas
+  const dtc = Math.min(.1, agora - (desenhaSom.ult || agora)); desenhaSom.ult = agora;
+  const kc = 1 - Math.exp(-dtc / .5);
   pontos.forEach((pt, i) => {
-    const u = Math.max(0, Math.min(1, (NV[i] + 48) / 40));
+    const alvoU = tocandoG && !arrastando ? Math.max(0, Math.min(1, (NV[i] + 48) / 40)) : 0;
+    pt.u = (pt.u ?? 0) + (alvoU - (pt.u ?? 0)) * kc;
+    const u = pt.u;
     pt.frente.material.opacity = .12 + .88 * u;
     pt.ondas.forEach((o, j) => {             // três ondas que saem da caixa, maiores e mais fortes quanto mais alto
       const f = ((agora * .7 + j / 3) % 1);
@@ -569,7 +661,7 @@ function desenhaSom(t) {
 $('#fechaSom').onclick = () => { $('#som').classList.add('fora'); $('#verSom').style.display = 'block'; pontos.forEach(x => x.ondas.forEach(o => o.visible = false)); centro.visible = false; };
 $('#verSom').onclick = () => { $('#som').classList.remove('fora'); $('#verSom').style.display = 'none'; pontos.forEach(x => x.ondas.forEach(o => o.visible = true)); };
 
-let cartAt = null, atoAt = null, navDom = null, navP = -1, navT0 = 0, Tant = 0;
+let luzV = 0, brV = 0, cartAt = null, atoAt = null, navDom = null, navP = -1, navT0 = 0, Tant = 0;
 function anima() {
   requestAnimationFrame(anima);
   const T = agoraT(), tocando = tocandoG, agoraMs = performance.now();
@@ -584,25 +676,36 @@ function anima() {
   navDom = dom;
   if (navP >= 0) { navP = Math.min(1, (agoraMs - navT0) / 650); if (navP >= 1) navP = -1; }
   U.np.value = navP < 0 ? -1 : 1 - Math.pow(1 - navP, 2.2); Tant = T;
-  for (const k in vid) if (q.vt[k]) sincVideo(k, q.vt[k], tocando); else if (!vid[k].v.paused) vid[k].v.pause();
+  for (const k in vid) {
+    const v = vid[k].v;
+    if (q.vt[k]) { sincVideo(k, q.vt[k], tocando); continue; }
+    if (!v.paused) v.pause();
+    const espera = (q.b.tipo == 'acao' && q.b.cena == k) || (q.b.tipo == 'trans' && q.b.para == k);   // lago_vazio, lago e cristais não têm ação
+    if (espera && v.readyState >= 1 && !v.seeking && v.currentTime > .02) v.currentTime = 0;   // antes do loop o vídeo espera no quadro A (o loop começa nele)
+  }
+  if (!arrastando) { const nb = P.blocos[P.blocos.indexOf(q.b) + 1]; if (nb) for (const k of [nb.cena, nb.para]) if (k) pedeN(fotoDe(k)); }   // a imagem nítida da próxima cena já sobe para a placa
   const ta = texDe(q.a), tc = texDe(q.c);
   if (ta) U.a.value = ta;
   if (tc) U.b.value = tc;
-  U.m.value = q.m; U.luz.value = q.l; U.branco.value = q.w;
+  // arrastando: sem o branco da explosão e sem o escuro do começo/fim (só tocando eles aparecem); a volta é suave
+  const alvoL = arrastando ? 1 : q.l, alvoW = arrastando ? 0 : q.w, kl = 1 - Math.exp(-Math.min(.1, (agoraMs - (anima.ul || agoraMs)) / 1000) / .12); anima.ul = agoraMs;
+  luzV += (alvoL - luzV) * kl; brV += (alvoW - brV) * kl;
+  if (tocando && !arrastando && Math.abs(q.l - luzV) < .02) luzV = q.l;
+  U.m.value = q.m; U.luz.value = luzV; U.branco.value = brV;
   U.tempo.value = performance.now() / 1000;
   const fase = (t / (60 / 64)) % 1; U.pulso.value = tocando ? Math.exp(-fase * 5) : 0;      // respira a cada tempo (64 BPM)
   let soma = 0; for (let i = 0; i < CX.length; i++) soma += Math.pow(10, (NV[i] ?? -60) / 20); soma /= 4; U.nivel.value += (Math.min(1, soma * 2.2) - U.nivel.value) * .15;
   U.vivo.value = 0;   // 10/12: sem ondular/cintilar/pulsar: as imagens ficam paradas como são
   bloom.strength = .2 + .6 * q.w;   // brilho fixo (só sobe no branco da explosão)
-  luz.intensity = 1.2 * q.l + 3 * q.w;
-  desenhaSom(t);
+  luz.intensity = 1.2 * luzV + 3 * brV;
+  desenhaSom(t, T);
   if (q.b !== ultBloco) {
     ultBloco = q.b;
     const ato = P.atos.find(a => a.id == q.b.ato);
     $('#ato').textContent = ato.nome;
     const tp = $('#tipo'); tp.textContent = q.b.tipo == 'trans' ? 'Transição' : 'Loop'; tp.className = q.b.tipo == 'trans' ? '' : 'loop'; tp.style.setProperty('--c', ato.cor);
   }
-  if (!usuario) { const x = xDeT(T); if (Math.abs(rolo.scrollLeft - x) > .5) { progX = x; rolo.scrollLeft = x; progX = rolo.scrollLeft; } }
+  if (!usuario && !segura) { const x = xDeT(T); if (Math.abs(rolo.scrollLeft - x) > .5) { progX = x; rolo.scrollLeft = x; progX = rolo.scrollLeft; } }
   const cc = CARTS.find(c => T < c.t1) || CARTS.at(-1);
   if (cc !== cartAt) { cartAt?.el.classList.remove('agora'); cc.el.classList.add('agora'); cartAt = cc; }
   atoAt = cc.ato;
@@ -613,7 +716,8 @@ function anima() {
 anima();
 window.quadroEm = quadroEm; window.VID = vid;   // para conferir sem tocar
 window.irPara = T => { posT = T; };   // para conferir as imagens sem tocar o som (tempo da linha de 60 min)
-window.TL = TL; window.SOM = {abre, tocaDe, pausar, agoraT, mudo: () => { abre(); mestre.gain.value = 0; }, sessao: () => sessao, TOTAL};   // para conferir (sem som)
+window.TL = TL; window.SOM = {abre, tocaDe, pausar, agoraT, mudo: () => { abre(); mestre.gain.value = 0; }, sessao: () => sessao, TOTAL,
+  tDe, vctx: () => VCTX, arquivos: k => arquivos(TL[k]), cache};   // para conferir (sem som)
 </script>
 </body>
 </html>
