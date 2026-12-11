@@ -8982,7 +8982,7 @@
  "trilha": {
   "tipo": "paisagem sonora: só gravações reais, sem instrumentos nem notas",
   "gerador": "trilha_sons.py",
-  "data": "2026-12-11 03:04",
+  "data": "2026-12-11 09:48",
   "mapas": "D:/pharma-galeria-trilha/sons/mapa-O|I|II|III|IV.json",
   "volume": [
    {
@@ -8996,21 +8996,21 @@
     "id": "I",
     "nome": "Matéria",
     "lufs_estereo": -18.4,
-    "lufs_6caixas": -18.3,
+    "lufs_6caixas": -18.2,
     "pico_dbtp": -1.5
    },
    {
     "id": "II",
     "nome": "Transformação",
-    "lufs_estereo": -18.1,
+    "lufs_estereo": -18.0,
     "lufs_6caixas": -18.1,
     "pico_dbtp": -1.5
    },
    {
     "id": "III",
     "nome": "Composição",
-    "lufs_estereo": -15.9,
-    "lufs_6caixas": -16.7,
+    "lufs_estereo": -16.0,
+    "lufs_6caixas": -16.8,
     "pico_dbtp": -1.5
    },
    {
