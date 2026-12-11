@@ -339,40 +339,60 @@ function carrega(nome, k) {
   }
   return x.p;
 }
-// segmento de loop: a primeira passada (<id>_1); com N >= 1 repetições também a volta pura (<id>) e a cama longa (<id>_cama)
+// segmento de loop: a primeira passada (<id>_1); com N >= 1 repetições também a volta pura (<id>) e a cama longa (<id>_cama);
+// o fim de <id>_1 toca de novo na saída das repetições (elas terminam fundindo nele; o bloco seguinte continua dele)
 const arquivos = s => s.b.tipo != 'loop' ? [s.b.id] : s.k >= 1 ? [s.b.id + '_1', s.b.id, s.b.id + '_cama'] : [s.b.id + '_1'];
 // o que precisa estar pronto para começar a tocar em off (segundos dentro do segmento); o resto chega enquanto toca
-const precisa = (s, off) => s.b.tipo != 'loop' ? [s.b.id] : (off < s.b.dur || s.k < 1) ? [s.b.id + '_1'] : [s.b.id, s.b.id + '_cama'];
+const precisa = (s, off) => s.b.tipo != 'loop' ? [s.b.id] : (off < s.b.dur || s.k < 1) ? [s.b.id + '_1'] :
+  off >= s.dur - SAIDA ? [s.b.id, s.b.id + '_cama', s.b.id + '_1'] : [s.b.id, s.b.id + '_cama'];
 const prepara = k => Promise.all(arquivos(TL[k]).map(f => carrega(f, k)));
 // guarda o bloco anterior e os 3 seguintes; a cama (120 s, pesada) só do bloco atual e dos 2 seguintes
-// (a que ainda soa no começo do bloco seguinte segue tocando: a fonte segura o buffer)
+// (uma fonte já agendada segura o próprio buffer; a cama da página termina no fim do segmento)
 function limpa(k) { for (const [f, x] of cache) if (x.k < k - 1 || x.k > k + 3 || (f.endsWith('_cama') && (x.k < k || x.k > k + 2))) cache.delete(f); }
 
-const CAMA_ENTRA = 1.5, CAMA_SAI = 2;          // a cama entra em 1,5 s no começo das repetições e sai em 2 s já dentro do bloco seguinte
+// 11/12 (revisão das emendas). Entrada: a cama longa continua a da 1a passada amostra a amostra, então entra em ganho 1
+// exatamente no começo das repetições (a rampa de 1,5 s abria um buraco de 5 a 15 dB e estalava). Só o que chega atrasado
+// (decodificou depois da hora) sobe: a cama em CAMA_ATRASO s, a volta pura em ATRASO s.
+// Saída: nos últimos SAIDA s da última repetição a volta pura desce (1-u), a cama desce em potência constante (√(1-u²))
+// e o fim de <id>_1 sobe (u). Eventos e cama fina são os mesmos em <id> e <id>_1 (a soma deles não muda); só a cama longa
+// troca. No fim do segmento toca só o fim de <id>_1, e o bloco seguinte, recortado da trilha inteira, continua dele amostra
+// a amostra, com a cauda de cama que ele já traz: nada da página passa do fim (sem cama dobrada, sem degrau, sem estalo).
+const CAMA_ATRASO = 1.5, ATRASO = .05, SAIDA = 1.5;
 const camaNom = b => b.dur <= 10 ? 60 : 120;   // tamanho nominal da cama (s)
+// onde o som começa no buffer: o Opus de 6 canais leva 24 amostras a mais na frente (trilha_blocos_web.py). Um decodificador
+// que as mantém (ffmpeg; talvez o Firefox) entrega nominal + 24 e o som começa em 24/sr; um que as descarta entrega o tamanho
+// exato (começa em 0). FLAC e AAC/ALAC não têm essas 24 (começam em 0).
+function inicio(buf, nominal) { return SEIS && buf.length - Math.round(nominal * buf.sampleRate) == 24 ? 24 / buf.sampleRate : 0; }
 // período real de um arquivo de laço: o buffer decodificado inteiro (nunca b.dur por suposição); se o decodificador
-// acrescentou amostras no fim (Opus/AAC), o laço fecha no tamanho nominal (loopEnd) para não escorregar a cada volta
+// acrescentou amostras (Opus/AAC), o laço fecha no tamanho nominal para não escorregar a cada volta
 function periodo(buf, nominal) {
   const n = Math.round(nominal * buf.sampleRate), d = buf.length - n;
   return d > 0 && d <= buf.sampleRate / 4 ? n / buf.sampleRate : buf.duration;
 }
-function liga(s, n, g) {           // a fonte se desliga e sai da lista quando acaba (não acumula nós)
+function liga(s, n, ...gs) {       // a fonte (e os ganhos que são só dela) se desliga e sai da lista quando acaba (não acumula nós)
   n.onended = () => {
     try { n.disconnect(); } catch (e) {}
-    if (g) try { g.disconnect(); } catch (e) {}
+    for (const g of gs) try { g.disconnect(); } catch (e) {}
     const i = s.fontes.indexOf(n); if (i >= 0) s.fontes.splice(i, 1);
   };
   s.fontes.push(n);
 }
-function umaVez(s, buf, quando, off, dur) {
-  if (off >= buf.duration - 1e-3) return;
-  const n = ac.createBufferSource(); n.buffer = buf; n.connect(s.g);
-  n.start(quando, off, Math.min(dur, buf.duration - off)); liga(s, n);
+function umaVez(s, buf, nominal, quando, off, dur, g) {       // uma vez, de off (s do som) por dur s
+  const i = inicio(buf, nominal);
+  if (i + off >= buf.duration - 1e-3) return;
+  const n = ac.createBufferSource(); n.buffer = buf; n.connect(g || s.g);
+  n.start(quando, i + off, Math.min(dur, buf.duration - i - off)); if (g) liga(s, n, g); else liga(s, n);
 }
-function emLaco(s, buf, L, quando, r, fim, g) {      // em laço de período L, do ponto r (s desde o começo das repetições) até fim
+function emLaco(s, buf, nominal, quando, r, fim, g, ...gs) {   // em laço, do ponto r (s desde o começo das repetições) até fim
+  const i = inicio(buf, nominal), L = periodo(buf, nominal);
   const n = ac.createBufferSource(); n.buffer = buf; n.loop = true;
-  if (buf.length != Math.round(L * buf.sampleRate)) { n.loopStart = 0; n.loopEnd = L; }
-  n.connect(g || s.g); n.start(quando, r % L); n.stop(fim); liga(s, n, g);
+  if (i > 0 || buf.length != Math.round(L * buf.sampleRate)) { n.loopStart = i; n.loopEnd = i + L; }
+  n.connect(g || s.g); n.start(quando, i + r % L); n.stop(fim); liga(s, n, ...gs);
+}
+function sobe(destino, t, r) {     // ganho que sobe de 0 a 1 em r s a partir de t, ligado em destino (r = 0: nenhum)
+  if (!(r > 0)) return null;
+  const g = ac.createGain(); g.gain.value = 0; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + r); g.connect(destino);
+  return g;
 }
 function agendaSeg(s, k, off) {
   const sg = TL[k], b = sg.b, z = s.base + sg.tl0;          // z = o começo do segmento no relógio do áudio
@@ -380,21 +400,31 @@ function agendaSeg(s, k, off) {
   const quando = (f, a0, a1, toca) => carrega(f, k).then(buf => {
     if (sessao !== s) return;
     const a = Math.max(a0, ac.currentTime + .02 - z);
-    if (a < a1) toca(buf, z + a, a);
+    if (a < a1) toca(buf, z + a, a, a > a0 + 1e-3);       // o último: entrou atrasado
   }).catch(e => console.warn('som:', f, e));
-  if (b.tipo != 'loop') { quando(b.id, off, sg.dur, (buf, t, a) => umaVez(s, buf, t, a, sg.dur - a)); return; }
-  if (off < b.dur) quando(b.id + '_1', off, b.dur, (buf, t, a) => umaVez(s, buf, t, a, b.dur - a));   // primeira passada (com o rabo da cena anterior)
+  if (b.tipo != 'loop') { quando(b.id, off, sg.dur, (buf, t, a) => umaVez(s, buf, b.dur, t, a, sg.dur - a)); return; }
+  if (off < b.dur) quando(b.id + '_1', off, b.dur, (buf, t, a) => umaVez(s, buf, b.dur, t, a, b.dur - a));   // primeira passada (com o rabo da cena anterior)
   if (sg.k < 1) return;
   // repetições: de b.dur até o fim do segmento (sempre um número inteiro de b.dur, termina no quadro A)
-  const o2 = Math.max(off, b.dur), rep0 = z + b.dur, fim = z + sg.dur;
-  quando(b.id, o2, sg.dur, (buf, t, a) => emLaco(s, buf, periodo(buf, b.dur), t, a - b.dur, fim));   // a volta pura: eventos + cama fina
-  quando(b.id + '_cama', o2, sg.dur, (buf, t, a) => {      // a cama longa continua a da primeira passada
-    const g = ac.createGain(), v = Math.max(0, Math.min(1, (t - rep0) / CAMA_ENTRA));
-    g.gain.value = v; g.gain.setValueAtTime(v, t);
-    if (v < 1) g.gain.linearRampToValueAtTime(1, rep0 + CAMA_ENTRA);
-    g.gain.setValueAtTime(1, fim); g.gain.linearRampToValueAtTime(0, fim + CAMA_SAI);
-    g.connect(s.g);
-    emLaco(s, buf, periodo(buf, camaNom(b)), t, a - b.dur, fim + CAMA_SAI, g);
+  const o2 = Math.max(off, b.dur), fim = z + sg.dur;
+  // saída: de x0 (SAIDA s antes do fim) até o fim; se começou a tocar dentro dela, as curvas partem do ponto u3
+  const x0 = sg.dur - SAIDA, o3 = Math.max(off, x0), t3 = z + o3, u3 = (o3 - x0) / SAIDA, dx = Math.max(fim - t3, 1e-3);
+  const gv = ac.createGain(), gc = ac.createGain(); gv.connect(s.g); gc.connect(s.g);
+  gv.gain.setValueAtTime(1 - u3, t3); gv.gain.linearRampToValueAtTime(0, t3 + dx);
+  const cv = new Float32Array(65); for (let j = 0; j <= 64; j++) { const u = u3 + (1 - u3) * j / 64; cv[j] = Math.sqrt(Math.max(0, 1 - u * u)); }
+  gc.gain.setValueCurveAtTime(cv, t3, dx);
+  quando(b.id, o2, sg.dur, (buf, t, a, tarde) => {          // a volta pura: eventos + cama fina
+    const ge = sobe(gv, t, tarde ? ATRASO : 0);
+    if (ge) emLaco(s, buf, b.dur, t, a - b.dur, fim, ge, ge, gv); else emLaco(s, buf, b.dur, t, a - b.dur, fim, gv, gv);
+  });
+  quando(b.id + '_cama', o2, sg.dur, (buf, t, a, tarde) => {    // a cama longa: continua a da primeira passada, em ganho 1
+    const ge = sobe(gc, t, tarde ? CAMA_ATRASO : 0);
+    if (ge) emLaco(s, buf, camaNom(b), t, a - b.dur, fim, ge, ge, gc); else emLaco(s, buf, camaNom(b), t, a - b.dur, fim, gc, gc);
+  });
+  quando(b.id + '_1', o3, sg.dur, (buf, t, a) => {          // o fim da primeira passada, subindo até ser o único no fim
+    const g = ac.createGain(), u = Math.max(0, Math.min(1, (a - x0) / SAIDA));
+    g.gain.value = u; g.gain.setValueAtTime(u, t); g.gain.linearRampToValueAtTime(1, t + Math.max(fim - t, 1e-3)); g.connect(s.g);
+    umaVez(s, buf, b.dur, t, b.dur - (sg.dur - a), sg.dur - a, g);
   });
 }
 function larga(s) { if (s && sessao === s) { paraSessao(); tocandoG = false; icone(false); } }
@@ -466,7 +496,8 @@ function medir() {
   MEIO = rolo.clientWidth / 2; esq.style.width = dir.style.width = (MEIO - 8) + 'px';
   for (const c of CARTS) { c.x0 = c.el.offsetLeft; c.w = c.el.offsetWidth; }
 }
-medir(); addEventListener('resize', () => { medir(); rolo.scrollLeft = xDeT(agoraT()); });
+// redimensionar recoloca a fita no agora; progX marca que fui eu que rolei (senão o evento scroll pausava e recomeçava o som)
+medir(); addEventListener('resize', () => { medir(); progX = xDeT(agoraT()); rolo.scrollLeft = progX; progX = rolo.scrollLeft; });
 function xDeT(T) {        // tempo -> posição da fileira (o momento fica sob a linha do meio)
   let c = CARTS.find(c => T < c.t1) || CARTS.at(-1);
   const u = Math.max(0, Math.min(1, (T - c.t0) / (c.t1 - c.t0)));
